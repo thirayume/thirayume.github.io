@@ -15,8 +15,8 @@ hero_lead:
   en: Ph.D. researcher and full-stack technology leader bridging advanced AI, software architecture, and business strategy — delivering national-scale healthcare platforms for government and enterprise solutions for clients worldwide.
   th: นักวิจัยระดับปริญญาเอกและผู้นำด้านเทคโนโลยีแบบ Full-Stack ที่เชื่อมโยง AI ขั้นสูง สถาปัตยกรรมซอฟต์แวร์ และกลยุทธ์ธุรกิจ — พัฒนาแพลตฟอร์มสาธารณสุขระดับประเทศให้ภาครัฐ และโซลูชันองค์กรให้ลูกค้าทั่วโลก
 cta_talk:
-  en: Let's talk
-  th: พูดคุยกัน
+  en: Let's Connect
+  th: ติดต่อผม
 cta_cv:
   en: Download CV
   th: ดาวน์โหลด CV

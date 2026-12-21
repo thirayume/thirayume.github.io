@@ -1190,6 +1190,81 @@ collections:
       direction: ascending
   editor:
     preview: false
+- name: hubs
+  label: Knowledge hubs & sub-sites
+  folder: content/hubs
+  extension: md
+  format: frontmatter
+  create: true
+  slug: '{{slug}}'
+  identifier_field: name_en
+  summary: '{{status}} · {{name_en}}'
+  fields:
+  - name: order
+    label: Order (smaller = first)
+    required: false
+    widget: number
+    value_type: float
+    hint: เลขน้อยแสดงก่อน ใช้ทศนิยมได้ เช่น 0.5
+  - name: include
+    label: Show
+    required: false
+    widget: boolean
+    default: true
+    hint: ปิดเพื่อซ่อนรายการนี้ (Hide when off)
+  - name: name_en
+    label: Name EN
+    required: true
+    widget: string
+  - name: name_th
+    label: Name TH
+    required: false
+    widget: string
+  - name: url
+    label: URL (e.g. /ai2026/)
+    required: false
+    widget: string
+  - name: desc_en
+    label: Desc EN
+    required: false
+    widget: text
+  - name: desc_th
+    label: Desc TH
+    required: false
+    widget: text
+  - name: status
+    label: Status (live / soon)
+    required: false
+    widget: select
+    options:
+    - live
+    - soon
+  - name: icon
+    label: Icon (emoji)
+    required: false
+    widget: string
+  - name: link
+    label: Sub-links (label + URL)
+    required: false
+    widget: list
+    fields:
+    - name: label
+      label: Label
+      widget: string
+      required: false
+    - name: url
+      label: URL
+      widget: string
+    hint: Live demo / site links. Leave the label empty for a single 'Live demo' link. Never link private GitHub repos.
+  sortable_fields:
+    fields:
+    - order
+    - name_en
+    default:
+      field: order
+      direction: ascending
+  editor:
+    preview: false
 - name: cert_library
   label: All certificates (library)
   folder: content/cert-library

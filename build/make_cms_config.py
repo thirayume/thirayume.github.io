@@ -78,7 +78,7 @@ for f in site_fields:
     if f["hint"] is None: del f["hint"]
 
 ORDER = ["Projects", "Honors", "Speaking", "Certifications", "Publications", "Experience", "Consulting_Advisory", "Education",
-         "Skills", "Memberships", "Speaking_Topics", "Government_Clients", "Gallery", "Documents", "Stats", "Expertise"]
+         "Skills", "Memberships", "Speaking_Topics", "Government_Clients", "Gallery", "Documents", "Stats", "Expertise", "Hubs"]
 cfg = {
     "backend": {"name": "github", "repo": "thirayume/thirayume.github.io", "branch": "main",
                 "commit_messages": {"create": "content: create {{collection}} \u201c{{slug}}\u201d",

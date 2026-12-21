@@ -3485,8 +3485,8 @@ window.CVDATA = {
    "th": "นักวิจัยระดับปริญญาเอกและผู้นำด้านเทคโนโลยีแบบ Full-Stack ที่เชื่อมโยง AI ขั้นสูง สถาปัตยกรรมซอฟต์แวร์ และกลยุทธ์ธุรกิจ — พัฒนาแพลตฟอร์มสาธารณสุขระดับประเทศให้ภาครัฐ และโซลูชันองค์กรให้ลูกค้าทั่วโลก"
   },
   "cta_talk": {
-   "en": "Let's talk",
-   "th": "พูดคุยกัน"
+   "en": "Let's Connect",
+   "th": "ติดต่อผม"
   },
   "cta_cv": {
    "en": "Download CV",
@@ -4055,6 +4055,55 @@ window.CVDATA = {
    ]
   ]
  },
+ "hubs": {
+  "en": [
+   [
+    "🎓",
+    "My Courses",
+    "AI & digital-skills courses for teachers, entrepreneurs and health workers — with a ready-to-copy Prompt Library and hands-on tools.",
+    "/ai2026/",
+    "live",
+    [
+     [
+      "Courses",
+      "/ai2026/"
+     ],
+     [
+      "Prompt Library",
+      "/ai2026/prompts.html"
+     ],
+     [
+      "Tools",
+      "/ai2026/tools.html"
+     ]
+    ]
+   ]
+  ],
+  "th": [
+   [
+    "🎓",
+    "คอร์สของผม",
+    "คอร์สเรียน AI และทักษะดิจิทัลสำหรับครู ผู้ประกอบการ และบุคลากรสาธารณสุข พร้อมคลัง Prompt ที่คัดลอกใช้ได้ทันทีและเครื่องมือฝึกปฏิบัติ",
+    "/ai2026/",
+    "live",
+    [
+     [
+      "Courses",
+      "/ai2026/"
+     ],
+     [
+      "Prompt Library",
+      "/ai2026/prompts.html"
+     ],
+     [
+      "Tools",
+      "/ai2026/tools.html"
+     ]
+    ]
+   ]
+  ]
+ },
+ "cert_count": 206,
  "featured_pub": [
   "Journal",
   "Jenwithee T, Meererksom T, Limpanont Y, Sripa B, Laha T, Suwannatrai AT. (2026). Automated real-time surveillance of Bithynia snails using a comparative YOLO based approach for liver fluke host detection. Scientific Reports, 16, 14886.",

@@ -9,7 +9,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://thirayume.github.io/certificates.html">
-<meta name="theme-color" content="#0b1626">
+<meta name="theme-color" content="#06131A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="All Certificates — Thirayu Meererksom">
 <meta property="og:description" content="Certificates, awards and training records — searchable.">
@@ -17,79 +18,64 @@
 <meta property="og:image" content="https://thirayume.github.io/assets/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
-<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark";document.documentElement.lang=localStorage.getItem("lang")||"en";</script>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(d){try{d.dataset.theme=localStorage.getItem("theme")||"dark";d.lang=localStorage.getItem("lang")||"en";}catch(e){}})(document.documentElement);</script>
+<link rel="stylesheet" href="assets/aqua/aqua-theme.css">
 <style>
-:root{
-  --bg:#0b1626; --bg2:#0f2038; --card:#13243f; --card2:#16294a;
-  --ink:#eaf1fb; --soft:#9fb3cf; --mut:#6f86a6;
-  --accent:#3b8fe0; --accent2:#5fd0c8; --line:rgba(255,255,255,.09);
-  --maxw:1120px; --r:18px;
-  --sans:'Inter','Noto Sans Thai',system-ui,sans-serif;
-  --disp:'Sora','Noto Sans Thai',var(--sans);
-}
-html[data-theme="light"]{--bg:#f5f8fc;--bg2:#eef3fa;--card:#fff;--card2:#fff;--ink:#142035;--soft:#41506a;--mut:#74859f;--line:rgba(15,35,70,.10)}
-html[lang="th"]{--sans:'Noto Sans Thai','Inter',sans-serif;--disp:'Noto Sans Thai','Sora',sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--accent2);outline-offset:2px;border-radius:6px}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
-.brand{font-family:var(--disp);font-weight:800;font-size:18px}.brand .em{color:var(--accent)}
-.back{color:var(--soft);font-size:14px;font-weight:600}.back:hover{color:var(--ink)}
-.tools{display:flex;gap:10px}
-.iconbtn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink);font-size:13px;font-weight:700;font-family:var(--sans)}
-.iconbtn:hover{border-color:var(--accent)}
-.hero{padding:56px 0 18px}
-.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px}
-html[lang=th] .eyebrow{letter-spacing:.04em}
-h1{font-family:var(--disp);font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-.5px;line-height:1.1}
-.lead{color:var(--soft);margin-top:12px;max-width:720px}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 12px}
-.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 16px;height:44px}
-.search input{flex:1;background:none;border:0;color:var(--ink);font:inherit;font-size:15px;outline:none;min-width:0}
-select{height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:0 14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--soft);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--sans)}
-.chip:hover{color:var(--ink)}.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.count{color:var(--mut);font-size:13px;margin:6px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding-bottom:80px}
-.cert{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;text-align:left;color:inherit;font:inherit;padding:0;transition:.2s;display:flex;flex-direction:column}
-.cert:hover{border-color:var(--accent);transform:translateY(-2px)}
-.cert .im{aspect-ratio:4/3;background:#fff;display:grid;place-items:center;overflow:hidden}
-.cert img{width:100%;height:100%;object-fit:contain}
-.cert .b{padding:11px 13px 13px}
-.cert .t{font-weight:600;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.cert .m{color:var(--mut);font-size:12.5px;margin-top:5px}
+main.aq-wrap{position:relative;z-index:1;padding-top:118px}
+.hero{padding:26px 0 8px}
+h1{font-weight:600;font-size:clamp(34px,5vw,60px);letter-spacing:var(--track-disp);line-height:1.04}
+.hero .aq-lead{margin-top:14px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:30px 0 16px}
+.controls .aq-search{flex:1 1 300px}
+select{height:58px;border-radius:16px;border:1px solid var(--line-strong);background:var(--glass-strong);color:var(--ink);font:400 15px var(--sans);padding:0 16px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.count{color:var(--mut);font-size:13.5px;margin:12px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;padding-bottom:90px}
+.cert{position:relative;border-radius:18px;overflow:hidden;cursor:zoom-in;text-align:left;color:inherit;font:inherit;padding:0;border:0;display:flex;flex-direction:column;
+  background:var(--glass);-webkit-backdrop-filter:blur(var(--blur)) saturate(140%);backdrop-filter:blur(var(--blur)) saturate(140%);box-shadow:var(--shadow)}
+html.aq-lite .cert{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass-strong)}
+.cert::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;
+  background:linear-gradient(135deg,var(--spec-a),var(--spec-b) 38%,var(--spec-b) 62%,var(--spec-c));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.cert .im{aspect-ratio:4/3;background:#F6FBFB;display:grid;place-items:center;overflow:hidden;margin:8px 8px 0;border-radius:12px}
+.cert img{width:100%;height:100%;object-fit:contain;transition:transform .5s var(--ease)}
+.cert:hover img{transform:scale(1.04)}
+.cert .b{padding:12px 14px 14px}
+.cert .t{font-weight:500;font-size:14.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cert .m{color:var(--mut);font-size:12.5px;margin-top:6px}
 .empty{color:var(--soft);padding:40px 0}
-.lb{position:fixed;inset:0;background:rgba(5,10,20,.9);display:none;z-index:50;align-items:center;justify-content:center;flex-direction:column;padding:24px;gap:12px}
+.lb{position:fixed;inset:0;background:rgba(3,10,14,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:none;z-index:80;align-items:center;justify-content:center;flex-direction:column;padding:24px;gap:12px}
 .lb.open{display:flex}
-.lb img{max-width:min(1100px,100%);max-height:80vh;border-radius:8px;background:#fff}
-.lb .cap{color:#dbe6f5;text-align:center;max-width:900px;font-size:14px}
-.lb .x{position:absolute;top:16px;right:18px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer}
-footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13px}
+.lb img{max-width:min(1100px,100%);max-height:80vh;border-radius:12px;background:#fff}
+.lb .cap{color:#DCEFF1;text-align:center;max-width:900px;font-size:14px}
+.lb .x{position:absolute;top:16px;right:18px;width:44px;height:44px;border-radius:12px;border:1px solid rgba(184,242,245,.35);background:rgba(133,206,209,.1);color:#fff;font-size:18px;cursor:pointer}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px 0 36px;color:var(--mut);font-size:13px}
+footer a{color:var(--soft)}
+@media(max-width:560px){.aq-brand .sub{display:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav>
-  <a class="back" href="./#education" data-i18n="back">← Portfolio</a>
-  <a class="brand" href="./">Thirayu<span class="em"> —</span></a>
-  <div class="tools">
-    <button class="iconbtn" id="lang" aria-label="Switch language">ไทย</button>
-    <button class="iconbtn" id="theme" aria-label="Toggle theme">◐</button>
+<header class="aq-topbar"><div class="aq-wrap"><div class="aq-topbar__in aq-glass">
+  <a class="aq-back" href="./#education"><span aria-hidden="true">←</span> <span data-i18n="back">Portfolio</span></a>
+  <a class="aq-brand" href="./"><i class="aq-dot"></i>THIRAYUME<span class="sub"><span class="sep">&nbsp;/&nbsp;</span><span data-i18n="eyebrow">Certificates</span></span></a>
+  <div class="aq-tools" style="margin-left:auto">
+    <button class="aq-iconbtn" type="button" data-aq-theme aria-pressed="false" title="Light mode">
+      <svg class="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
+    </button>
+    <button class="aq-iconbtn" type="button" id="lang" aria-label="Switch language">ไทย</button>
   </div>
-</nav></div></header>
+</div></div></header>
 
-<main class="wrap">
+<main class="aq-wrap">
   <section class="hero">
-    <div class="eyebrow" data-i18n="eyebrow">Certificates</div>
+    <div class="aq-eyebrow" data-i18n="eyebrow">Certificates</div>
     <h1 data-i18n="title">All Certificates</h1>
-    <p class="lead" data-i18n="lead">Certificates, awards, judging roles and training records — search by title, issuer or year.</p>
+    <p class="aq-lead" data-i18n="lead">Certificates, awards, judging roles and training records — search by title, issuer or year.</p>
   </section>
   <div class="controls">
-    <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" autocomplete="off" aria-label="Search certificates"></label>
+    <label class="aq-search aq-glass"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="color:var(--accent)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" aria-label="Search certificates"></label>
     <select id="year" aria-label="Year"></select>
   </div>
   <div class="chips" id="cats"></div>
@@ -103,15 +89,17 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
   <div class="cap" id="lbcap"></div>
 </div>
 
-<footer><div class="wrap">© Thirayu Meererksom · <a href="./" data-i18n="home">thirayume.github.io</a></div></footer>
+<footer><div class="aq-wrap">© Thirayu Meererksom · <a href="./" data-i18n="home">thirayume.github.io</a></div></footer>
 
+<script src="assets/aqua/aqua-ui.js"></script>
+<script src="assets/aqua/ambient.js"></script>
 <script src="assets/certs.js"></script>
 <script>
 const T = {
-  en:{back:"← Portfolio",eyebrow:"Certificates",title:"All Certificates",lead:"Certificates, awards, judging roles and training records — search by title, issuer or year.",
+  en:{back:"Portfolio",eyebrow:"Certificates",title:"All Certificates",lead:"Certificates, awards, judging roles and training records — search by title, issuer or year.",
       ph:"Search title, issuer, year…",all:"All",allYears:"All years",nodate:"Undated",count:n=>`${n} certificate${n===1?"":"s"}`,empty:"No certificates match your search.",home:"thirayume.github.io",
       cats:{"Technology & AI":"Technology & AI","Health & Research":"Health & Research","Teaching & Education":"Teaching & Education","Business & Marketing":"Business & Marketing","Awards & Roles":"Awards & Roles","Other":"Other"}},
-  th:{back:"← กลับหน้าหลัก",eyebrow:"เกียรติบัตร",title:"เกียรติบัตรทั้งหมด",lead:"เกียรติบัตร รางวัล บทบาทกรรมการ และประวัติการอบรม — ค้นหาได้จากชื่อ หน่วยงาน หรือปี",
+  th:{back:"หน้าหลัก",eyebrow:"เกียรติบัตร",title:"เกียรติบัตรทั้งหมด",lead:"เกียรติบัตร รางวัล บทบาทกรรมการ และประวัติการอบรม — ค้นหาได้จากชื่อ หน่วยงาน หรือปี",
       ph:"ค้นหาชื่อ หน่วยงาน หรือปี…",all:"ทั้งหมด",allYears:"ทุกปี",nodate:"ไม่ระบุปี",count:n=>`${n} รายการ`,empty:"ไม่พบเกียรติบัตรที่ตรงกับคำค้น",home:"thirayume.github.io",
       cats:{"Technology & AI":"เทคโนโลยีและ AI","Health & Research":"สุขภาพและงานวิจัย","Teaching & Education":"การสอนและการศึกษา","Business & Marketing":"ธุรกิจและการตลาด","Awards & Roles":"รางวัลและบทบาท","Other":"อื่น ๆ"}}
 };
@@ -146,17 +134,16 @@ function chrome(){
   $("#q").placeholder = t.ph; $("#lang").textContent = lang==="en" ? "ไทย" : "EN";
   const used = CATS.filter(c => LIB.some(x => x.category===c));
   $("#cats").innerHTML = [["",t.all],...used.map(c=>[c,t.cats[c]||c])].map(([v,l]) =>
-    `<button class="chip${v===cat?" on":""}" data-c="${esc(v)}" aria-pressed="${v===cat}">${esc(l)}</button>`).join("");
+    `<button class="aq-chip${v===cat?" is-on":""}" data-c="${esc(v)}" aria-pressed="${v===cat}">${esc(l)}</button>`).join("");
   const years = [...new Set(LIB.map(yearOf).filter(Boolean))].sort().reverse();
   $("#year").innerHTML = `<option value="">${t.allYears}</option>` + years.map(y=>`<option${y===year?" selected":""}>${y}</option>`).join("") +
     (LIB.some(c=>!yearOf(c)) ? `<option value="-"${year==="-"?" selected":""}>${t.nodate}</option>` : "");
   render();
 }
-$("#cats").onclick = e => { const b = e.target.closest(".chip"); if(!b) return; cat = b.dataset.c; chrome(); };
+$("#cats").onclick = e => { const b = e.target.closest(".aq-chip"); if(!b) return; cat = b.dataset.c; chrome(); };
 $("#year").onchange = e => { year = e.target.value; render(); };
 $("#q").oninput = render;
 $("#lang").onclick = () => { lang = lang==="en"?"th":"en"; localStorage.setItem("lang",lang); chrome(); };
-$("#theme").onclick = () => { const t = document.documentElement.dataset.theme==="dark"?"light":"dark"; document.documentElement.dataset.theme=t; localStorage.setItem("theme",t); };
 let lastFocus = null;
 $("#grid").onclick = e => { const b = e.target.closest(".cert"); if(!b) return; const c = LIB[+b.dataset.i]; lastFocus = b;
   $("#lbimg").src = "assets/"+c.image; $("#lbimg").alt = c.title;

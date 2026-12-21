@@ -1,0 +1,1 @@
+three.js r188 (0.188.0) — minified ESM bundle of build/three.module.js via esbuild. MIT, see LICENSE.

@@ -100,6 +100,8 @@ data["speaking"].sort(key=lambda s: datekey(s.get("date","")), reverse=True)
 site = content.site()
 stats = [{"num":clean(r.get("Number")),"label":bil(r,"Label")} for r in pick("Stats")] if "Stats" in wb.sheetnames else []
 expertise = [{"icon":clean(r.get("Icon")),"title":bil(r,"Title"),"desc":bil(r,"Desc"),"tags":clean(r.get("Tags"))} for r in pick("Expertise")] if "Expertise" in wb.sheetnames else []
+hubs = [{"name":bil(r,"Name"),"url":clean(r.get("URL")),"desc":bil(r,"Desc"),"status":(clean(r.get("Status")) or "live").lower(),
+         "icon":clean(r.get("Icon")),"links":links(r.get("Link"))} for r in pick("Hubs")] if "Hubs" in wb.sheetnames else []
 FACT_LABELS = {"education":{"en":"Education","th":"การศึกษา"},"based":{"en":"Based in","th":"ฐานที่ตั้ง"},
                "focus":{"en":"Focus","th":"ความสนใจ"},"languages":{"en":"Languages","th":"ภาษา"},"status":{"en":"Status","th":"สถานะ"}}
 def sget(k,lang): return site.get(k,{}).get(lang,"")
@@ -146,6 +148,8 @@ pf = {
                    [FACT_LABELS["focus"][lang], sget("fact_focus",lang)],
                    [FACT_LABELS["languages"][lang], data["profile"]["languages"][lang]],
                    [FACT_LABELS["status"][lang], sget("fact_status",lang)]] for lang in ("en","th")},
+  "hubs": {lang: [[h["icon"], h["name"][lang], h["desc"][lang], h["url"], h["status"], h["links"]] for h in hubs] for lang in ("en","th")},
+  "cert_count": len(content.cert_library()),
   "featured_pub": next(([p["type"],p["citation"],p["year"],p["link"]] for p in data["publications"] if p.get("featured")=="Y"), None),
   "profile": {**data["profile"], "photo": data["profile"]["photo"].removeprefix("portfolio/")},
 }
