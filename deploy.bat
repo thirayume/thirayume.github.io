@@ -1,8 +1,9 @@
 @echo off
 REM ============================================================
 REM  Publish the latest portfolio to https://thirayume.github.io
-REM  1) Edit the master Excel, run cv_build\build_all.bat
-REM  2) Then double-click THIS file to push the update live.
+REM  Normal editing: https://thirayume.github.io/admin/ (GitHub Actions rebuilds).
+REM  Local editing: change content\*.md, run ..\build_all.bat (in cv_build),
+REM  then double-click THIS file to push the update live.
 REM ============================================================
 cd /d "%~dp0"
 echo Publishing to https://thirayume.github.io ...

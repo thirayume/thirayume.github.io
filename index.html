@@ -53,6 +53,7 @@ a{color:inherit;text-decoration:none}
 section{padding:96px 0;position:relative}
 h2.sec{font-family:var(--disp);font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.5px;line-height:1.1}
 .eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px}
+html[lang=th] .eyebrow{letter-spacing:.04em}
 .lead{color:var(--soft);font-size:clamp(15px,1.6vw,18px);max-width:62ch}
 .dash{color:var(--accent2)}
 /* nav */
@@ -61,7 +62,9 @@ header.scrolled{border-bottom:1px solid var(--line);background:color-mix(in srgb
 nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-.3px;display:flex;align-items:center;gap:2px}
 .brand .em{color:var(--accent)}
-.navlinks{display:flex;gap:19px;align-items:center}
+.navlinks{display:flex;gap:16px;align-items:center}
+.navlinks a{white-space:nowrap}
+@media(min-width:1181px) and (max-width:1400px){.navlinks{gap:12px}.navlinks a{font-size:13.5px}}
 .navlinks a{color:var(--soft);font-size:14.5px;font-weight:500;transition:.2s}
 .navlinks a:hover{color:var(--ink)}
 .tools{display:flex;gap:10px;align-items:center}
@@ -147,6 +150,30 @@ nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-size:13.5px}
 .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
 /* gallery */
+/* a11y focus */
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:8px}
+.navlinks a.navcta{color:var(--ink);border:1px solid color-mix(in srgb,var(--accent2) 55%,var(--line));padding:6px 13px;border-radius:999px}
+.navlinks a.navcta:hover{background:color-mix(in srgb,var(--accent2) 18%,transparent)}
+/* projects v2 */
+#project-cards .card{display:flex;flex-direction:column}
+#project-cards .card .tags{margin-top:auto;padding-top:14px}
+#project-cards .card.feat{border-color:color-mix(in srgb,var(--accent2) 45%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--accent2) 7%,var(--card)),var(--card))}
+.featb{font-size:11.5px;font-weight:700;color:var(--accent2)}
+#project-cards .pimg{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);background:var(--bg2);margin-bottom:14px;cursor:zoom-in}
+#project-cards .card.mini{padding:18px 20px}
+#project-cards .card.mini h3{font-size:16px}
+#project-cards .card.mini p{font-size:13.5px}
+.pmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pclient{font-size:12px;color:var(--mut)}
+.plinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.plinks a{font-size:12.5px;font-weight:600;color:var(--accent2);border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+.plinks a:hover{border-color:var(--accent2)}
+/* honors */
+.honor{display:grid;grid-template-columns:70px 1fr;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.honor .hy{color:var(--accent);font-weight:800;font-family:var(--disp)}
+.honor .ht{font-weight:700;color:var(--ink)}
+.honor .ho{color:var(--soft);font-size:14px}
+.htype{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:999px;margin-right:8px;vertical-align:2px;border:1px solid var(--line);color:var(--accent2)}
 .gfilters{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 26px}
 .gfilters button{border:1px solid var(--line);background:var(--card);color:var(--soft);padding:8px 16px;border-radius:999px;font:inherit;font-size:13.5px;cursor:pointer;transition:.2s}
 .gfilters button.active,.gfilters button:hover{color:#fff;background:var(--accent);border-color:transparent}
@@ -188,6 +215,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-siz
 .eduitem .ed-t{font-weight:700;font-size:15px;margin-top:2px}
 .eduitem .ed-o{color:var(--soft);font-size:13.5px}
 .certchips{display:flex;flex-wrap:wrap;gap:9px}
+.allcerts{display:inline-block;margin-top:14px;color:var(--accent2);font-weight:600;font-size:14px}.allcerts:hover{text-decoration:underline}
 .certchips .cc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:13px;color:var(--soft)}
 @media(max-width:740px){.edu-grid{grid-template-columns:1fr}}
 .stackgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin-top:14px}
@@ -216,6 +244,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-siz
   .hero-grid{grid-template-columns:1fr;gap:38px}.portrait{order:-1}
   .about-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
   .cards3,.cards2{grid-template-columns:1fr}.topiclist{columns:1}
+}
+@media(max-width:1180px){
   .navlinks{position:fixed;inset:68px 0 auto 0;background:var(--bg);flex-direction:column;padding:18px 24px;gap:18px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:.3s;height:auto}
   .navlinks.open{transform:none}
   .menu-toggle{display:grid}
@@ -238,6 +268,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-siz
       <a href="#research" data-i18n="nav.research"></a>
       <a href="#speaking" data-i18n="nav.speaking"></a>
       <a href="#contact" data-i18n="nav.contact"></a>
+      <a class="navcta" href="/ai2026/" data-i18n="nav.courses"></a>
     </div>
     <div class="tools">
       <button class="iconbtn" id="lang" title="Language">TH</button>
@@ -332,7 +363,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-siz
     <h2 class="sec reveal" data-i18n="edu.title"></h2>
     <div class="edu-grid reveal">
       <div><div class="eduh" data-i18n="edu.degrees"></div><div id="edu-list"></div></div>
-      <div><div class="eduh" data-i18n="edu.certs"></div><div class="certchips" id="cert-list"></div></div>
+      <div><div class="eduh" data-i18n="edu.certs"></div><div class="certchips" id="cert-list"></div><a class="allcerts" href="certificates.html" data-i18n="edu.allcerts">View all certificates →</a></div>
     </div>
   </div>
 </section>
@@ -343,7 +374,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-siz
     <div class="eyebrow reveal" data-i18n="proj.eyebrow"></div>
     <h2 class="sec reveal" data-i18n="proj.title"></h2>
     <p class="lead reveal" style="margin-top:14px" data-i18n="proj.sub"></p>
-    <div class="grid cards3" id="project-cards" style="margin-top:36px"></div>
+    <div class="gfilters reveal" id="pfilters" style="margin-top:24px"></div>
+    <div class="grid cards3" id="project-cards"></div>
     <div class="gpager" id="project-pager"></div>
   </div>
 </section>
@@ -373,6 +405,15 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-siz
     <div class="pub-list" id="pub-list"></div>
     <div class="gpager" id="pub-pager"></div>
     <p class="lead reveal" style="margin-top:18px;font-size:14px">ORCID <a style="color:var(--accent)" href="https://orcid.org/0000-0001-6414-3607" target="_blank">0000-0001-6414-3607</a> · <span data-i18n="res.more"></span></p>
+  </div>
+</section>
+
+<!-- HONORS -->
+<section id="honors">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-i18n="hon.eyebrow"></div>
+    <h2 class="sec reveal" data-i18n="hon.title"></h2>
+    <div class="reveal" id="honor-list" style="margin-top:24px"></div>
   </div>
 </section>
 
@@ -417,7 +458,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-siz
 </section>
 </main>
 
-<div class="lightbox" id="lightbox"><span class="lx" id="lightClose">&times;</span><img id="lightImg" src="" alt=""><div class="lcap" id="lightCap"></div></div>
+<div class="lightbox" id="lightbox"><button class="lx" id="lightClose" aria-label="Close" style="background:none;border:0">&times;</button><img id="lightImg" src="" alt=""><div class="lcap" id="lightCap"></div></div>
 
 <footer>
   <div class="wrap foot">
@@ -431,6 +472,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-siz
 <script>
 const I18N = {
  en:{
+  "nav.courses":"My Courses","hon.eyebrow":"Recognition","hon.title":"Honors & Recognition","hon.Award":"Award","hon.Judge":"Judge","hon.Invited Speaker":"Invited Speaker","proj.all":"All","proj.demo":"Live demo","proj.soon":"Link coming soon","proj.feat":"Featured",
   "nav.about":"About","nav.expertise":"Expertise","nav.experience":"Experience","nav.education":"Education","nav.projects":"Projects","nav.research":"Research","nav.speaking":"Speaking","nav.contact":"Contact",
   "hero.kicker":"Available for advisory & collaboration","hero.iam":"Hi, I'm","hero.justa":"I am just a","hero.lead":"Ph.D. researcher and full-stack technology leader bridging advanced AI, software architecture, and business strategy — delivering national-scale healthcare platforms for government and enterprise solutions for clients worldwide.","hero.cta1":"Let's talk","hero.cta2":"Download CV",
   "stat.years":"Years in technology","stat.pubs":"Research publications","stat.countries":"Countries delivered (TH · CH · US)","stat.gov":"Government agencies served",
@@ -442,10 +484,11 @@ const I18N = {
   "spk.eyebrow":"Speaking & impact","spk.title":"Trusted by leading organizations","spk.sub":"Invited speaker, trainer, and consultant for government agencies, universities, and enterprises.","spk.topics":"Training topics","spk.lead":"Community leadership","spk.team":"Training team & co-speakers",
   "ct.eyebrow":"Get in touch","ct.title":"Let's build something meaningful.","ct.sub":"Open to advisory roles, research collaboration, speaking, and consulting engagements.","ct.cv":"Full CV (PDF)",
   "nav.gallery":"Gallery","gal.eyebrow":"Showcase","gal.title":"Work in pictures","gal.sub":"Real systems, field work, and deliverables — development, research, and SME consulting.","gal.all":"All","spk.docs":"Invitations from organizations",
-  "edu.eyebrow":"Background","edu.title":"Education & Certifications","edu.degrees":"Education","edu.certs":"Certifications & Licenses",
+  "edu.eyebrow":"Background","edu.title":"Education & Certifications","edu.degrees":"Education","edu.certs":"Certifications & Licenses","edu.allcerts":"View all certificates →",
   "foot.note":"Technology · Research · Business"
  },
  th:{
+  "nav.courses":"My Courses","hon.eyebrow":"เกียรติประวัติ","hon.title":"รางวัลและการยกย่อง","hon.Award":"รางวัล","hon.Judge":"กรรมการตัดสิน","hon.Invited Speaker":"วิทยากรรับเชิญ","proj.all":"ทั้งหมด","proj.demo":"ดูเดโม","proj.soon":"ลิงก์จะเพิ่มเร็วๆ นี้","proj.feat":"ผลงานเด่น",
   "nav.about":"เกี่ยวกับ","nav.expertise":"ความเชี่ยวชาญ","nav.experience":"ประสบการณ์","nav.education":"การศึกษา","nav.projects":"ผลงาน","nav.research":"งานวิจัย","nav.speaking":"วิทยากร","nav.contact":"ติดต่อ",
   "hero.kicker":"เปิดรับงานที่ปรึกษาและความร่วมมือ","hero.iam":"สวัสดีครับ ผมคือ","hero.justa":"ผมเป็นเพียง","hero.lead":"นักวิจัยระดับปริญญาเอกและผู้นำด้านเทคโนโลยีแบบ Full-Stack ที่เชื่อมโยง AI ขั้นสูง สถาปัตยกรรมซอฟต์แวร์ และกลยุทธ์ธุรกิจ — พัฒนาแพลตฟอร์มสาธารณสุขระดับประเทศให้ภาครัฐ และโซลูชันองค์กรให้ลูกค้าทั่วโลก","hero.cta1":"พูดคุยกัน","hero.cta2":"ดาวน์โหลด CV",
   "stat.years":"ปีในสายเทคโนโลยี","stat.pubs":"ผลงานวิจัยตีพิมพ์","stat.countries":"ประเทศที่ส่งมอบงาน (ไทย · สวิส · สหรัฐฯ)","stat.gov":"หน่วยงานภาครัฐที่ร่วมงาน",
@@ -457,7 +500,7 @@ const I18N = {
   "spk.eyebrow":"วิทยากรและผลกระทบ","spk.title":"ได้รับความไว้วางใจจากองค์กรชั้นนำ","spk.sub":"วิทยากร ผู้ฝึกอบรม และที่ปรึกษาให้หน่วยงานภาครัฐ มหาวิทยาลัย และองค์กรเอกชน","spk.topics":"หัวข้อบรรยาย","spk.lead":"บทบาทผู้นำในชุมชน","spk.team":"ทีมวิทยากรและผู้บรรยายร่วม",
   "ct.eyebrow":"ติดต่อ","ct.title":"มาสร้างสิ่งที่มีความหมายไปด้วยกัน","ct.sub":"ยินดีรับงานที่ปรึกษา ความร่วมมือด้านวิจัย การเป็นวิทยากร และงานให้คำปรึกษา","ct.cv":"CV ฉบับเต็ม (PDF)",
   "nav.gallery":"ผลงาน","gal.eyebrow":"แกลเลอรี","gal.title":"ผลงานจากภาพจริง","gal.sub":"ภาพระบบงานจริง งานภาคสนาม และผลงานส่งมอบ — พัฒนาระบบ งานวิจัย และที่ปรึกษา SME","gal.all":"ทั้งหมด","spk.docs":"งานที่ได้รับหนังสือเชิญจากหน่วยงาน",
-  "edu.eyebrow":"ภูมิหลัง","edu.title":"การศึกษาและใบรับรอง","edu.degrees":"การศึกษา","edu.certs":"ใบรับรองและใบอนุญาต",
+  "edu.eyebrow":"ภูมิหลัง","edu.title":"การศึกษาและใบรับรอง","edu.allcerts":"ดูเกียรติบัตรทั้งหมด →","edu.degrees":"การศึกษา","edu.certs":"ใบรับรองและใบอนุญาต",
   "foot.note":"เทคโนโลยี · งานวิจัย · ธุรกิจ"
  }
 };
@@ -532,7 +575,7 @@ const DATA={
 // sync factual lists from the master Excel (portfolio/assets/data.js)
 if (window.CVDATA) {
   const cd = window.CVDATA;
-  ["timeline","projects","pubs","clients","topics","members","gallery","documents","education","certifications","skills","publications","facts","expertise","stats","consulting","speaking"].forEach(k => { if (cd[k]) DATA[k] = cd[k]; });
+  ["timeline","projects","honors","pubs","clients","topics","members","gallery","documents","education","certifications","skills","publications","facts","expertise","stats","consulting","speaking"].forEach(k => { if (cd[k]) DATA[k] = cd[k]; });
   if (cd.featured_pub) DATA.featured_pub = cd.featured_pub;
   if (cd.site) {
     DATA.rotor = cd.site.rotor || DATA.rotor;
@@ -567,7 +610,12 @@ function render(){
   // timeline
   $("#timeline").innerHTML = DATA.timeline[lang].map(([w,h,o,p])=>`<div class="item"><div class="when">${w}</div><h3>${h}</h3><div class="org">${o}</div><p>${p}</p></div>`).join("");
   // projects
-  renderProjects();
+  setupProjects();
+  // honors
+  const hs=document.getElementById("honors");
+  if (DATA.honors && DATA.honors[lang].length){ hs.style.display="";
+    $("#honor-list").innerHTML = DATA.honors[lang].map(([y,t,h,o])=>`<div class="honor"><div class="hy">${y}</div><div><div class="ht"><span class="htype">${I18N[lang]["hon."+t]||t}</span>${h}</div><div class="ho">${o}</div></div></div>`).join("");
+  } else if (hs) hs.style.display="none";
   renderPubs();
   // clients
   $("#clients").innerHTML = DATA.clients.map(c=>`<div class="c">${c}</div>`).join("");
@@ -622,7 +670,7 @@ function renderGrid(){
 }
 function galGo(p){ const pages=galPageCount(); galPage=((p%pages)+pages)%pages; renderGrid(); }
 function galAuto(){ clearInterval(galTimer); if(galPageCount()>1) galTimer=setInterval(()=>galGo(galPage+1), 5000); }
-function openLight(i){ const g=(DATA.gallery||[])[i]; if(!g)return; clearInterval(galTimer); $("#lightImg").src=g.file; $("#lightCap").textContent=gcap(g); $("#lightbox").classList.add("open"); }
+function openLight(i){ const g=(DATA.gallery||[])[i]; if(!g)return; clearInterval(galTimer); $("#lightImg").src=g.file; $("#lightImg").alt=gcap(g); $("#lightCap").textContent=gcap(g); $("#lightbox").classList.add("open"); }
 // ---- shared pager (projects + publications), gallery-style ----
 const PROJ_PER=9, PUB_PER=5, FEATDOI="s41598-026-43387";
 let projPage=0, projTimer=null, pubPage=0, pubTimer=null;
@@ -635,12 +683,31 @@ function pagerControls(el,page,pages,goFn){
   el.querySelector('[data-d="1"]').onclick=()=>goFn(page+1);
   el.querySelectorAll(".gdot").forEach(d=>d.onclick=()=>goFn(+d.dataset.p));
 }
-function projItems(){ return (DATA.projects&&DATA.projects[lang])||[]; }
-function projResume(){ clearInterval(projTimer); if(Math.ceil(projItems().length/PROJ_PER)>1) projTimer=setInterval(()=>projGo(projPage+1),7000); }
+let projCat="__all";
+function projAll(){ return (DATA.projects&&DATA.projects[lang])||[]; }
+function projItems(){ const a=projAll(); return projCat==="__all"?a:a.filter(p=>p[0]===projCat); }
+function projResume(){ clearInterval(projTimer); if(Math.ceil(projItems().length/PROJ_PER)>1) projTimer=setInterval(()=>projGo(projPage+1),9000); }
+function esc(x){ return String(x).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
+function setupProjects(){
+  const all=projAll(), cats=["__all"].concat([...new Set(all.map(p=>p[0]).filter(Boolean))]);
+  if(projCat!=="__all" && !cats.includes(projCat)) projCat="__all";
+  const fw=$("#pfilters");
+  if(fw){ fw.innerHTML=cats.map(c=>`<button data-cat="${esc(c)}" class="${c===projCat?'active':''}">${c==="__all"?I18N[lang]["proj.all"]:esc(c)}</button>`).join("");
+    fw.querySelectorAll("button").forEach(b=>b.onclick=()=>{ projCat=b.dataset.cat; projPage=0; setupProjects(); }); }
+  renderProjects();
+}
+function projCard([cat,h,p,tags,links,feat,img]){
+  links=links||[]; const mini=cat==="Prototypes & Open Source";
+  const lk=links.length?`<div class="plinks">${links.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l||I18N[lang]["proj.demo"])} &#8599;</a>`).join("")}</div>`:"";
+  const tg=`<div class="tags">${(tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`;
+  const meta=`<div class="pmeta"><span class="tag">${esc(cat)}</span>${feat?`<span class="featb">★ ${I18N[lang]["proj.feat"]}</span>`:""}</div>`;
+  return `<div class="card${feat?' feat':''}${mini?' mini':''}">${img?`<img class="pimg" loading="lazy" src="${esc(img)}" alt="${esc(h)}" data-full="${esc(img)}">`:""}${meta}<h3>${h}</h3><p>${p}</p>${lk}${tg}</div>`;
+}
 function renderProjects(){
   const items=projItems(), pages=Math.max(1,Math.ceil(items.length/PROJ_PER));
   if(projPage>=pages)projPage=0;
-  $("#project-cards").innerHTML=items.slice(projPage*PROJ_PER,projPage*PROJ_PER+PROJ_PER).map(([cat,h,p,tags])=>`<div class="card"><div class="tag" style="display:inline-block;margin-bottom:12px">${cat}</div><h3>${h}</h3><p>${p}</p><div class="tags">${tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div></div>`).join("");
+  $("#project-cards").innerHTML=items.slice(projPage*PROJ_PER,projPage*PROJ_PER+PROJ_PER).map(projCard).join("");
+  $("#project-cards").querySelectorAll("img[data-full]").forEach(im=>im.onclick=()=>{ clearInterval(projTimer); $("#lightImg").src=im.dataset.full; $("#lightImg").alt=im.alt; $("#lightCap").textContent=im.alt; $("#lightbox").classList.add("open"); });
   pagerControls($("#project-pager"),projPage,pages,projGo); projResume();
 }
 function projGo(p){const pages=Math.max(1,Math.ceil(projItems().length/PROJ_PER));projPage=((p%pages)+pages)%pages;renderProjects();}

@@ -1,0 +1,8 @@
+{
+  "name": "thirayu-cv-build",
+  "private": true,
+  "description": "CV document generators (docx) for thirayume.github.io",
+  "dependencies": {
+    "docx": "9.7.1"
+  }
+}

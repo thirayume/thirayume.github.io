@@ -2,3 +2,9 @@ _*
 *.tmp
 .DS_Store
 Thumbs.db
+
+# build outputs (generated; PDFs in /cv and assets/*.js are committed)
+build/out/
+build/data.json
+build/node_modules/
+build/__pycache__/

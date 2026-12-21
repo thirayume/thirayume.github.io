@@ -104,13 +104,163 @@ window.CVDATA = {
  "projects": {
   "en": [
    [
+    "GeoAI & Spatial Data",
+    "Urban Heat & Green Space Simulator",
+    "Geospatial data platform that simulates urban heat and the cooling effect of green space for central Bangkok: what-if scenarios, a 2D/3D map with time slider and map swipe, a Thai Geo-LLM assistant that answers questions and drives the map, and one-click policy briefs (PDF/DOCX/GeoTIFF). Built on OGC API, STAC 1.0 and ISO 19115, with OIDC/RBAC, audit log and PDPA notice.",
+    [
+     "React 19",
+     "MapLibre GL",
+     "FastAPI",
+     "PostGIS",
+     "OGC API / STAC",
+     "Geo-LLM",
+     "Docker / Kubernetes"
+    ],
+    [
+     [
+      "",
+      "https://urbanheat-greenspace.vercel.app/"
+     ]
+    ],
+    true,
+    ""
+   ],
+   [
+    "AI & Healthcare",
+    "OV-GeoAI v3",
+    "Clinical bio-surveillance and GeoAI forecasting platform for the liver fluke Opisthorchis viverrini across Thailand, down to sub-district level. A multi-host ODE model, spatial GAM and gradient-boosting ensembles run on live weather data, giving early warning up to 180 days ahead, CMIP6 climate projections and GIS export (GeoTIFF, GeoPackage, QGIS styles).",
+    [
+     "Python",
+     "Streamlit",
+     "GeoAI",
+     "Leaflet",
+     "Epidemiological modelling",
+     "CMIP6"
+    ],
+    [
+     [
+      "",
+      "https://ov-geoai-v3.streamlit.app/"
+     ]
+    ],
+    true,
+    ""
+   ],
+   [
+    "Cybersecurity",
+    "Cyber Range & War-Game Platform",
+    "Cyber range and war-game platform for a national security organization: practice labs in seven formats (including SOC, log analysis, threat hunting and OT), competitions (Jeopardy, Attack-Defense, King of the Hill), multi-domain war games with SITREP, team communications and live scoring, and a Unity WebGL digital twin.",
+    [
+     "React 19",
+     "Vite",
+     "Three.js",
+     "Unity WebGL",
+     "CTF / A&D / KotH"
+    ],
+    [],
+    true,
+    ""
+   ],
+   [
+    "Enterprise & FinTech",
+    "ERP (Connect Diagnostics)",
+    "ERPNext implementation for a medical-devices company, with a UAT issue tracker (dashboard by module, department and priority) to steer go-live.",
+    [
+     "Frappe Framework",
+     "ERPNext",
+     "Google Apps Script"
+    ],
+    [],
+    false,
+    "assets/projects/cd-erpnext-uat.jpg"
+   ],
+   [
+    "Enterprise & FinTech",
+    "ERP (World Fert)",
+    "Sales web app and ERP integration for a fertilizer wholesaler: connects the Winspeed ERP (MSSQL) and truck scale to a real-time sales app with live updates and role-based login.",
+    [
+     "React 19",
+     "Vite",
+     "TypeScript",
+     "Tailwind CSS",
+     "Express 5",
+     "MSSQL",
+     "Socket.IO",
+     "Docker",
+     "Winspeed",
+     "Truckscale"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Enterprise & FinTech",
+    "Grocery_MiniERP",
+    "Point-of-sale and mini-ERP for a grocery business on AppSheet with a Google Sheets back end: a POS app and a back-office app (48 tables) for stock, purchasing and sales, plus a customer storefront web app in Google Apps Script with cart and order form. QA-tested end to end.",
+    [
+     "AppSheet",
+     "Google Apps Script",
+     "Google Sheets",
+     "POS",
+     "ERP"
+    ],
+    [],
+    false,
+    "assets/projects/grocery-storefront.jpg"
+   ],
+   [
+    "Enterprise & FinTech",
+    "Google Apps Script Solutions",
+    "Web apps on Google Workspace for schools and organizations: Smart School Office (student records, attendance, QR check-in, finance dashboard), KH-Saraban e-correspondence register, a personal health-record form with dashboard, and a research database.",
+    [
+     "Google Apps Script",
+     "Google Sheets",
+     "Web App",
+     "Dashboard"
+    ],
+    [
+     [
+      "Smart School Office",
+      "https://script.google.com/macros/s/AKfycbz2RlVNIjuaNmXAC2IMF-olZdNVKQm2HificPPjw9MjAb85WS_ZBL5i9gEpqNC9t2q2XA/exec"
+     ],
+     [
+      "KH-Saraban",
+      "https://script.google.com/macros/s/AKfycbx9mulq3R1-CV0LAPPWGkfx_WOkPf3A4SLnxE6l5JQE5cGE8dFmKHQZ6gIA_Q7-tLXYeQ/exec"
+     ],
+     [
+      "Research DB",
+      "https://script.google.com/macros/s/AKfycbw7LzGaqFZytCu01rrdOTfH-qZhxMO55ntp__R4kjCm_e4gVcvLwSIGIuky4BWCJdOf/exec"
+     ]
+    ],
+    false,
+    "assets/projects/gas-smart-school.jpg"
+   ],
+   [
+    "Global / PEZZ",
+    "GAS-C AI Suite",
+    "AI-assisted clinical workflow tools built on PEZZ's GAS-C records and clinical rules; every output is a draft that a physician confirms, edits or discards.",
+    [
+     ".NET",
+     "Python",
+     "LLM",
+     "Docker"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
     "AI & Healthcare",
     "AI-Snaily",
     "Real-time YOLO detection of liver-fluke host snails (98.7% accuracy) — basis of the 2026 Scientific Reports paper.",
     [
      "YOLO",
      "Computer Vision"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "AI & Healthcare",
@@ -118,7 +268,10 @@ window.CVDATA = {
     "Parasite-egg detection AI (OV, MIF, Cs, Ec, Al, Tt, Tspp) for DDC and NECTEC.",
     [
      "Deep Learning"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "AI & Healthcare",
@@ -126,7 +279,10 @@ window.CVDATA = {
     "Computer-vision diagnosis tools for DDC and Rajpracha Samasai Institute.",
     [
      "Computer Vision"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "AI & Healthcare",
@@ -135,7 +291,10 @@ window.CVDATA = {
     [
      "Dialogflow",
      "LINE API"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "AI & Healthcare",
@@ -143,7 +302,10 @@ window.CVDATA = {
     "Liver-fluke/CCA and elderly-fall self-risk screening tools.",
     [
      "Mobile"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "AI & Healthcare",
@@ -152,7 +314,10 @@ window.CVDATA = {
     [
      "GIS",
      "Web"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -161,7 +326,10 @@ window.CVDATA = {
     [
      ".NET Core 8",
      "Angular"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -171,7 +339,10 @@ window.CVDATA = {
      "ASP.NET Core",
      "React",
      "Azure"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -180,7 +351,10 @@ window.CVDATA = {
     [
      "Laravel",
      "Angular"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -189,7 +363,10 @@ window.CVDATA = {
     [
      "MT5",
      "n8n"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Global / PEZZ",
@@ -198,7 +375,10 @@ window.CVDATA = {
     [
      "VB.NET",
      "SQL Server"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Global / PEZZ",
@@ -207,7 +387,10 @@ window.CVDATA = {
     [
      "iOS",
      "Android"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Mobile & Web",
@@ -216,7 +399,10 @@ window.CVDATA = {
     [
      "Android",
      "WCF"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Mobile & Web",
@@ -225,7 +411,10 @@ window.CVDATA = {
     [
      "Ionic",
      "GIS"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Mobile & Web",
@@ -233,7 +422,10 @@ window.CVDATA = {
     "Desktop applications (C#, Speech API).",
     [
      "C#"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -243,7 +435,10 @@ window.CVDATA = {
      "React",
      "React Native",
      "Laravel"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -252,7 +447,10 @@ window.CVDATA = {
     [
      "React",
      "Passkey"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -261,7 +459,10 @@ window.CVDATA = {
     [
      "Laravel",
      "React"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -270,7 +471,10 @@ window.CVDATA = {
     [
      "Laravel",
      "React"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -280,7 +484,10 @@ window.CVDATA = {
      "Python",
      "Odoo",
      "FastAPI"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "AI & Healthcare",
@@ -290,7 +497,10 @@ window.CVDATA = {
      "Angular",
      "Python",
      "LINE LIFF"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "AI & Healthcare",
@@ -298,7 +508,10 @@ window.CVDATA = {
     "Malaria exam & e-certificate platform",
     [
      "MERN"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "AI & Healthcare",
@@ -307,7 +520,10 @@ window.CVDATA = {
     [
      "Angular",
      "LINE LIFF"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Research & Systems",
@@ -315,7 +531,10 @@ window.CVDATA = {
     "Research Project Management System",
     [
      "MERN"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Research & Systems",
@@ -323,7 +542,10 @@ window.CVDATA = {
     "Laboratory & research-unit management system",
     [
      "MERN"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Research & Systems",
@@ -332,7 +554,10 @@ window.CVDATA = {
     [
      "Angular",
      "LINE LIFF"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "AI & Healthcare",
@@ -342,7 +567,10 @@ window.CVDATA = {
      "MERN",
      "Python",
      "Raspberry Pi"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Community",
@@ -350,7 +578,10 @@ window.CVDATA = {
     "Thai Programmer Association career-path roadmap",
     [
      "GitHub"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -359,7 +590,10 @@ window.CVDATA = {
     [
      "Laravel",
      "Angular"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -369,29 +603,311 @@ window.CVDATA = {
      ".NET Core",
      "React",
      "React Native"
-    ]
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "Lotus Bite",
+    "Details coming soon.",
+    [
+     "Web App"
+    ],
+    [
+     [
+      "",
+      "https://lotus-bite.vercel.app/"
+     ]
+    ],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "CareCircle",
+    "One household platform for elderly care and pet health: caregiver dashboard, activity log, invitations and LINE login.",
+    [
+     "React",
+     "TypeScript",
+     "Supabase",
+     "LINE Login"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "PetTrack+",
+    "Pet health SaaS: multiple pets, weight and mood logs, vaccine tracking and reminders by email and LINE.",
+    [
+     "React",
+     "TypeScript",
+     "Supabase",
+     "LINE"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "Baby Mania",
+    "Baby growth tracker: growth charts, vaccine schedule and milestones, with PDPA notice.",
+    [
+     "React",
+     "TypeScript",
+     "Supabase"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "SubdisTH-Que",
+    "Queue and appointment system for sub-district health centres: patient portal, pharmacy queue, queue boards and analytics.",
+    [
+     "React",
+     "TypeScript",
+     "Supabase"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "Examinator Hub",
+    "Exam-event management: venues, registrations, users and reports.",
+    [
+     "React",
+     "TypeScript",
+     "Supabase"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "Skill Certification Platform",
+    "Booking and payment for skill-certification sessions, with internal, external and admin dashboards.",
+    [
+     "React",
+     "TypeScript",
+     "Supabase",
+     "Payments"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "Thai Portfolio Dashboard",
+    "Multi-asset passive-income tracker for Thai investors: stocks, REITs, gold, bonds, forex and crypto.",
+    [
+     "React",
+     "TypeScript",
+     "Supabase"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "Larva Hunter AR",
+    "Augmented-reality game with procedurally generated mosquito larvae, for dengue-prevention education.",
+    [
+     "A-Frame",
+     "AR.js",
+     "Three.js"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "Indoor Stockpile Drone",
+    "GPS-denied drone reference pipeline that estimates indoor stockpile volume: flight-pattern simulation (PX4/ArduPilot SITL) and OpenSfM reconstruction.",
+    [
+     "Python",
+     "MAVSDK",
+     "OpenSfM",
+     "Photogrammetry"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "Predictive Purchasing",
+    "Purchase forecasting for an online retailer with Seasonal ARIMA, from data cleansing to model evaluation.",
+    [
+     "Python",
+     "Jupyter",
+     "SARIMA",
+     "Time series"
+    ],
+    [],
+    false,
+    ""
+   ]
+  ],
+  "th": [
+   [
+    "GeoAI & Spatial Data",
+    "Urban Heat & Green Space Simulator",
+    "แพลตฟอร์มข้อมูลภูมิสารสนเทศที่จำลองความร้อนในเมืองและผลการลดอุณหภูมิของพื้นที่สีเขียวในกรุงเทพฯ ชั้นใน — จำลองสถานการณ์ What-If แผนที่ 2D/3D พร้อมแถบเลื่อนเวลา ผู้ช่วย Thai Geo-LLM ที่ถามตอบและสั่งแผนที่ได้ และออกรายงาน Policy Brief (PDF/DOCX/GeoTIFF) ได้ในคลิกเดียว รองรับมาตรฐาน OGC API, STAC 1.0, ISO 19115 พร้อม OIDC/RBAC, audit log และประกาศ PDPA",
+    [
+     "React 19",
+     "MapLibre GL",
+     "FastAPI",
+     "PostGIS",
+     "OGC API / STAC",
+     "Geo-LLM",
+     "Docker / Kubernetes"
+    ],
+    [
+     [
+      "",
+      "https://urbanheat-greenspace.vercel.app/"
+     ]
+    ],
+    true,
+    ""
+   ],
+   [
+    "AI & Healthcare",
+    "OV-GeoAI v3",
+    "แพลตฟอร์มเฝ้าระวังทางคลินิกและพยากรณ์เชิงพื้นที่ (GeoAI) ของพยาธิใบไม้ตับ Opisthorchis viverrini ทั่วประเทศไทยถึงระดับตำบล ใช้แบบจำลอง ODE หลายโฮสต์ Spatial GAM และ Gradient Boosting ร่วมกับข้อมูลสภาพอากาศแบบเรียลไทม์ แจ้งเตือนล่วงหน้าได้ถึง 180 วัน พร้อมภาพฉายภูมิอากาศ CMIP6 และส่งออกข้อมูล GIS (GeoTIFF, GeoPackage, QGIS)",
+    [
+     "Python",
+     "Streamlit",
+     "GeoAI",
+     "Leaflet",
+     "Epidemiological modelling",
+     "CMIP6"
+    ],
+    [
+     [
+      "",
+      "https://ov-geoai-v3.streamlit.app/"
+     ]
+    ],
+    true,
+    ""
+   ],
+   [
+    "Cybersecurity",
+    "Cyber Range & War-Game Platform",
+    "แพลตฟอร์ม Cyber Range และ War Game สำหรับหน่วยงานด้านความมั่นคง — ห้องฝึก 7 รูปแบบ (เช่น SOC, Log Analysis, Threat Hunting, OT) การแข่งขัน Jeopardy, Attack-Defense, King of the Hill การฝึก War Game หลายมิติพร้อม SITREP การสื่อสารในทีมและระบบคะแนนแบบเรียลไทม์ และ Digital Twin ด้วย Unity WebGL",
+    [
+     "React 19",
+     "Vite",
+     "Three.js",
+     "Unity WebGL",
+     "CTF / A&D / KotH"
+    ],
+    [],
+    true,
+    ""
    ],
    [
     "Enterprise & FinTech",
     "ERP (Connect Diagnostics)",
-    "ERPNext Implementation for Medical Devices Company",
+    "วางระบบ ERPNext สำหรับธุรกิจเครื่องมือแพทย์ พร้อมระบบติดตามปัญหาช่วง UAT (แดชบอร์ดแยกตามโมดูล แผนก และระดับความสำคัญ) เพื่อคุมการขึ้นระบบจริง",
     [
      "Frappe Framework",
-     "ERPNext"
-    ]
+     "ERPNext",
+     "Google Apps Script"
+    ],
+    [],
+    false,
+    "assets/projects/cd-erpnext-uat.jpg"
    ],
    [
     "Enterprise & FinTech",
     "ERP (World Fert)",
-    "ERP for Fertilize Wholesaler",
+    "เว็บแอปฝ่ายขายและระบบเชื่อมต่อ ERP สำหรับผู้ค้าส่งปุ๋ย — เชื่อม Winspeed ERP (MSSQL) และเครื่องชั่งรถบรรทุกเข้ากับแอปขายแบบเรียลไทม์ พร้อมสิทธิ์ผู้ใช้ตามบทบาท",
     [
-     "Next.js",
+     "React 19",
+     "Vite",
+     "TypeScript",
+     "Tailwind CSS",
+     "Express 5",
+     "MSSQL",
+     "Socket.IO",
+     "Docker",
      "Winspeed",
      "Truckscale"
-    ]
-   ]
-  ],
-  "th": [
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Enterprise & FinTech",
+    "Grocery_MiniERP",
+    "ระบบขายหน้าร้าน (POS) และ Mini-ERP สำหรับร้านขายของชำ บน AppSheet ใช้ Google Sheets เป็นฐานข้อมูล — แอป POS และแอปหลังบ้าน (48 ตาราง) สำหรับสต็อก จัดซื้อ และขาย พร้อมหน้าร้านออนไลน์ด้วย Google Apps Script มีตะกร้าสินค้าและฟอร์มสั่งซื้อ ผ่านการทดสอบ QA ครบทุกขั้นตอน",
+    [
+     "AppSheet",
+     "Google Apps Script",
+     "Google Sheets",
+     "POS",
+     "ERP"
+    ],
+    [],
+    false,
+    "assets/projects/grocery-storefront.jpg"
+   ],
+   [
+    "Enterprise & FinTech",
+    "Google Apps Script Solutions",
+    "เว็บแอปบน Google Workspace สำหรับโรงเรียนและองค์กร — Smart School Office (ข้อมูลนักเรียน เช็กชื่อ QR Code แดชบอร์ดการเงิน) ระบบทะเบียนหนังสือรับ-ส่ง KH-Saraban แบบฟอร์มข้อมูลสุขภาพส่วนบุคคลพร้อมแดชบอร์ด และฐานข้อมูลระบบวิจัย",
+    [
+     "Google Apps Script",
+     "Google Sheets",
+     "Web App",
+     "Dashboard"
+    ],
+    [
+     [
+      "Smart School Office",
+      "https://script.google.com/macros/s/AKfycbz2RlVNIjuaNmXAC2IMF-olZdNVKQm2HificPPjw9MjAb85WS_ZBL5i9gEpqNC9t2q2XA/exec"
+     ],
+     [
+      "KH-Saraban",
+      "https://script.google.com/macros/s/AKfycbx9mulq3R1-CV0LAPPWGkfx_WOkPf3A4SLnxE6l5JQE5cGE8dFmKHQZ6gIA_Q7-tLXYeQ/exec"
+     ],
+     [
+      "Research DB",
+      "https://script.google.com/macros/s/AKfycbw7LzGaqFZytCu01rrdOTfH-qZhxMO55ntp__R4kjCm_e4gVcvLwSIGIuky4BWCJdOf/exec"
+     ]
+    ],
+    false,
+    "assets/projects/gas-smart-school.jpg"
+   ],
+   [
+    "Global / PEZZ",
+    "GAS-C AI Suite",
+    "เครื่องมือ AI ช่วยงานคลินิก สร้างบนข้อมูล GAS-C และกฎทางคลินิกของ PEZZ ทุกผลลัพธ์เป็นร่างให้แพทย์ยืนยัน แก้ไข หรือปฏิเสธ",
+    [
+     ".NET",
+     "Python",
+     "LLM",
+     "Docker"
+    ],
+    [],
+    false,
+    ""
+   ],
    [
     "AI & Healthcare",
     "AI-Snaily",
@@ -399,7 +915,10 @@ window.CVDATA = {
     [
      "YOLO",
      "Computer Vision"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "AI & Healthcare",
@@ -407,7 +926,10 @@ window.CVDATA = {
     "ระบบ AI ตรวจหาไข่พยาธิ ให้กรมควบคุมโรคและ NECTEC",
     [
      "Deep Learning"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "AI & Healthcare",
@@ -415,7 +937,10 @@ window.CVDATA = {
     "เครื่องมือวินิจฉัยด้วยคอมพิวเตอร์วิทัศน์",
     [
      "Computer Vision"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "AI & Healthcare",
@@ -424,7 +949,10 @@ window.CVDATA = {
     [
      "Dialogflow",
      "LINE API"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "AI & Healthcare",
@@ -432,7 +960,10 @@ window.CVDATA = {
     "เครื่องมือคัดกรองความเสี่ยงพยาธิใบไม้ตับ-มะเร็งท่อน้ำดี และการหกล้มผู้สูงอายุ",
     [
      "Mobile"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "AI & Healthcare",
@@ -441,7 +972,10 @@ window.CVDATA = {
     [
      "GIS",
      "Web"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -450,7 +984,10 @@ window.CVDATA = {
     [
      ".NET Core 8",
      "Angular"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -460,7 +997,10 @@ window.CVDATA = {
      "ASP.NET Core",
      "React",
      "Azure"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -469,7 +1009,10 @@ window.CVDATA = {
     [
      "Laravel",
      "Angular"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -478,7 +1021,10 @@ window.CVDATA = {
     [
      "MT5",
      "n8n"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Global / PEZZ",
@@ -487,7 +1033,10 @@ window.CVDATA = {
     [
      "VB.NET",
      "SQL Server"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Global / PEZZ",
@@ -496,7 +1045,10 @@ window.CVDATA = {
     [
      "iOS",
      "Android"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Mobile & Web",
@@ -505,7 +1057,10 @@ window.CVDATA = {
     [
      "Android",
      "WCF"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Mobile & Web",
@@ -514,7 +1069,10 @@ window.CVDATA = {
     [
      "Ionic",
      "GIS"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Mobile & Web",
@@ -522,7 +1080,10 @@ window.CVDATA = {
     "โปรแกรมเดสก์ท็อป (C#, Speech API)",
     [
      "C#"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -532,7 +1093,10 @@ window.CVDATA = {
      "React",
      "React Native",
      "Laravel"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -541,7 +1105,10 @@ window.CVDATA = {
     [
      "React",
      "Passkey"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -550,7 +1117,10 @@ window.CVDATA = {
     [
      "Laravel",
      "React"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -559,7 +1129,10 @@ window.CVDATA = {
     [
      "Laravel",
      "React"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -569,7 +1142,10 @@ window.CVDATA = {
      "Python",
      "Odoo",
      "FastAPI"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "AI & Healthcare",
@@ -579,7 +1155,10 @@ window.CVDATA = {
      "Angular",
      "Python",
      "LINE LIFF"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "AI & Healthcare",
@@ -587,7 +1166,10 @@ window.CVDATA = {
     "ระบบสอบและออกใบรับรองมาลาเรียออนไลน์",
     [
      "MERN"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "AI & Healthcare",
@@ -596,7 +1178,10 @@ window.CVDATA = {
     [
      "Angular",
      "LINE LIFF"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Research & Systems",
@@ -604,7 +1189,10 @@ window.CVDATA = {
     "ระบบบริหารโครงการวิจัย",
     [
      "MERN"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Research & Systems",
@@ -612,7 +1200,10 @@ window.CVDATA = {
     "ระบบบริหารห้องปฏิบัติการและหน่วยวิจัย",
     [
      "MERN"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Research & Systems",
@@ -621,7 +1212,10 @@ window.CVDATA = {
     [
      "Angular",
      "LINE LIFF"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "AI & Healthcare",
@@ -631,7 +1225,10 @@ window.CVDATA = {
      "MERN",
      "Python",
      "Raspberry Pi"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Community",
@@ -639,7 +1236,10 @@ window.CVDATA = {
     "โร้ดแมปเส้นทางอาชีพ สมาคมโปรแกรมเมอร์ไทย",
     [
      "GitHub"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -648,7 +1248,10 @@ window.CVDATA = {
     [
      "Laravel",
      "Angular"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -658,26 +1261,275 @@ window.CVDATA = {
      ".NET Core",
      "React",
      "React Native"
-    ]
+    ],
+    [],
+    false,
+    ""
    ],
    [
-    "Enterprise & FinTech",
-    "ERP (Connect Diagnostics)",
-    "ERPNext สำหรับธุรกิจ Medical Devices",
+    "Prototypes & Open Source",
+    "Lotus Bite",
+    "รายละเอียดจะเผยแพร่เร็วๆ นี้",
     [
-     "Frappe Framework",
-     "ERPNext"
-    ]
+     "Web App"
+    ],
+    [
+     [
+      "",
+      "https://lotus-bite.vercel.app/"
+     ]
+    ],
+    false,
+    ""
    ],
    [
-    "Enterprise & FinTech",
-    "ERP (World Fert)",
-    "ERP สำหรับผู้ค้าส่งปุ๋ย",
+    "Prototypes & Open Source",
+    "CareCircle",
+    "แพลตฟอร์มดูแลผู้สูงอายุและสุขภาพสัตว์เลี้ยงในบ้านเดียว — แดชบอร์ดผู้ดูแล บันทึกกิจกรรม เชิญสมาชิก และ LINE Login",
     [
-     "Next.js",
-     "Winspeed",
-     "Truckscale"
-    ]
+     "React",
+     "TypeScript",
+     "Supabase",
+     "LINE Login"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "PetTrack+",
+    "SaaS ดูแลสุขภาพสัตว์เลี้ยง — หลายตัว บันทึกน้ำหนักและอารมณ์ ติดตามวัคซีน แจ้งเตือนทางอีเมลและ LINE",
+    [
+     "React",
+     "TypeScript",
+     "Supabase",
+     "LINE"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "Baby Mania",
+    "ติดตามพัฒนาการลูกน้อย — กราฟการเจริญเติบโต ตารางวัคซีน และพัฒนาการสำคัญ พร้อมประกาศ PDPA",
+    [
+     "React",
+     "TypeScript",
+     "Supabase"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "SubdisTH-Que",
+    "ระบบคิวและนัดหมายสำหรับ รพ.สต. — พอร์ทัลผู้ป่วย คิวห้องยา จอแสดงคิว และรายงานสถิติ",
+    [
+     "React",
+     "TypeScript",
+     "Supabase"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "Examinator Hub",
+    "ระบบจัดการการสอบ — สนามสอบ การลงทะเบียน ผู้ใช้ และรายงาน",
+    [
+     "React",
+     "TypeScript",
+     "Supabase"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "Skill Certification Platform",
+    "ระบบจองและชำระเงินรอบทดสอบมาตรฐานฝีมือ พร้อมแดชบอร์ดภายใน ภายนอก และผู้ดูแล",
+    [
+     "React",
+     "TypeScript",
+     "Supabase",
+     "Payments"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "Thai Portfolio Dashboard",
+    "แดชบอร์ดติดตามพอร์ตรายได้แบบ Passive หลายสินทรัพย์สำหรับนักลงทุนไทย — หุ้น REITs ทอง ตราสารหนี้ ค่าเงิน และคริปโต",
+    [
+     "React",
+     "TypeScript",
+     "Supabase"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "Larva Hunter AR",
+    "เกม AR ล่าลูกน้ำยุงที่สร้างแบบ Procedural เพื่อการเรียนรู้การป้องกันไข้เลือดออก",
+    [
+     "A-Frame",
+     "AR.js",
+     "Three.js"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "Indoor Stockpile Drone",
+    "ต้นแบบโดรนประเมินปริมาตรกองวัสดุในอาคารที่ไม่มี GPS — จำลองเส้นทางบิน (PX4/ArduPilot SITL) และสร้างแบบจำลอง 3 มิติด้วย OpenSfM",
+    [
+     "Python",
+     "MAVSDK",
+     "OpenSfM",
+     "Photogrammetry"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "Prototypes & Open Source",
+    "Predictive Purchasing",
+    "พยากรณ์ยอดจัดซื้อของร้านค้าออนไลน์ด้วย Seasonal ARIMA ตั้งแต่ทำความสะอาดข้อมูลถึงประเมินโมเดล",
+    [
+     "Python",
+     "Jupyter",
+     "SARIMA",
+     "Time series"
+    ],
+    [],
+    false,
+    ""
+   ]
+  ]
+ },
+ "honors": {
+  "en": [
+   [
+    "2022",
+    "Award",
+    "Student of the Year 2021 Award — “Best Modernized”",
+    "Translational Medicine Program, Institute of Medicine, Suranaree University of Technology"
+   ],
+   [
+    "2019",
+    "Judge",
+    "Chief Technical Judge — Graphic Design Technology and Web Design & Development, 28th National Skill Competition (regional round)",
+    "WorldSkills Thailand — Institute for Skill Development Region 5, Nakhon Ratchasima"
+   ],
+   [
+    "2018",
+    "Invited Speaker",
+    "Featured Speaker — 4th Conference on Public Health in Asia (COPHA 2018), Hiroshima, Japan",
+    "COPHA / INTESDA"
+   ],
+   [
+    "2018",
+    "Award",
+    "Outstanding Alumnus — Tessaban 2 School (Wat Samorai)",
+    "Nakhon Ratchasima City Municipality"
+   ],
+   [
+    "2017",
+    "Invited Speaker",
+    "Plenary Speaker — 4th Asian Symposium on Healthcare Without Borders, Hiroshima, Japan",
+    "INTESDA"
+   ],
+   [
+    "2017",
+    "Judge",
+    "Technical Judge — Web Design and Development, 27th National Skill Competition (regional round)",
+    "WorldSkills Thailand — Institute for Skill Development Region 5, Nakhon Ratchasima"
+   ],
+   [
+    "2016",
+    "Invited Speaker",
+    "Selected Presenter — 3rd Asian Symposium on Healthcare Without Borders (HWB-ICT4HD 2016), Fukuoka, Japan",
+    "INTESDA"
+   ],
+   [
+    "2016",
+    "Award",
+    "Honorable Mention — e-Learning Courseware Contest, FY2016",
+    "Nakhon Ratchasima Rajabhat University"
+   ],
+   [
+    "2011",
+    "Award",
+    "2nd Runner-up — KM Contest: Knowledge Management with Facebook",
+    "Rajamangala University of Technology Isan"
+   ]
+  ],
+  "th": [
+   [
+    "2022",
+    "Award",
+    "รางวัลนักศึกษาดีเด่นประจำปี 2021 — Best Modernized",
+    "หลักสูตร Translational Medicine สำนักวิชาแพทยศาสตร์ มหาวิทยาลัยเทคโนโลยีสุรนารี"
+   ],
+   [
+    "2019",
+    "Judge",
+    "ประธานกรรมการเทคนิค สาขา Graphic Design Technology และ Web Design and Development การแข่งขันฝีมือแรงงานแห่งชาติ ครั้งที่ 28 ระดับภาค",
+    "WorldSkills Thailand — สถาบันพัฒนาฝีมือแรงงาน 5 นครราชสีมา"
+   ],
+   [
+    "2018",
+    "Invited Speaker",
+    "Featured Speaker — การประชุม COPHA 2018 เมืองฮิโรชิมา ประเทศญี่ปุ่น",
+    "COPHA / INTESDA"
+   ],
+   [
+    "2018",
+    "Award",
+    "ศิษย์เก่าดีเด่น โรงเรียนเทศบาล 2 (วัดสมอราย)",
+    "เทศบาลนครนครราชสีมา"
+   ],
+   [
+    "2017",
+    "Invited Speaker",
+    "Plenary Speaker — 4th Asian Symposium on Healthcare Without Borders เมืองฮิโรชิมา ประเทศญี่ปุ่น",
+    "INTESDA"
+   ],
+   [
+    "2017",
+    "Judge",
+    "กรรมการเทคนิค สาขา Web Design and Development การแข่งขันฝีมือแรงงานแห่งชาติ ครั้งที่ 27 ระดับภาค",
+    "WorldSkills Thailand — สถาบันพัฒนาฝีมือแรงงาน 5 นครราชสีมา"
+   ],
+   [
+    "2016",
+    "Invited Speaker",
+    "ผู้นำเสนอที่ได้รับคัดเลือก — HWB-ICT4HD 2016 เมืองฟุกุโอกะ ประเทศญี่ปุ่น",
+    "INTESDA"
+   ],
+   [
+    "2016",
+    "Award",
+    "รางวัลชมเชย การประกวดสื่อบทเรียนออนไลน์ (e-Learning) ปีงบประมาณ 2559",
+    "มหาวิทยาลัยราชภัฏนครราชสีมา"
+   ],
+   [
+    "2011",
+    "Award",
+    "รางวัลรองชนะเลิศอันดับ 2 การประกวด KM — การจัดการความรู้ด้วย Facebook",
+    "มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน"
    ]
   ]
  },
@@ -2510,7 +3362,12 @@ window.CVDATA = {
    "National Skill Standard — Micro-Computer Technician, Level 1 (Ministry of Labour) [บฝร.1-4-21-001-0013-57]",
    "ThaiSP: Service Provider [SP57X95]",
    "Certified Thai SME Coach [8307]",
-   "Public Debt Management Office (PDMO), Ministry of Finance — Thai Consultant Database [หมายเลข 6481 ระดับ 3]"
+   "Public Debt Management Office (PDMO), Ministry of Finance — Thai Consultant Database [หมายเลข 6481 ระดับ 3]",
+   "Good Clinical Practice — ICH GCP E6(R3) (MedResNet, 2026) [MRNSL-2026-00150]",
+   "AI Pass TH — 72 course certificates (ONDE, Ministry of Digital Economy and Society)",
+   "Gemini Certified Educator (Google for Education, 2025–2028)",
+   "Google Business Intelligence Professional Certificate (Coursera)",
+   "Google IT Support Professional Certificate (Coursera)"
   ],
   "th": [
    "Super AI Engineer ระดับ 1 (AIAT) [22p21i0089]",
@@ -2520,7 +3377,12 @@ window.CVDATA = {
    "มาตรฐานฝีมือแรงงาน ช่างไมโครคอมพิวเตอร์ ระดับ 1 [บฝร.1-4-21-001-0013-57]",
    "ThaiSP: Service Provider [SP57X95]",
    "Thai SME Coach [8307]",
-   "ที่ปรึกษาไทย ศูนย์ข้อมูลที่ปรึกษา สำนักงานบริหารหนี้สาธารณะ (สบน.) [หมายเลข 6481 ระดับ 3]"
+   "ที่ปรึกษาไทย ศูนย์ข้อมูลที่ปรึกษา สำนักงานบริหารหนี้สาธารณะ (สบน.) [หมายเลข 6481 ระดับ 3]",
+   "การปฏิบัติการวิจัยทางคลินิกที่ดี ICH GCP E6(R3) (MedResNet, 2569) [MRNSL-2026-00150]",
+   "AI Pass TH — ใบรับรอง 72 หลักสูตร (สำนักงานคณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ)",
+   "Gemini Certified Educator (Google for Education, 2568–2571)",
+   "Google Business Intelligence Professional Certificate (Coursera)",
+   "Google IT Support Professional Certificate (Coursera)"
   ]
  },
  "skills": {
@@ -3022,6 +3884,24 @@ window.CVDATA = {
     "Ministry of Public Health",
     "AI in healthcare",
     "Speaker/Trainer"
+   ],
+   [
+    "29 Apr 2018",
+    "COPHA / INTESDA",
+    "Kunlom: a self-risk assessment for falling among the elderly",
+    "Featured Speaker"
+   ],
+   [
+    "1–3 Aug 2017",
+    "INTESDA",
+    "Health application development in real life",
+    "Plenary Speaker"
+   ],
+   [
+    "3–5 Nov 2016",
+    "INTESDA",
+    "SUTOVCCA application: a high-potential tool for screening liver fluke and cholangiocarcinoma",
+    "Selected Presenter"
    ]
   ],
   "th": [
@@ -3108,6 +3988,24 @@ window.CVDATA = {
     "กระทรวงสาธารณสุข",
     "AI ด้านสุขภาพ",
     "Speaker/Trainer"
+   ],
+   [
+    "29 Apr 2018",
+    "COPHA / INTESDA",
+    "Kunlom: แอปประเมินความเสี่ยงการหกล้มด้วยตนเองในผู้สูงอายุ",
+    "Featured Speaker"
+   ],
+   [
+    "1–3 Aug 2017",
+    "INTESDA",
+    "การพัฒนาแอปพลิเคชันสุขภาพในการใช้งานจริง",
+    "Plenary Speaker"
+   ],
+   [
+    "3–5 Nov 2016",
+    "INTESDA",
+    "แอป SUTOVCCA: เครื่องมือคัดกรองพยาธิใบไม้ตับและมะเร็งท่อน้ำดี",
+    "Selected Presenter"
    ]
   ]
  },
