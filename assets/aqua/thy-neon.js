@@ -24,16 +24,28 @@ function emit() {
   document.dispatchEvent(new CustomEvent("thy-neon:change", { detail: { ...state } }));
 }
 
+// The first Data API call after a long idle can carry a stale token and come back without "true".
+// Re-read the session (which renews the token) and ask once more before calling someone a non-admin.
+async function checkAdmin() {
+  for (let i = 0; i < 2; i++) {
+    const { data, error, status } = await client.rpc("is_admin");
+    if (data === true) return true;
+    if (i === 0) {
+      console.info("[thy-neon] is_admin not confirmed, retrying", status, error && error.message);
+      await new Promise(r => setTimeout(r, 500));
+      await client.auth.getSession();
+    }
+  }
+  return false;
+}
+
 async function refresh() {
   if (!client) return state;
   try {
     const { data } = await client.auth.getSession();
     state.user = data && data.session ? { id: data.user.id, email: data.user.email, name: data.user.name, image: data.user.image } : null;
     state.isAdmin = false;
-    if (state.user) {
-      const { data: adm } = await client.rpc("is_admin");
-      state.isAdmin = adm === true;
-    }
+    if (state.user) state.isAdmin = await checkAdmin();
   } catch (err) {
     console.warn("[thy-neon] session check failed", err);
     state.user = null; state.isAdmin = false;

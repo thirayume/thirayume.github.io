@@ -56,13 +56,14 @@ function gate(title, text, { signIn = false, signOut = false } = {}) {
   tabsEl.hidden = true;
   main.innerHTML = `<div class="adm-gate"><h1 class="adm-h">${title}</h1><p class="adm-muted">${text}</p>
     ${signIn ? '<button type="button" class="adm-btn adm-btn--pri" data-act="signin">เข้าสู่ระบบด้วย Google</button>' : ""}
-    ${signOut ? '<button type="button" class="adm-btn" data-act="signout">ออกจากระบบ แล้วใช้บัญชีอื่น</button>' : ""}
+    ${signOut ? '<button type="button" class="adm-btn adm-btn--pri" data-act="retry">ลองตรวจสิทธิ์อีกครั้ง</button> <button type="button" class="adm-btn" data-act="signout">ออกจากระบบ แล้วใช้บัญชีอื่น</button>' : ""}
     <p><a href="../">← กลับหน้าเว็บไซต์</a></p></div>`;
 }
 document.addEventListener("click", async e => {
   const a = e.target.closest("[data-act]"); if (!a) return;
   if (a.dataset.act === "signin") N.signIn();
   if (a.dataset.act === "signout") { await N.signOut(); location.reload(); }
+  if (a.dataset.act === "retry") location.reload();
 });
 
 function go(tab) {
