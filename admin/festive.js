@@ -3,9 +3,17 @@
    visitors without a rebuild. Row-Level Security allows writes from admins only. */
 import { yearList, byId, bkk, needsApproval, isLive, present, thaiDate, occurrence, MOVING } from "../assets/festive/calendar.js";
 
+/** The first request on a fresh Neon connection can lose the signed-in user (its JWT extension loads mid-request), so an admin
+    is briefly treated as a visitor: writes are refused and private rows look empty. Asking again reuses the warm connection. */
+async function retry(run, bad = r => /row-level security/i.test(r.error?.message || "")) {
+  let r = await run();
+  for (let i = 0; i < 3 && bad(r); i++) { await new Promise(f => setTimeout(f, 250 * (i + 1))); r = await run(); }
+  return r;
+}
+
 export default async function festiveView({ db, main, esc, ok, toast }) {
   const $ = s => main.querySelector(s), today = bkk(Date.now()).date;
-  const [cr, rr] = await Promise.all([db.from("site_festive_control").select("*"), db.from("site_festive_review").select("*")]);
+  const [cr, rr] = await Promise.all([db.from("site_festive_control").select("*"), retry(() => db.from("site_festive_review").select("*"), r => !r.error && !r.data?.length)]);
   const dbDown = !!(cr.error || rr.error); if (dbDown) console.warn("[admin] festive tables", cr.error || rr.error);
   const control = Object.fromEntries((cr.data || []).map(r => [r.id, r])), notes = Object.fromEntries((rr.data || []).map(r => [r.id, r.note]));
   const thisYear = +today.slice(0, 4);
@@ -77,12 +85,12 @@ export default async function festiveView({ db, main, esc, ok, toast }) {
   async function save(id, patch, msg) {
     const old = control[id] || { id, status: "auto", approved_year: null, override: {} };
     const row = { id, status: old.status, approved_year: old.approved_year, override: old.override || {}, ...patch, updated_at: new Date().toISOString() };
-    if (!ok(await db.from("site_festive_control").upsert(row, { onConflict: "id" }), msg)) return false;
+    if (!ok(await retry(() => db.from("site_festive_control").upsert(row, { onConflict: "id" })), msg)) return false;
     control[id] = row; list(); edit(); return true;
   }
   async function saveNote() {
     const id = cur.ev.id, note = $("#faEdit").elements.note.value.trim();
-    const r = note ? await db.from("site_festive_review").upsert({ id, note, updated_at: new Date().toISOString() }, { onConflict: "id" }) : await db.from("site_festive_review").delete().eq("id", id);
+    const r = note ? await retry(() => db.from("site_festive_review").upsert({ id, note, updated_at: new Date().toISOString() }, { onConflict: "id" })) : await retry(() => db.from("site_festive_review").delete().eq("id", id).select("id"), r => !r.error && !r.data?.length);
     if (!ok(r, note ? "บันทึกคำขอปรับปรุงแล้ว" : "ลบคำขอปรับปรุงแล้ว")) return false;
     if (note) notes[id] = note; else delete notes[id]; list(); return true;
   }
