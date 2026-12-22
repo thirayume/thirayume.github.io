@@ -338,7 +338,7 @@
 <footer>
   <div class="aq-wrap foot">
     <div>© <span id="yr"></span> Thirayu Meererksom — ถิรายุ มีฤกษ์สม</div>
-    <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="/MyCourse/" data-i18n="hero.courses"></a><a href="certificates.html" data-i18n="bento.certs"></a><span data-i18n="foot.note"></span></div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="/MyCourse/" data-i18n="hero.courses"></a><a href="certificates.html" data-i18n="bento.certs"></a><span data-i18n="foot.note"></span><button type="button" id="neonAdmin" class="foot-admin" hidden></button></div>
   </div>
 </footer>
 
@@ -370,7 +370,8 @@ const I18N = {
   "gal.eyebrow":"Showcase","gal.title":"Work in pictures","gal.sub":"Real systems, field work, and deliverables — development, research, and SME consulting.","gal.all":"All",
   "team.eyebrow":"People","spk.team":"Training team & co-speakers",
   "ct.eyebrow":"Get in touch","ct.title":"","ct.sub":"","ct.cv":"Full CV (PDF)",
-  "foot.note":"Technology · Research · Business"
+  "foot.note":"Technology · Research · Business",
+  "neon.signin":"Admin sign-in","neon.signout":"Sign out","neon.notadmin":"Signed in — not an admin","proj.client":"Client","proj.adminonly":"Admin only"
  },
  th:{
   "nav.services":"บริการ","nav.journey":"เส้นทาง","nav.about":"เกี่ยวกับ","nav.work":"การทำงาน",
@@ -395,7 +396,8 @@ const I18N = {
   "gal.eyebrow":"แกลเลอรี","gal.title":"ผลงานจากภาพจริง","gal.sub":"ภาพระบบงานจริง งานภาคสนาม และผลงานส่งมอบ — พัฒนาระบบ งานวิจัย และที่ปรึกษา SME","gal.all":"ทั้งหมด",
   "team.eyebrow":"ทีมงาน","spk.team":"ทีมวิทยากรและผู้บรรยายร่วม",
   "ct.eyebrow":"ติดต่อ","ct.title":"","ct.sub":"","ct.cv":"CV ฉบับเต็ม (PDF)",
-  "foot.note":"เทคโนโลยี · งานวิจัย · ธุรกิจ"
+  "foot.note":"เทคโนโลยี · งานวิจัย · ธุรกิจ",
+  "neon.signin":"เข้าสู่ระบบผู้ดูแล","neon.signout":"ออกจากระบบ","neon.notadmin":"เข้าสู่ระบบแล้ว — ไม่ใช่ผู้ดูแล","proj.client":"ลูกค้า","proj.adminonly":"เห็นเฉพาะผู้ดูแล"
  }
 };
 const E2 = {en:[],th:[]};
@@ -430,6 +432,7 @@ let lang = localStorage.getItem("lang") || "en";
 const $ = s => document.querySelector(s);
 const T = k => (I18N[lang][k] != null ? I18N[lang][k] : k);
 const L = k => (DATA[k] && DATA[k][lang]) || [];
+let PRIV = {}, NEON_ST = null;   // Neon: admin-only private project data + auth state (see thy-neon.js)
 function esc(x){ return String(x==null?"":x).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
 // split a skills string on , and ; but not inside parentheses
 function splitSkills(s){const out=[];let buf="",d=0;for(const ch of (s||"")){if(ch==="(")d++;else if(ch===")")d--;if((ch===","||ch===";")&&d<=0){if(buf.trim())out.push(buf.trim());buf="";}else buf+=ch;}if(buf.trim())out.push(buf.trim());return out;}
@@ -490,6 +493,7 @@ function render(){
   $("#timeline").innerHTML = L("timeline").map(([w,h,o,p])=>`<div class="item"><div class="when">${w}</div><h3>${h}</h3><div class="org">${o}</div><p>${p}</p></div>`).join("");
   setupProjects();
   renderHubs();
+  neonUi(NEON_ST);
   const hs=document.getElementById("honors");
   if (L("honors").length){ hs.style.display="";
     $("#honor-list").innerHTML = L("honors").map(([y,t,h,o])=>`<div class="honor"><div class="hy">${y}</div><div><div class="ht"><span class="htype">${I18N[lang]["hon."+t]||t}</span>${h}</div><div class="ho">${o}</div></div></div>`).join("");
@@ -608,13 +612,40 @@ const ICON_LOCK='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" str
 function projCard([cat,h,p,tags,links,feat,img,stacks,gallery,access],idx){
   links=links||[]; const shots=[img].concat(gallery||[]).filter(Boolean);
   // first link = main "Try it live" button; any others are small chips. Private systems show a note instead of links.
-  const lk=access==="private"?`<div class="plinks"><span class="pprivate">${ICON_LOCK}${T("proj.private")}</span></div>`
+  const pv=PRIV[h];
+  const lk=access==="private"&&pv?privLinks(pv)
+    :access==="private"?`<div class="plinks"><span class="pprivate">${ICON_LOCK}${T("proj.private")}</span></div>`
     :links.length?`<div class="plinks">${links.map(([l,u],j)=>`<a class="${j===0?"ptry":""}" href="${esc(u)}" target="_blank" rel="noopener">${j===0?ICON_PLAY:""}${esc(l||(j===0?T("proj.try"):T("proj.demo")))}${j===0?"":" &#8599;"}</a>`).join("")}</div>`:"";
   const tg=`<div class="tags">${(tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`;
   const meta=`<div class="pmeta">${(stacks||[]).slice(0,2).map(k=>`<span class="aq-tag">${esc(stackLabel(k))}</span>`).join("")}${feat?`<span class="featb">★ ${T("proj.feat")}</span>`:""}</div>`;
   const pic=shots.length?`<div class="pshot"><img class="pimg" loading="lazy" decoding="async" src="${esc(shots[0])}" alt="${esc(h)}" data-shots="${esc(JSON.stringify(shots))}">${shots.length>1?`<span class="pcount">${T("proj.shots").replace("{n}",shots.length)}</span>`:""}</div>`:"";
   return `<div class="card${feat?' feat':''}" data-aq-tilt="3">${pic}${meta}<h3>${h}</h3><p>${p}</p>${lk}${tg}</div>`;
 }
+// ---- private project data: only ever fetched for a signed-in admin (Neon RLS), never in the repo ----
+const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:"";
+function privLinks(pv){
+  const ls=(pv.links||[]).filter(x=>x&&safeUrl(x.url)).sort((a,b)=>(b.primary?1:0)-(a.primary?1:0));
+  const a=ls.map((x,j)=>`<a class="${j===0?"ptry":""}" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${j===0?ICON_PLAY:""}${esc(x.label||T("proj.try"))}${j===0?"":" &#8599;"}</a>`).join("");
+  const c=pv.client?`<span class="pprivate">${T("proj.client")}: ${esc(pv.client)}</span>`:"";
+  return `<div class="plinks">${a}${c}<span class="pprivate padmin">${ICON_LOCK}${T("proj.adminonly")}</span></div>`;
+}
+async function loadPrivate(st){
+  PRIV={};
+  if(st&&st.isAdmin&&window.ThyNeon&&ThyNeon.db){
+    const {data,error}=await ThyNeon.db.from("site_private_projects").select("project_name,client,links");
+    if(error) console.warn("[thy-neon] private projects:",error.message);
+    (data||[]).forEach(r=>PRIV[r.project_name]=r);
+  }
+  renderProjects();
+}
+function neonUi(st){
+  const b=$("#neonAdmin"); if(!b) return;
+  b.hidden=!(st&&st.enabled);
+  if(b.hidden) return;
+  b.textContent=st.user?(st.isAdmin?T("neon.signout"):T("neon.notadmin")+" · "+T("neon.signout")):T("neon.signin");
+  b.onclick=()=>st.user?ThyNeon.signOut():ThyNeon.signIn();
+}
+document.addEventListener("thy-neon:change",e=>{ NEON_ST=e.detail; neonUi(NEON_ST); loadPrivate(NEON_ST); });
 function renderProjects(){
   const items=projItems(), pages=Math.max(1,Math.ceil(items.length/PROJ_PER));
   if(projPage>=pages)projPage=0;
@@ -722,5 +753,6 @@ if (window.AQ && AQ.tier !== "static") {
   if (document.readyState === "complete") idle(); else addEventListener("load", idle, {once:true});
 }
 </script>
+<script type="module" src="assets/aqua/thy-neon.js"></script>
 </body>
 </html>
