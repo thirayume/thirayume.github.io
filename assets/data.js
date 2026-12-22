@@ -3986,7 +3986,7 @@ window.CVDATA = {
   "en": [
    [
     "AI & Generative AI",
-    "LLM apps & prompt engineering, AI agents & workflow automation (n8n), Custom GPTs / Gemini Gems, chatbots (Dialogflow, LINE), Computer Vision (YOLO, PyTorch, TensorFlow), Deep Learning, NLP"
+    "LLM apps & prompt engineering, AI agents & workflow automation (n8n), Custom GPTs / Gemini Skills, chatbots (Dialogflow, LINE), Computer Vision (YOLO, PyTorch, TensorFlow), Deep Learning, NLP"
    ],
    [
     "Local AI & On-Prem LLMs",
@@ -4028,7 +4028,7 @@ window.CVDATA = {
   "th": [
    [
     "AI และ Generative AI",
-    "LLM apps & prompt engineering, AI agents & workflow automation (n8n), Custom GPTs / Gemini Gems, chatbots (Dialogflow, LINE), Computer Vision (YOLO, PyTorch, TensorFlow), Deep Learning, NLP"
+    "LLM apps & prompt engineering, AI agents & workflow automation (n8n), Custom GPTs / Gemini Skills, chatbots (Dialogflow, LINE), Computer Vision (YOLO, PyTorch, TensorFlow), Deep Learning, NLP"
    ],
    [
     "Local AI และ LLM ในองค์กร (On-Premise)",
@@ -5137,6 +5137,23 @@ window.CVDATA = {
   ]
  },
  "cert_count": 209,
+ "cert_recent": [
+  [
+   "certs/thumb/92d1d35625.jpg",
+   "AI Agent — พัฒนา AI Agent เพื่อเพิ่มประสิทธิภาพการทำงานในยุคดิจิทัล",
+   "depa × Botnoi Group"
+  ],
+  [
+   "certs/thumb/28eed0cbcd.jpg",
+   "จัดระเบียบงานให้ AI รู้บริบทครบ จบในที่เดียว",
+   "AI Pass TH"
+  ],
+  [
+   "certs/thumb/2dc085729f.jpg",
+   "เสกภาพสวยด้วยคำพูด ไม่ต้องเป็นดีไซเนอร์",
+   "AI Pass TH"
+  ]
+ ],
  "featured_pub": [
   "Journal",
   "Jenwithee T, Meererksom T, Limpanont Y, Sripa B, Laha T, Suwannatrai AT. (2026). Automated real-time surveillance of Bithynia snails using a comparative YOLO based approach for liver fluke host detection. Scientific Reports, 16, 14886.",

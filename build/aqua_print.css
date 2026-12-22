@@ -1,0 +1,89 @@
+/* Aqua Splash print theme — shared by the designed résumé (resume_html.js) and the full CV (gen_fullcv.py).
+   Palette = site "Pearl Lagoon" (assets/aqua/aqua-theme.css): obsidian/teal sidebar, aqua accents, blush highlight.
+   %BODY% is replaced with the body font stack (Thai or Latin). */
+:root{
+  --obs:#0B2230; --deep:#0F3A46; --teal:#1E6B70; --teal2:#3E8E92; --aqua:#85CED1; --cyan:#B8F2F5;
+  --blush:#EDAFAD; --blush-ink:#9A4F4B; --ink:#102A3A; --soft:#3A5463; --mut:#677C88;
+  --pearl:#F7F4EE; --mist:#EDF5F3; --line:rgba(16,42,58,.12);
+  --disp:'Prompt',%BODY%;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:%BODY%;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#fff}
+a{color:var(--teal);text-decoration:none}
+em{color:var(--teal);font-style:italic;font-weight:600}
+b{color:var(--ink)}
+
+/* ---------- sidebar (résumé page 1 + CV page 1) ---------- */
+.wrap{display:grid;grid-template-columns:33.5% 66.5%;min-height:297mm}
+.side{position:relative;overflow:hidden;color:#DCEFF0;padding:0 16px 14px;
+  background:
+    radial-gradient(70mm 70mm at 105% -4%,rgba(133,206,209,.30),transparent 60%),
+    radial-gradient(60mm 60mm at -20% 100%,rgba(237,175,173,.20),transparent 62%),
+    linear-gradient(172deg,var(--obs) 0%,var(--deep) 58%,#124B55 100%)}
+.side::before,.side::after{content:"";position:absolute;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.55),rgba(184,242,245,.16) 38%,rgba(133,206,209,.05) 70%,transparent 72%)}
+.side::before{width:34px;height:34px;right:14px;top:150px}
+.side::after{width:16px;height:16px;right:40px;top:192px}
+.side>*{position:relative}
+.photo{display:flex;justify-content:center;padding:22px 0 10px}
+.photo img{width:116px;height:116px;border-radius:50%;object-fit:cover;border:3px solid var(--aqua);
+  box-shadow:0 0 0 5px rgba(133,206,209,.18),0 8px 20px rgba(0,0,0,.35)}
+.side h2{font-family:var(--disp);font-size:9.6px;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua);
+  margin:15px 0 7px;font-weight:600;padding-bottom:4px;border-bottom:1px solid rgba(133,206,209,.28)}
+.side ul{list-style:none}
+.side .contact li{display:flex;gap:8px;align-items:flex-start;margin:5px 0;font-size:9.4px;word-break:break-word;color:#EAF7F7}
+.ci{display:inline-flex;width:15px;justify-content:center;color:var(--aqua);font-size:9.6px;flex:0 0 auto;font-weight:700}
+.sklist{margin-top:2px}
+.skg{margin:3px 0}
+.skh{color:var(--cyan);font-size:8.6px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.ski{color:#C9E3E4;font-size:8.3px;line-height:1.36;margin-top:1px}
+.side .lst li{margin:5px 0;font-size:9.2px;color:#E3F2F2;padding-left:11px;position:relative;line-height:1.42}
+.side .lst li:before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--blush)}
+.brandmark{display:flex;align-items:center;gap:7px;margin-top:16px;color:var(--aqua);font-family:var(--disp);font-size:9px;letter-spacing:.16em}
+.brandmark img{width:20px;height:20px}
+
+/* ---------- main column ---------- */
+.main{padding:24px 26px 22px 28px}
+.nm{font-family:var(--disp);font-size:28px;font-weight:700;letter-spacing:-.3px;line-height:1.08;
+  color:var(--ink)}
+.nm::first-letter{color:var(--teal)}
+.rl{color:var(--teal);font-weight:600;font-size:10.8px;margin-top:5px}
+.rl::after{content:"";display:block;width:46px;height:3px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,var(--aqua),var(--blush))}
+.mh{display:flex;align-items:center;gap:9px;margin:13px 0 6px}
+.mh h2{font-family:var(--disp);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:600;white-space:nowrap}
+.mh h2::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+  background:linear-gradient(135deg,var(--cyan),var(--teal2));margin-right:7px;vertical-align:1px}
+.mh .ln{height:2px;background:linear-gradient(90deg,var(--aqua),rgba(237,175,173,.6) 70%,transparent);flex:1;border-radius:2px}
+.lead{margin-top:6px;color:var(--soft);font-size:10.2px;line-height:1.62}
+.job,.edu{margin:8px 0}
+.jhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.jt{font-weight:700;color:var(--ink);font-size:10.6px}
+.jd{color:var(--mut);font-size:9px;white-space:nowrap;font-style:italic}
+.jo{color:var(--teal);font-size:9.7px;font-weight:600;margin:1px 0 3px}
+.jb{margin:0 0 0 14px}.jb li{margin:2.5px 0;font-size:9.8px;color:var(--soft)}
+.jb li::marker,ul.simple li::marker,.flow ul li::marker{color:var(--teal2)}
+ul.simple{margin:6px 0 0 14px}ul.simple li{margin:3px 0;font-size:9.8px;color:var(--soft)}
+ul.simple.two{column-count:2;column-gap:22px}ul.simple.two li{break-inside:avoid}
+
+/* ---------- page band (résumé page 2, CV running pages) ---------- */
+.band{position:relative;overflow:hidden;color:#fff;padding:26px 38px;
+  background:
+    radial-gradient(60mm 40mm at 92% 10%,rgba(184,242,245,.35),transparent 60%),
+    radial-gradient(50mm 40mm at 70% 120%,rgba(237,175,173,.30),transparent 60%),
+    linear-gradient(115deg,var(--obs),var(--deep) 55%,var(--teal))}
+.band .nm2{font-family:var(--disp);font-size:23px;font-weight:600;letter-spacing:-.2px}
+.band .sub2{color:var(--cyan);font-size:10.6px;font-weight:600;margin-top:4px;letter-spacing:.08em;text-transform:uppercase}
+.band .drops{position:absolute;right:34px;top:50%;transform:translateY(-50%);display:flex;gap:8px;align-items:center}
+.band .drops i{display:block;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.8),rgba(184,242,245,.25) 40%,rgba(133,206,209,.08) 70%,transparent 72%)}
+.p2h{font-family:var(--disp);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:600;
+  padding-bottom:4px;margin:12px 0 7px;border-bottom:2px solid transparent;
+  border-image:linear-gradient(90deg,var(--aqua),rgba(237,175,173,.7) 60%,transparent) 1}
+.p2h:first-child{margin-top:2px}
+.pill,.govwrap .gv{display:inline-block;background:var(--mist);border:1px solid rgba(30,107,112,.18);color:var(--teal);border-radius:999px;
+  padding:3px 11px;font-size:9.4px;font-weight:600}
+.govwrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.dot-list>*{padding-left:12px;position:relative}
+.dot-list>*::before{content:"";position:absolute;left:0;top:.52em;width:5px;height:5px;border-radius:50%;background:var(--teal2)}
+/* Thai script: wide tracking breaks up the glyph clusters */
+html[lang="th"] :is(.side h2,.mh h2,.p2h,.band .sub2,.skh,.fh2){letter-spacing:.02em}

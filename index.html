@@ -109,11 +109,13 @@
       <a class="bento__card aq-glass is-glow" data-aq-tilt href="/ai2026/">
         <h3><span data-i18n="bento.courses"></span><span class="go">↗</span></h3>
         <div class="bcourse"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 9h18M7 13.5l2.5 2-2.5 2M12 17.5h4"/></svg></span><p data-i18n="bento.coursesDesc"></p></div>
+        <div class="btracks"><span>MSME</span><span>Healthcare</span><span>Edu</span><span>Digital Citizen</span><span>Government</span></div>
         <span class="burl">thirayume.github.io/ai2026</span>
       </a>
       <a class="bento__card aq-glass" data-aq-tilt href="certificates.html">
         <h3><span data-i18n="bento.certs"></span><span class="go">↗</span></h3>
         <div class="bcert"><div><div class="n" id="bento-certn">200+</div><div class="lab" data-i18n="bento.certsLab"></div></div><span class="orb" aria-hidden="true"></span></div>
+        <div class="bfan" id="bento-certs" aria-hidden="true"></div>
       </a>
       <a class="bento__card aq-glass" data-aq-tilt href="#expertise">
         <h3><span data-i18n="bento.exp"></span><span class="go">↗</span></h3>
@@ -351,7 +353,7 @@ const I18N = {
   "services.title":"Hire me as…","services.sub":"","avail.title":"Availability","avail.sub":"","avail.open":"Open in Google Calendar ↗","nav.projects":"Projects","nav.research":"Research","nav.hubs":"Hubs","nav.contact":"Contact",
   "hero.kicker":"Available for advisory & collaboration","hero.iam":"Hi, I'm","hero.justa":"I am just a","hero.lead":"","hero.cta1":"Let's Connect","hero.cta2":"Download CV",
   "hero.viewproj":"View Projects","hero.courses":"My Courses","hero.scroll":"Scroll to explore",
-  "bento.proj":"Featured Projects","bento.courses":"My Courses","bento.coursesDesc":"AI & digital-skills courses, a ready-to-copy Prompt Library and hands-on tools.",
+  "bento.proj":"Featured Projects","bento.courses":"My Courses","bento.coursesDesc":"17 AI courses in 5 tracks, a 99-prompt library and hands-on tools.",
   "bento.certs":"All Certificates","bento.certsLab":"certificates & awards — searchable","bento.exp":"Core Expertise",
   "about.eyebrow":"About","about.title":"","about.p1":"","about.p2":"",
   "edu.title":"Education & Certifications","edu.degrees":"Education","edu.certs":"Certifications & Licenses","edu.allcerts":"View all certificates →","cs.title":"A random sample from the collection","cs.shuffle":"Show other certificates","cs.more":"certificates — view all","cs.open":"Open full certificate",
@@ -376,7 +378,7 @@ const I18N = {
   "services.title":"ร่วมงานกับผมในบทบาท…","services.sub":"","avail.title":"ตารางว่าง","avail.sub":"","avail.open":"เปิดใน Google Calendar ↗","nav.projects":"ผลงาน","nav.research":"งานวิจัย","nav.hubs":"ฮับความรู้","nav.contact":"ติดต่อ",
   "hero.kicker":"เปิดรับงานที่ปรึกษาและความร่วมมือ","hero.iam":"สวัสดีครับ ผมคือ","hero.justa":"ผมเป็นเพียง","hero.lead":"","hero.cta1":"ติดต่อผม","hero.cta2":"ดาวน์โหลด CV",
   "hero.viewproj":"ดูผลงาน","hero.courses":"คอร์สของผม","hero.scroll":"เลื่อนเพื่อสำรวจ",
-  "bento.proj":"ผลงานเด่น","bento.courses":"คอร์สของผม","bento.coursesDesc":"คอร์ส AI และทักษะดิจิทัล คลัง Prompt พร้อมคัดลอก และเครื่องมือฝึกปฏิบัติ",
+  "bento.proj":"ผลงานเด่น","bento.courses":"คอร์สของผม","bento.coursesDesc":"คอร์ส AI 17 คอร์ส 5 กลุ่ม คลัง Prompt 99 รายการ และเครื่องมือฝึกปฏิบัติ",
   "bento.certs":"เกียรติบัตรทั้งหมด","bento.certsLab":"ใบรับรองและรางวัล — ค้นหาได้","bento.exp":"ความเชี่ยวชาญหลัก",
   "about.eyebrow":"เกี่ยวกับ","about.title":"","about.p1":"","about.p2":"",
   "edu.title":"การศึกษาและใบรับรอง","edu.degrees":"การศึกษา","edu.certs":"ใบรับรองและใบอนุญาต","edu.allcerts":"ดูเกียรติบัตรทั้งหมด →","cs.title":"สุ่มตัวอย่างจากคลังเกียรติบัตร","cs.shuffle":"สุ่มชุดใหม่","cs.more":"ใบ — ดูทั้งหมด","cs.open":"เปิดดูฉบับเต็ม",
@@ -415,7 +417,7 @@ const DATA = { rotor:{en:[],th:[]}, facts:E2, expertise:E2, timeline:E2, topics:
 // all facts come from content/*.md -> build/build_data.py -> assets/data.js (window.CVDATA)
 if (window.CVDATA) {
   const cd = window.CVDATA;
-  ["timeline","projects","honors","pubs","clients","topics","members","gallery","documents","education","certifications","skills","publications","facts","expertise","stats","consulting","speaking","hubs","cert_count","services","research","stacks"].forEach(k => { if (cd[k] != null) DATA[k] = cd[k]; });
+  ["timeline","projects","honors","pubs","clients","topics","members","gallery","documents","education","certifications","skills","publications","facts","expertise","stats","consulting","speaking","hubs","cert_count","cert_recent","services","research","stacks"].forEach(k => { if (cd[k] != null) DATA[k] = cd[k]; });
   if (cd.featured_pub) DATA.featured_pub = cd.featured_pub;
   if (cd.site) {
     DATA.rotor = cd.site.rotor || DATA.rotor; DATA.site = cd.site;
@@ -443,10 +445,11 @@ function apply(){
   document.dispatchEvent(new Event("pf:render"));
 }
 function renderBento(){
-  const feat = L("projects").filter(p=>p[5]).sort((a,b)=>!!b[6]-!!a[6]).slice(0,2);  // featured, pictured first
-  $("#bento-proj").innerHTML = feat.map(p=>`<span class="bthumb">${p[6]?`<img src="${esc(p[6])}" alt="" loading="lazy" decoding="async">`:`<i class="glyph"></i>`}<span>${esc(p[1])}</span></span>`).join("");
-  $("#bento-chips").innerHTML = L("expertise").slice(0,6).map(e=>`<span title="${esc(e[1])}">${esc(String(e[1]).split(/\s+(?:&|และ)\s+/)[0])}</span>`).join("");
+  const feat = L("projects").filter(p=>p[5]).sort((a,b)=>!!b[6]-!!a[6]).slice(0,4);  // featured, pictured first (2x2)
+  $("#bento-proj").innerHTML = feat.map(p=>`<span class="bthumb">${p[6]?`<img src="${esc(p[6])}" alt="" decoding="async">`:`<i class="glyph"></i>`}<span>${esc(p[1])}</span></span>`).join("");
+  $("#bento-chips").innerHTML = L("expertise").slice(0,6).map(e=>`<span title="${esc(e[2])}">${esc(e[1])}</span>`).join("");
   if (DATA.cert_count) $("#bento-certn").textContent = DATA.cert_count;
+  $("#bento-certs").innerHTML = (DATA.cert_recent||[]).map(c=>`<img src="assets/${esc(c[0])}" alt="" decoding="async" title="${esc(c[1])} · ${esc(c[2])}">`).join("");
 }
 function renderHubs(){
   const hubs = L("hubs");
