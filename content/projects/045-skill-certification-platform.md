@@ -1,5 +1,5 @@
 ---
-category: Prototypes & Open Source
+category: Enterprise & FinTech
 order: 56
 include: true
 name: Skill Certification Platform

@@ -1,4 +1,106 @@
 window.CVDATA = {
+ "stacks": {
+  "en": [
+   [
+    "react",
+    "React / TypeScript"
+   ],
+   [
+    "mobile",
+    "Mobile & LINE"
+   ],
+   [
+    "php",
+    "Angular / Laravel"
+   ],
+   [
+    "python",
+    "Python / FastAPI / Streamlit"
+   ],
+   [
+    "dotnet",
+    ".NET / C# / SQL Server"
+   ],
+   [
+    "cloud",
+    "Cloud, DevOps & Edge"
+   ],
+   [
+    "ai",
+    "AI & Computer Vision"
+   ],
+   [
+    "erp",
+    "ERP & Low-code"
+   ],
+   [
+    "geo",
+    "GIS, Drone & Spatial"
+   ],
+   [
+    "llm",
+    "LLM & Local AI"
+   ],
+   [
+    "xr",
+    "3D / AR / Game"
+   ],
+   [
+    "sec",
+    "Cybersecurity"
+   ]
+  ],
+  "th": [
+   [
+    "react",
+    "React / TypeScript"
+   ],
+   [
+    "mobile",
+    "โมบายและ LINE"
+   ],
+   [
+    "php",
+    "Angular / Laravel"
+   ],
+   [
+    "python",
+    "Python / FastAPI / Streamlit"
+   ],
+   [
+    "dotnet",
+    ".NET / C# / SQL Server"
+   ],
+   [
+    "cloud",
+    "คลาวด์ DevOps และ Edge"
+   ],
+   [
+    "ai",
+    "AI และคอมพิวเตอร์วิทัศน์"
+   ],
+   [
+    "erp",
+    "ERP และ Low-code"
+   ],
+   [
+    "geo",
+    "GIS โดรน และข้อมูลเชิงพื้นที่"
+   ],
+   [
+    "llm",
+    "LLM และ Local AI"
+   ],
+   [
+    "xr",
+    "3D / AR / เกม"
+   ],
+   [
+    "sec",
+    "ความมั่นคงปลอดภัยไซเบอร์"
+   ]
+  ]
+ },
  "timeline": {
   "en": [
    [
@@ -122,7 +224,12 @@ window.CVDATA = {
      ]
     ],
     true,
-    "assets/projects/ov-geoai.jpg"
+    "assets/projects/ov-geoai.jpg",
+    [
+     "python",
+     "ai",
+     "geo"
+    ]
    ],
    [
     "Global / PEZZ",
@@ -137,12 +244,16 @@ window.CVDATA = {
     ],
     [],
     true,
-    ""
+    "",
+    [
+     "dotnet",
+     "cloud"
+    ]
    ],
    [
     "Global / PEZZ",
     "AI Letter Assistant — GAS-C AI Suite",
-    "Drafts the physician's assessment letter (German \"Beurteilung\") from GAS-C records — patient fact sheet, draft paragraph and comparable cases — with on-premise LLMs (incl. MedGemma 2), so patient data never leaves the clinic. Every draft is confirmed, edited or discarded by a physician; now in pilot with doctors' reviews and model benchmarking.",
+    "Drafts the physician's assessment letter (German \"Beurteilung\") from GAS-C records — patient fact sheet, draft paragraph and comparable cases — with on-premise LLMs (incl. MedGemma 2), so patient data never leaves the clinic. Every draft is confirmed, edited or discarded by a physician; doctors' reviews and model benchmarking are built in.",
     [
      ".NET",
      "SQL Server",
@@ -153,7 +264,12 @@ window.CVDATA = {
     ],
     [],
     true,
-    ""
+    "",
+    [
+     "dotnet",
+     "llm",
+     "cloud"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -173,7 +289,13 @@ window.CVDATA = {
     ],
     [],
     true,
-    "assets/projects/worldfert.jpg"
+    "assets/projects/worldfert.jpg",
+    [
+     "react",
+     "dotnet",
+     "cloud",
+     "erp"
+    ]
    ],
    [
     "GeoAI & Spatial Data",
@@ -195,7 +317,14 @@ window.CVDATA = {
      ]
     ],
     true,
-    "assets/projects/urbanheat.jpg"
+    "assets/projects/urbanheat.jpg",
+    [
+     "react",
+     "geo",
+     "python",
+     "llm",
+     "cloud"
+    ]
    ],
    [
     "Cybersecurity",
@@ -210,7 +339,12 @@ window.CVDATA = {
     ],
     [],
     true,
-    ""
+    "",
+    [
+     "react",
+     "xr",
+     "sec"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -223,7 +357,31 @@ window.CVDATA = {
     ],
     [],
     true,
-    "assets/projects/cd-erpnext-uat.jpg"
+    "assets/projects/cd-erpnext-uat.jpg",
+    [
+     "erp"
+    ]
+   ],
+   [
+    "Enterprise & FinTech",
+    "Edge-AI License Plate Recognition (bank, NDA)",
+    "License-plate recognition delivered for a bank under NDA: Python recognition models running on Raspberry Pi edge devices, with a MERN web application for operations.",
+    [
+     "Python",
+     "Computer Vision",
+     "Edge AI",
+     "Raspberry Pi",
+     "MERN"
+    ],
+    [],
+    true,
+    "",
+    [
+     "python",
+     "ai",
+     "cloud",
+     "react"
+    ]
    ],
    [
     "Global / PEZZ",
@@ -235,7 +393,10 @@ window.CVDATA = {
     ],
     [],
     true,
-    ""
+    "",
+    [
+     "mobile"
+    ]
    ],
    [
     "AI & Healthcare",
@@ -247,12 +408,15 @@ window.CVDATA = {
     ],
     [],
     true,
-    ""
+    "",
+    [
+     "ai"
+    ]
    ],
    [
     "Global / PEZZ",
     "AI Bone Age — hand X-ray assessment",
-    "Automated bone-age reading from hand X-rays for GAS-C: bone age plus maturity stages of the 13 RUS bones for TW2/TW3 scoring, feeding the existing height-prediction engine. Fully local — X-rays stay on clinic hardware — and every reading is confirmed by a physician. R&D stage: auto-labelling and training pipeline on public datasets; clinical rollout follows the AI Letter go-live.",
+    "Automated bone-age reading from hand X-rays for GAS-C: bone age plus maturity stages of the 13 RUS bones for TW2/TW3 scoring, feeding the existing height-prediction engine. Fully local — X-rays stay on clinic hardware — and every reading is confirmed by a physician. Includes an auto-labelling and training pipeline.",
     [
      "Python",
      "Computer Vision",
@@ -262,7 +426,12 @@ window.CVDATA = {
     ],
     [],
     true,
-    ""
+    "",
+    [
+     "python",
+     "ai",
+     "cloud"
+    ]
    ],
    [
     "AI & Healthcare",
@@ -273,7 +442,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "ai"
+    ]
    ],
    [
     "AI & Healthcare",
@@ -284,7 +456,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "ai"
+    ]
    ],
    [
     "AI & Healthcare",
@@ -296,7 +471,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "geo",
+     "react"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -311,7 +490,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    "assets/projects/grocery-storefront.jpg"
+    "assets/projects/grocery-storefront.jpg",
+    [
+     "erp"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -338,7 +520,11 @@ window.CVDATA = {
      ]
     ],
     false,
-    "assets/projects/gas-smart-school.jpg"
+    "assets/projects/gas-smart-school.jpg",
+    [
+     "erp",
+     "react"
+    ]
    ],
    [
     "AI & Healthcare",
@@ -350,7 +536,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "llm",
+     "mobile"
+    ]
    ],
    [
     "AI & Healthcare",
@@ -361,7 +551,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "mobile"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -373,7 +566,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "dotnet",
+     "php"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -386,7 +583,12 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "dotnet",
+     "react",
+     "cloud"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -398,7 +600,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "php"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -410,7 +615,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "python",
+     "llm"
+    ]
    ],
    [
     "Mobile & Web",
@@ -422,7 +631,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "mobile",
+     "dotnet"
+    ]
    ],
    [
     "Mobile & Web",
@@ -434,7 +647,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "mobile",
+     "geo"
+    ]
    ],
    [
     "Mobile & Web",
@@ -445,7 +662,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "dotnet"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -458,7 +678,12 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react",
+     "mobile",
+     "php"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -470,7 +695,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react",
+     "sec"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -482,7 +711,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "php",
+     "react"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -494,7 +727,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "php",
+     "react"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -507,7 +744,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "python",
+     "erp"
+    ]
    ],
    [
     "AI & Healthcare",
@@ -520,7 +761,12 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "php",
+     "python",
+     "mobile"
+    ]
    ],
    [
     "AI & Healthcare",
@@ -531,7 +777,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react"
+    ]
    ],
    [
     "AI & Healthcare",
@@ -543,7 +792,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "php",
+     "mobile"
+    ]
    ],
    [
     "Research & Systems",
@@ -554,7 +807,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react"
+    ]
    ],
    [
     "Research & Systems",
@@ -565,7 +821,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react"
+    ]
    ],
    [
     "Research & Systems",
@@ -577,20 +836,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
-   ],
-   [
-    "AI & Healthcare",
-    "License Plate Recognition",
-    "AI license-plate recognition on edge devices",
+    "",
     [
-     "MERN",
-     "Python",
-     "Raspberry Pi"
-    ],
-    [],
-    false,
-    ""
+     "php",
+     "mobile"
+    ]
    ],
    [
     "Community",
@@ -601,7 +851,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "cloud"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -613,7 +866,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "php"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -626,14 +882,21 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "dotnet",
+     "react",
+     "mobile"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "Mobile & Web",
     "Lotus Bite",
-    "Details coming soon.",
+    "Multi-brand food-ordering platform: three kitchens with their own opening hours, live open/closed status, a 360° interactive menu showcase, ordering, membership and table booking.",
     [
-     "Web App"
+     "Next.js",
+     "React",
+     "Three.js"
     ],
     [
      [
@@ -642,10 +905,14 @@ window.CVDATA = {
      ]
     ],
     false,
-    "assets/projects/lotus-bite.jpg"
+    "assets/projects/lotus-bite.jpg",
+    [
+     "react",
+     "xr"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "AI & Healthcare",
     "CareCircle",
     "One household platform for elderly care and pet health: caregiver dashboard, activity log, invitations and LINE login.",
     [
@@ -656,10 +923,14 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react",
+     "mobile"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "AI & Healthcare",
     "PetTrack+",
     "Pet health SaaS: multiple pets, weight and mood logs, vaccine tracking and reminders by email and LINE.",
     [
@@ -670,10 +941,14 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react",
+     "mobile"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "AI & Healthcare",
     "Baby Mania",
     "Baby growth tracker: growth charts, vaccine schedule and milestones, with PDPA notice.",
     [
@@ -683,10 +958,13 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "AI & Healthcare",
     "SubdisTH-Que",
     "Queue and appointment system for sub-district health centres: patient portal, pharmacy queue, queue boards and analytics.",
     [
@@ -696,10 +974,13 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "Enterprise & FinTech",
     "Examinator Hub",
     "Exam-event management: venues, registrations, users and reports.",
     [
@@ -709,10 +990,13 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "Enterprise & FinTech",
     "Skill Certification Platform",
     "Booking and payment for skill-certification sessions, with internal, external and admin dashboards.",
     [
@@ -723,10 +1007,13 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "Enterprise & FinTech",
     "Thai Portfolio Dashboard",
     "Multi-asset passive-income tracker for Thai investors: stocks, REITs, gold, bonds, forex and crypto.",
     [
@@ -736,10 +1023,13 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "AI & Healthcare",
     "Larva Hunter AR",
     "Augmented-reality game with procedurally generated mosquito larvae, for dengue-prevention education.",
     [
@@ -749,12 +1039,15 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "xr"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "GeoAI & Spatial Data",
     "Indoor Stockpile Drone",
-    "GPS-denied drone reference pipeline that estimates indoor stockpile volume: flight-pattern simulation (PX4/ArduPilot SITL) and OpenSfM reconstruction.",
+    "GPS-denied drone pipeline that estimates indoor stockpile volume: flight-pattern simulation (PX4/ArduPilot SITL) and OpenSfM reconstruction.",
     [
      "Python",
      "MAVSDK",
@@ -763,10 +1056,14 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "python",
+     "geo"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "Enterprise & FinTech",
     "Predictive Purchasing",
     "Purchase forecasting for an online retailer with Seasonal ARIMA, from data cleansing to model evaluation.",
     [
@@ -777,7 +1074,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "python",
+     "ai"
+    ]
    ]
   ],
   "th": [
@@ -800,7 +1101,12 @@ window.CVDATA = {
      ]
     ],
     true,
-    "assets/projects/ov-geoai.jpg"
+    "assets/projects/ov-geoai.jpg",
+    [
+     "python",
+     "ai",
+     "geo"
+    ]
    ],
    [
     "Global / PEZZ",
@@ -815,12 +1121,16 @@ window.CVDATA = {
     ],
     [],
     true,
-    ""
+    "",
+    [
+     "dotnet",
+     "cloud"
+    ]
    ],
    [
     "Global / PEZZ",
     "AI Letter Assistant — GAS-C AI Suite",
-    "ร่างจดหมายประเมินผลของแพทย์ (Beurteilung ภาษาเยอรมัน) จากข้อมูล GAS-C — สรุปข้อมูลผู้ป่วย (Fact Sheet) ร่างย่อหน้าประเมิน และเคสที่ใกล้เคียง ด้วย LLM ที่รันภายในองค์กร (รวม MedGemma 2) ข้อมูลผู้ป่วยไม่ออกนอกคลินิก ทุกร่างแพทย์เป็นผู้ยืนยัน แก้ไข หรือปฏิเสธ ขณะนี้อยู่ในช่วงนำร่อง พร้อมระบบให้แพทย์ประเมินและเปรียบเทียบโมเดล",
+    "ร่างจดหมายประเมินผลของแพทย์ (Beurteilung ภาษาเยอรมัน) จากข้อมูล GAS-C — สรุปข้อมูลผู้ป่วย (Fact Sheet) ร่างย่อหน้าประเมิน และเคสที่ใกล้เคียง ด้วย LLM ที่รันภายในองค์กร (รวม MedGemma 2) ข้อมูลผู้ป่วยไม่ออกนอกคลินิก ทุกร่างแพทย์เป็นผู้ยืนยัน แก้ไข หรือปฏิเสธ พร้อมระบบให้แพทย์ประเมินและเปรียบเทียบโมเดล",
     [
      ".NET",
      "SQL Server",
@@ -831,7 +1141,12 @@ window.CVDATA = {
     ],
     [],
     true,
-    ""
+    "",
+    [
+     "dotnet",
+     "llm",
+     "cloud"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -851,7 +1166,13 @@ window.CVDATA = {
     ],
     [],
     true,
-    "assets/projects/worldfert.jpg"
+    "assets/projects/worldfert.jpg",
+    [
+     "react",
+     "dotnet",
+     "cloud",
+     "erp"
+    ]
    ],
    [
     "GeoAI & Spatial Data",
@@ -873,7 +1194,14 @@ window.CVDATA = {
      ]
     ],
     true,
-    "assets/projects/urbanheat.jpg"
+    "assets/projects/urbanheat.jpg",
+    [
+     "react",
+     "geo",
+     "python",
+     "llm",
+     "cloud"
+    ]
    ],
    [
     "Cybersecurity",
@@ -888,7 +1216,12 @@ window.CVDATA = {
     ],
     [],
     true,
-    ""
+    "",
+    [
+     "react",
+     "xr",
+     "sec"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -901,7 +1234,31 @@ window.CVDATA = {
     ],
     [],
     true,
-    "assets/projects/cd-erpnext-uat.jpg"
+    "assets/projects/cd-erpnext-uat.jpg",
+    [
+     "erp"
+    ]
+   ],
+   [
+    "Enterprise & FinTech",
+    "Edge-AI License Plate Recognition (bank, NDA)",
+    "ระบบ AI รู้จำป้ายทะเบียนรถสำหรับธนาคาร (NDA) — โมเดลรู้จำด้วย Python ทำงานบนอุปกรณ์ Edge (Raspberry Pi) พร้อมเว็บแอป MERN สำหรับงานปฏิบัติการ",
+    [
+     "Python",
+     "Computer Vision",
+     "Edge AI",
+     "Raspberry Pi",
+     "MERN"
+    ],
+    [],
+    true,
+    "",
+    [
+     "python",
+     "ai",
+     "cloud",
+     "react"
+    ]
    ],
    [
     "Global / PEZZ",
@@ -913,7 +1270,10 @@ window.CVDATA = {
     ],
     [],
     true,
-    ""
+    "",
+    [
+     "mobile"
+    ]
    ],
    [
     "AI & Healthcare",
@@ -925,12 +1285,15 @@ window.CVDATA = {
     ],
     [],
     true,
-    ""
+    "",
+    [
+     "ai"
+    ]
    ],
    [
     "Global / PEZZ",
     "AI Bone Age — hand X-ray assessment",
-    "ประเมินอายุกระดูกอัตโนมัติจากภาพเอกซเรย์มือสำหรับ GAS-C — อ่านอายุกระดูกและระยะพัฒนาการของกระดูก RUS 13 ชิ้นเพื่อคิดคะแนน TW2/TW3 ส่งต่อให้ระบบพยากรณ์ส่วนสูงเดิม ทำงานภายในคลินิกทั้งหมด (ภาพเอกซเรย์ไม่ออกนอกเครื่อง) และแพทย์ยืนยันทุกผลอ่าน ขณะนี้อยู่ในขั้นวิจัยและพัฒนา: ไปป์ไลน์ติดป้ายกำกับอัตโนมัติและเทรนโมเดลบนชุดข้อมูลสาธารณะ เริ่มใช้งานทางคลินิกหลัง AI Letter ขึ้นระบบจริง",
+    "ประเมินอายุกระดูกอัตโนมัติจากภาพเอกซเรย์มือสำหรับ GAS-C — อ่านอายุกระดูกและระยะพัฒนาการของกระดูก RUS 13 ชิ้นเพื่อคิดคะแนน TW2/TW3 ส่งต่อให้ระบบพยากรณ์ส่วนสูงเดิม ทำงานภายในคลินิกทั้งหมด (ภาพเอกซเรย์ไม่ออกนอกเครื่อง) และแพทย์ยืนยันทุกผลอ่าน พร้อมไปป์ไลน์ติดป้ายกำกับอัตโนมัติและเทรนโมเดล",
     [
      "Python",
      "Computer Vision",
@@ -940,7 +1303,12 @@ window.CVDATA = {
     ],
     [],
     true,
-    ""
+    "",
+    [
+     "python",
+     "ai",
+     "cloud"
+    ]
    ],
    [
     "AI & Healthcare",
@@ -951,7 +1319,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "ai"
+    ]
    ],
    [
     "AI & Healthcare",
@@ -962,7 +1333,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "ai"
+    ]
    ],
    [
     "AI & Healthcare",
@@ -974,7 +1348,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "geo",
+     "react"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -989,7 +1367,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    "assets/projects/grocery-storefront.jpg"
+    "assets/projects/grocery-storefront.jpg",
+    [
+     "erp"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -1016,7 +1397,11 @@ window.CVDATA = {
      ]
     ],
     false,
-    "assets/projects/gas-smart-school.jpg"
+    "assets/projects/gas-smart-school.jpg",
+    [
+     "erp",
+     "react"
+    ]
    ],
    [
     "AI & Healthcare",
@@ -1028,7 +1413,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "llm",
+     "mobile"
+    ]
    ],
    [
     "AI & Healthcare",
@@ -1039,7 +1428,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "mobile"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -1051,7 +1443,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "dotnet",
+     "php"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -1064,7 +1460,12 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "dotnet",
+     "react",
+     "cloud"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -1076,7 +1477,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "php"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -1088,7 +1492,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "python",
+     "llm"
+    ]
    ],
    [
     "Mobile & Web",
@@ -1100,7 +1508,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "mobile",
+     "dotnet"
+    ]
    ],
    [
     "Mobile & Web",
@@ -1112,7 +1524,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "mobile",
+     "geo"
+    ]
    ],
    [
     "Mobile & Web",
@@ -1123,7 +1539,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "dotnet"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -1136,7 +1555,12 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react",
+     "mobile",
+     "php"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -1148,7 +1572,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react",
+     "sec"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -1160,7 +1588,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "php",
+     "react"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -1172,7 +1604,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "php",
+     "react"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -1185,7 +1621,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "python",
+     "erp"
+    ]
    ],
    [
     "AI & Healthcare",
@@ -1198,7 +1638,12 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "php",
+     "python",
+     "mobile"
+    ]
    ],
    [
     "AI & Healthcare",
@@ -1209,7 +1654,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react"
+    ]
    ],
    [
     "AI & Healthcare",
@@ -1221,7 +1669,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "php",
+     "mobile"
+    ]
    ],
    [
     "Research & Systems",
@@ -1232,7 +1684,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react"
+    ]
    ],
    [
     "Research & Systems",
@@ -1243,7 +1698,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react"
+    ]
    ],
    [
     "Research & Systems",
@@ -1255,20 +1713,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
-   ],
-   [
-    "AI & Healthcare",
-    "License Plate Recognition",
-    "AI รู้จำป้ายทะเบียนบนอุปกรณ์ Edge",
+    "",
     [
-     "MERN",
-     "Python",
-     "Raspberry Pi"
-    ],
-    [],
-    false,
-    ""
+     "php",
+     "mobile"
+    ]
    ],
    [
     "Community",
@@ -1279,7 +1728,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "cloud"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -1291,7 +1743,10 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "php"
+    ]
    ],
    [
     "Enterprise & FinTech",
@@ -1304,14 +1759,21 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "dotnet",
+     "react",
+     "mobile"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "Mobile & Web",
     "Lotus Bite",
-    "รายละเอียดจะเผยแพร่เร็วๆ นี้",
+    "แพลตฟอร์มสั่งอาหารหลายแบรนด์ — สามครัวในแพลตฟอร์มเดียว แต่ละร้านมีเวลาเปิด-ปิดของตัวเองพร้อมสถานะแบบเรียลไทม์ โชว์เมนูแบบหมุน 360° สั่งอาหาร ระบบสมาชิก และจองโต๊ะ",
     [
-     "Web App"
+     "Next.js",
+     "React",
+     "Three.js"
     ],
     [
      [
@@ -1320,10 +1782,14 @@ window.CVDATA = {
      ]
     ],
     false,
-    "assets/projects/lotus-bite.jpg"
+    "assets/projects/lotus-bite.jpg",
+    [
+     "react",
+     "xr"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "AI & Healthcare",
     "CareCircle",
     "แพลตฟอร์มดูแลผู้สูงอายุและสุขภาพสัตว์เลี้ยงในบ้านเดียว — แดชบอร์ดผู้ดูแล บันทึกกิจกรรม เชิญสมาชิก และ LINE Login",
     [
@@ -1334,10 +1800,14 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react",
+     "mobile"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "AI & Healthcare",
     "PetTrack+",
     "SaaS ดูแลสุขภาพสัตว์เลี้ยง — หลายตัว บันทึกน้ำหนักและอารมณ์ ติดตามวัคซีน แจ้งเตือนทางอีเมลและ LINE",
     [
@@ -1348,10 +1818,14 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react",
+     "mobile"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "AI & Healthcare",
     "Baby Mania",
     "ติดตามพัฒนาการลูกน้อย — กราฟการเจริญเติบโต ตารางวัคซีน และพัฒนาการสำคัญ พร้อมประกาศ PDPA",
     [
@@ -1361,10 +1835,13 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "AI & Healthcare",
     "SubdisTH-Que",
     "ระบบคิวและนัดหมายสำหรับ รพ.สต. — พอร์ทัลผู้ป่วย คิวห้องยา จอแสดงคิว และรายงานสถิติ",
     [
@@ -1374,10 +1851,13 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "Enterprise & FinTech",
     "Examinator Hub",
     "ระบบจัดการการสอบ — สนามสอบ การลงทะเบียน ผู้ใช้ และรายงาน",
     [
@@ -1387,10 +1867,13 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "Enterprise & FinTech",
     "Skill Certification Platform",
     "ระบบจองและชำระเงินรอบทดสอบมาตรฐานฝีมือ พร้อมแดชบอร์ดภายใน ภายนอก และผู้ดูแล",
     [
@@ -1401,10 +1884,13 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "Enterprise & FinTech",
     "Thai Portfolio Dashboard",
     "แดชบอร์ดติดตามพอร์ตรายได้แบบ Passive หลายสินทรัพย์สำหรับนักลงทุนไทย — หุ้น REITs ทอง ตราสารหนี้ ค่าเงิน และคริปโต",
     [
@@ -1414,10 +1900,13 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "react"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "AI & Healthcare",
     "Larva Hunter AR",
     "เกม AR ล่าลูกน้ำยุงที่สร้างแบบ Procedural เพื่อการเรียนรู้การป้องกันไข้เลือดออก",
     [
@@ -1427,12 +1916,15 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "xr"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "GeoAI & Spatial Data",
     "Indoor Stockpile Drone",
-    "ต้นแบบโดรนประเมินปริมาตรกองวัสดุในอาคารที่ไม่มี GPS — จำลองเส้นทางบิน (PX4/ArduPilot SITL) และสร้างแบบจำลอง 3 มิติด้วย OpenSfM",
+    "ระบบโดรนประเมินปริมาตรกองวัสดุในอาคารที่ไม่มี GPS — จำลองเส้นทางบิน (PX4/ArduPilot SITL) และสร้างแบบจำลอง 3 มิติด้วย OpenSfM",
     [
      "Python",
      "MAVSDK",
@@ -1441,10 +1933,14 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "python",
+     "geo"
+    ]
    ],
    [
-    "Prototypes & Open Source",
+    "Enterprise & FinTech",
     "Predictive Purchasing",
     "พยากรณ์ยอดจัดซื้อของร้านค้าออนไลน์ด้วย Seasonal ARIMA ตั้งแต่ทำความสะอาดข้อมูลถึงประเมินโมเดล",
     [
@@ -1455,7 +1951,11 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "",
+    [
+     "python",
+     "ai"
+    ]
    ]
   ]
  },

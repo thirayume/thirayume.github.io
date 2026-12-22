@@ -1,5 +1,5 @@
 ---
-category: Prototypes & Open Source
+category: Enterprise & FinTech
 order: 57
 include: true
 name: Thai Portfolio Dashboard

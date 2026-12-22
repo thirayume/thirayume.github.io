@@ -153,10 +153,40 @@ def micon(role_en):
     if "member" in r: return "🤖"
     if "research" in r: return "🔬"
     return "🏛️"
+# ---- tech-stack groups for the project filter (derived from each project's tags; a project can be in several) ----
+STACKS = [
+  ("ai",     "AI & Computer Vision",        "AI และคอมพิวเตอร์วิทัศน์",       {"YOLO","Computer Vision","Deep Learning","Segment Anything","DICOM","Edge AI","SARIMA","Time series","Epidemiological modelling","GeoAI"}),
+  ("llm",    "LLM & Local AI",              "LLM และ Local AI",                {"Local LLM","MedGemma","llama.cpp","Geo-LLM","Dialogflow","n8n"}),
+  ("react",  "React / TypeScript",          "React / TypeScript",              {"React","Next.js","TypeScript","Vite","Tailwind CSS","MERN","Express","Socket.IO","Supabase","Web App","Web"}),
+  ("php",    "Angular / Laravel",           "Angular / Laravel",               {"Angular","Laravel"}),
+  ("dotnet", ".NET / C# / SQL Server",      ".NET / C# / SQL Server",          {".NET","ASP.NET Core","VB.NET","C#","WCF",".NET Core","SQL Server","MSSQL"}),
+  ("python", "Python / FastAPI / Streamlit","Python / FastAPI / Streamlit",    {"Python","FastAPI","Streamlit","Jupyter","MT5"}),
+  ("erp",    "ERP & Low-code",              "ERP และ Low-code",                {"ERPNext","Frappe Framework","Odoo","Winspeed","Truckscale","POS","ERP","AppSheet","Google Apps Script","Google Sheets","Dashboard"}),
+  ("geo",    "GIS, Drone & Spatial",        "GIS โดรน และข้อมูลเชิงพื้นที่",      {"GIS","MapLibre GL","PostGIS","OGC API / STAC","Leaflet","CMIP6","MAVSDK","OpenSfM","Photogrammetry"}),
+  ("mobile", "Mobile & LINE",               "โมบายและ LINE",                   {"Android","iOS","React Native","Ionic","Mobile","LINE LIFF","LINE API","LINE Login","LINE"}),
+  ("xr",     "3D / AR / Game",              "3D / AR / เกม",                    {"Three.js","Unity WebGL","A-Frame","AR.js"}),
+  ("sec",    "Cybersecurity",               "ความมั่นคงปลอดภัยไซเบอร์",          {"CTF / A&D / KotH","Passkey"}),
+  ("cloud",  "Cloud, DevOps & Edge",        "คลาวด์ DevOps และ Edge",           {"Docker","Docker / Kubernetes","Azure","Cloud SaaS","Raspberry Pi","GitHub"}),
+]
+def stacks_of(tags):
+    ts = [t.strip() for t in tags.split(",") if t.strip()]
+    out = []
+    for t in ts:                                   # order follows the project's own tags (first = primary)
+        for k, _, _, members in STACKS:
+            if t in members and k not in out: out.append(k)
+    return out
+for p in data["projects"]:
+    p["stacks"] = stacks_of(p["tags"])
+    if not p["stacks"]: print("  ! project without a stack group:", p["name"], "|", p["tags"])
+_cnt = {k: sum(k in p["stacks"] for p in data["projects"]) for k, *_ in STACKS}
+STACK_LABELS = {lang: [[k, (en if lang == "en" else th)] for k, en, th, _ in sorted(STACKS, key=lambda s: -_cnt[s[0]]) if _cnt[k]]
+                for lang in ("en", "th")}
+
 pf = {
+  "stacks": STACK_LABELS,
   "timeline": {lang: [[e["period"], e["title"][lang], e["org"][lang], " ".join(e["bullets"][lang])] for e in data["experience"]] for lang in ("en","th")},
   "projects": {lang: [[p["category"], p["name"], p["desc"][lang], [t.strip() for t in p["tags"].split(",") if t.strip()],
-                       p["links"], p["featured"], ("assets/" + p["image"]) if p["image"] else ""] for p in data["projects"]] for lang in ("en","th")},
+                       p["links"], p["featured"], ("assets/" + p["image"]) if p["image"] else "", p["stacks"]] for p in data["projects"]] for lang in ("en","th")},
   "honors": {lang: [[h["year"], h["type"], h["title"][lang], h["org"][lang]] for h in data["honors"]] for lang in ("en","th")},
   "pubs": [ (p["citation"] + "|" + p["year"]) for p in data["publications"] if p["type"] == "Journal" ][:5]
           or [ (p["citation"] + "|" + p["year"]) for p in data["publications"] ][:5],

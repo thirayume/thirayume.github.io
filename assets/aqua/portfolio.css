@@ -27,7 +27,7 @@ main > section{position:relative;z-index:3;padding:clamp(80px,10vw,128px) 0}
   background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 38%,var(--accent2) 78%,var(--accent) 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 8px 30px rgba(133,206,209,.18))}
-html[data-theme="light"] .hero h1{background:linear-gradient(100deg,#06131A 0%,#0E3440 55%,#1C7479 100%);-webkit-background-clip:text;background-clip:text;filter:none}
+html[data-theme="light"] .hero h1{background:linear-gradient(100deg,#102A3A 0%,#143A4C 50%,#1E6B70 82%,#3E8E92 100%);-webkit-background-clip:text;background-clip:text;filter:none}
 .hero__name{margin-top:16px;font-size:clamp(19px,2vw,27px);font-weight:400;color:var(--soft);letter-spacing:-.01em}
 .hero__name .th,.hero__name b{white-space:nowrap}
 .hero__name b{color:var(--ink);font-weight:500}
@@ -62,7 +62,7 @@ html[data-theme="light"] .hero__portrait img{filter:drop-shadow(-3px -2px 1.5px 
   -webkit-mask:url(portrait.webp) bottom/contain no-repeat;mask:url(portrait.webp) bottom/contain no-repeat;mix-blend-mode:screen}
 .hero__halo{position:absolute;z-index:0;right:calc(max(0px,calc((100vw - var(--maxw)) / 2 - 40px)) + 4%);top:14%;width:min(46vw,640px);aspect-ratio:1;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,rgba(133,206,209,.28),rgba(133,206,209,.06) 45%,transparent 68%)}
-html[data-theme="light"] .hero__halo{background:radial-gradient(circle,rgba(255,255,255,.9),rgba(184,242,245,.35) 45%,transparent 68%)}
+html[data-theme="light"] .hero__halo{background:radial-gradient(circle,rgba(255,253,250,.95),rgba(168,221,224,.42) 40%,rgba(237,175,173,.16) 56%,transparent 68%)}
 /* L3 foreground droplets + bokeh — CSS only (one WebGL context for the whole page); transform/opacity animations stay on the compositor */
 .hero__drops{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.6s var(--ease)}
 html.aq-3d-on .hero__drops{opacity:1}
@@ -71,8 +71,8 @@ html.aq-3d-on .hero__drops{opacity:1}
 .hero__drops i{background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95) 0 9%,rgba(230,253,255,.25) 22%,rgba(133,206,209,.06) 58%,rgba(184,242,245,.5) 78%,transparent 82%);
   box-shadow:inset -2px -3px 6px rgba(6,19,26,.35),0 6px 14px rgba(6,19,26,.25)}
 .hero__drops b{background:radial-gradient(circle,rgba(184,242,245,.16),rgba(184,242,245,.05) 55%,rgba(184,242,245,.14) 66%,transparent 70%);filter:blur(1px)}
-html[data-theme="light"] .hero__drops i{box-shadow:inset -2px -3px 6px rgba(18,72,82,.18),0 6px 14px rgba(18,72,82,.12)}
-html[data-theme="light"] .hero__drops b{background:radial-gradient(circle,rgba(255,255,255,.5),rgba(255,255,255,.1) 55%,rgba(255,255,255,.4) 66%,transparent 70%)}
+html[data-theme="light"] .hero__drops i{background:radial-gradient(circle at 34% 30%,#fff 0 9%,rgba(255,255,255,.35) 22%,rgba(133,206,209,.10) 58%,rgba(94,178,184,.55) 80%,transparent 83%);box-shadow:inset -2px -3px 6px rgba(16,42,58,.16),0 8px 16px -4px rgba(16,42,58,.18)}
+html[data-theme="light"] .hero__drops b{background:radial-gradient(circle,rgba(168,221,224,.30),rgba(168,221,224,.08) 55%,rgba(237,175,173,.28) 66%,transparent 70%)}
 @keyframes aqDrift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(10px,-16px,0) scale(1.06)}100%{transform:translate3d(-8px,-30px,0) scale(.96)}}
 @media (prefers-reduced-motion:reduce){.hero__drops i,.hero__drops b{animation:none}}
 @media (max-width:820px){.hero__portrait::after{display:none}.hero__drops b{display:none}}
@@ -563,3 +563,11 @@ html.aq-lite .dive-pill{-webkit-backdrop-filter:none;backdrop-filter:none}
 .cs--more span{position:static;background:none;color:inherit;padding:0;text-align:center;font-size:11px}
 @media (max-width:559px){.cs-grid{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){.cs-grid,.cs img,.cs-shuffle{transition:none}}
+
+/* ---- light "Pearl Lagoon" accents: blush as the warm complement, navy-tinted surfaces ---- */
+html[data-theme="light"] .featb{color:var(--blush-ink)}
+html[data-theme="light"] .rb i{background:linear-gradient(180deg,#A8DDE0,#4E8A89);opacity:.9}
+html[data-theme="light"] .rb:last-child i{background:linear-gradient(180deg,#F3C9C6,#D98C88)}
+html[data-theme="light"] .dive-pill .dot{background:var(--blush);box-shadow:0 0 10px rgba(237,175,173,.9)}
+html[data-theme="light"] .hero__portrait::after{mix-blend-mode:soft-light}
+html[data-theme="light"] .aq-deep{background:radial-gradient(120% 80% at 50% 0%,rgba(133,206,209,.05),rgba(78,138,137,.12) 70%,rgba(16,42,58,.18))}

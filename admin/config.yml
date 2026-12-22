@@ -404,7 +404,6 @@ collections:
     - Mobile & Web
     - Research & Systems
     - Community
-    - Prototypes & Open Source
   - name: order
     label: Order (smaller = first)
     required: false

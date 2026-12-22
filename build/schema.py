@@ -43,7 +43,7 @@ COLLECTIONS = {
       ORDER, F("Type", "select:Journal,Conference,National"), INCLUDE, F("Citation", "text"), F("Year"), F("Link"),
       F("Featured", "bool", "Featured publication")]},
   "Projects": {"folder": "projects", "label": "Projects", "summary": "{{category}} · {{name}}", "fields": [
-      F("Category", "select:GeoAI & Spatial Data,AI & Healthcare,Cybersecurity,Enterprise & FinTech,Global / PEZZ,Mobile & Web,Research & Systems,Community,Prototypes & Open Source"),
+      F("Category", "select:GeoAI & Spatial Data,AI & Healthcare,Cybersecurity,Enterprise & FinTech,Global / PEZZ,Mobile & Web,Research & Systems,Community"),
       ORDER, INCLUDE, F("Name"), F("Desc_EN", "text"), F("Desc_TH", "text"), F("Tags", "list", "Tags"),
       F("Link", "links", "Links (label + URL)"), F("Featured", "bool", "Featured project"),
       F("Image", "image", "Screenshot (16:9)")]},

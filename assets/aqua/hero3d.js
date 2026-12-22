@@ -60,8 +60,8 @@ function studioEnvironment(renderer, light) {
     side: THREE.BackSide, depthWrite: false,
     vertexShader: "varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
     fragmentShader: light
-      ? "varying vec3 vP;void main(){float y=vP.y*.5+.5;vec3 c=mix(vec3(.55,.75,.78),vec3(1.05,1.12,1.14),smoothstep(.0,1.,y));" +
-        "c+=vec3(.9,1.,1.)*pow(max(vP.y,0.),8.)*1.2;gl_FragColor=vec4(c,1.);}"
+      ? "varying vec3 vP;void main(){float y=vP.y*.5+.5;vec3 c=mix(vec3(.10,.20,.26),vec3(.86,.93,.93),smoothstep(.04,.40,y));" +
+        "c=mix(c,vec3(1.08,1.06,1.03),smoothstep(.62,1.,y));c+=vec3(1.)*pow(max(vP.y,0.),8.)*1.4;gl_FragColor=vec4(c,1.);}"
       : "varying vec3 vP;void main(){float y=vP.y*.5+.5;vec3 c=mix(vec3(.004,.02,.03),vec3(.10,.30,.34),smoothstep(.15,1.,y));" +
         "c+=vec3(.45,.85,.9)*pow(max(vP.y,0.),10.)*1.6;c+=vec3(.2,.5,.55)*pow(max(-vP.z,0.),6.)*.4;gl_FragColor=vec4(c,1.);}"
   }));
@@ -70,11 +70,12 @@ function studioEnvironment(renderer, light) {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide }));
     m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
   };
-  box(18, 5, 0, 15, 6, 6.0, "#ffffff");
-  box(5, 16, -17, 3, 5, 3.6, "#B8F2F5");
-  box(5, 14, 17, 4, -3, 2.6, "#85CED1");
+  box(18, 5, 0, 15, 6, light ? 4.0 : 6.0, "#ffffff");
+  box(5, 16, -17, 3, 5, light ? 2.4 : 3.6, light ? "#85CED1" : "#B8F2F5");
+  box(5, 14, 17, 4, -3, light ? 2.0 : 2.6, light ? "#EDAFAD" : "#85CED1");
   box(22, 2.5, 0, -11, 13, .7, "#85CED1");
   box(4, 4, 8, 6, 16, 3.0, "#ffffff");
+  if (light) { box(6, 18, -12, 0, -14, .35, "#13293D"); box(3, 12, 14, -2, 12, .4, "#13293D"); }   // dark flags = crisp glass edges
   const pm = new THREE.PMREMGenerator(renderer);
   const tex = pm.fromScene(s, .025).texture;
   pm.dispose();
@@ -82,10 +83,10 @@ function studioEnvironment(renderer, light) {
   return tex;
 }
 
-const RIM_DARK = new THREE.Color("#85CED1"), RIM_LIGHT = new THREE.Color("#2A9AA0");
+const RIM_DARK = new THREE.Color("#85CED1"), RIM_LIGHT = new THREE.Color("#4E8A89");
 const shared = {
   uTime: { value: 0 }, uShockT: { value: 99 }, uShockPos: { value: new THREE.Vector3() },
-  uRim: { value: RIM_DARK.clone() }, uRimK: { value: 1.0 },
+  uRim: { value: RIM_DARK.clone() }, uRimK: { value: 1.0 }, uRimMode: { value: 0 },
 };
 /** MeshPhysicalMaterial + noise displacement / shockwave / ribbon wave + fresnel rim */
 function glassMaterial(params, kind) {
@@ -104,8 +105,9 @@ function glassMaterial(params, kind) {
       transformed += normal*snoise(position*2.4+vec3(uTime*.4))*.012;`;
     sh.vertexShader = "uniform float uTime,uShockT;uniform vec3 uShockPos;\n" + (kind === "ribbon" ? "attribute float aT;\n" : "") + NOISE +
       sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n" + disp);
-    sh.fragmentShader = "uniform vec3 uRim;uniform float uRimK;\n" + sh.fragmentShader.replace("#include <dithering_fragment>",
-      "float aqFr=pow(1.-clamp(dot(normalize(normal),normalize(vViewPosition)),0.,1.),2.4);\ngl_FragColor.rgb+=uRim*aqFr*uRimK*.55;\n#include <dithering_fragment>");
+    sh.fragmentShader = "uniform vec3 uRim;uniform float uRimK,uRimMode;\n" + sh.fragmentShader.replace("#include <dithering_fragment>",
+      "float aqFr=pow(1.-clamp(dot(normalize(normal),normalize(vViewPosition)),0.,1.),2.4);\n" +
+      "gl_FragColor.rgb=mix(gl_FragColor.rgb+uRim*aqFr*uRimK*.55,mix(gl_FragColor.rgb,uRim,clamp(aqFr*uRimK*" + (kind === "ribbon" ? ".3" : "1.") + ",0.,.45)),uRimMode);\n#include <dithering_fragment>");
   };
   m.customProgramCacheKey = () => "aq-" + kind + (params.transmission ? "-t" : "-o");
   return m;
@@ -205,11 +207,18 @@ const bg = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMateria
       float c=caustic(cuv*.85,uTime*.3)*.85+caustic(cuv*1.6+3.7,uTime*.2)*.35;
       float top=smoothstep(-.2,1.1,uv.y);
       vec3 dA=mix(vec3(.024,.075,.102),vec3(.047,.133,.176),top);
-      vec3 lA=mix(vec3(.894,.957,.965),vec3(.949,.98,.984),top);
+      // light "Pearl Lagoon": pearl -> mist, with slow aqua / blush / periwinkle colour fields
+      vec3 lA=mix(vec3(.929,.961,.953),vec3(.976,.969,.949),top);
+      float s1=sin(uTime*.05),s2=cos(uTime*.04);
+      vec2 qa=p-vec2(uAspect*(.80+.05*s1),.86+.05*s2),qb=p-vec2(uAspect*(.08+.05*s2),.10+.06*s1),qc=p-vec2(uAspect*(.02+.04*s1),.62);
+      lA=mix(lA,vec3(.66,.87,.88),.62*exp(-dot(qa,qa)*2.2));
+      lA=mix(lA,vec3(.96,.80,.78),.50*exp(-dot(qb,qb)*2.6));
+      lA=mix(lA,vec3(.80,.85,.93),.42*exp(-dot(qc,qc)*3.0));
+      lA+=vec3(1.,.99,.97)*c*(.10+.22*exp(-dot(qa,qa)*1.4));
       vec3 base=mix(dA,lA,uTheme);
-      vec2 g=vec2(uAspect*.74,.92)-p;base+=mix(vec3(.52,.81,.82)*.16,vec3(.72,.95,.96)*.24,uTheme)*exp(-dot(g,g)*1.5);
-      base+=mix(vec3(.52,.81,.82)*.30,vec3(1.)*.5,uTheme)*c*(.35+.65*top);
-      base+=mix(vec3(.72,.95,.96),vec3(.2,.6,.63),uTheme)*ring*.16;
+      vec2 g=vec2(uAspect*.74,.92)-p;base+=vec3(.52,.81,.82)*.16*exp(-dot(g,g)*1.5)*(1.-uTheme);
+      base+=vec3(.52,.81,.82)*.30*c*(.35+.65*top)*(1.-uTheme);
+      base+=mix(vec3(.72,.95,.96),vec3(.18,.43,.47),uTheme)*ring*.16;
       float vig=smoothstep(1.35,.3,length((uv-.5)*vec2(1.,.9)));base*=mix(.82,1.,mix(vig,1.,uTheme*.7));
       gl_FragColor=vec4(pow(base,vec3(2.2)),1.);
     }`,
@@ -367,10 +376,25 @@ addEventListener("aq:theme", () => { applyTheme(); });
 function applyTheme() {
   const L = isLight();
   shared.uRim.value.copy(L ? RIM_LIGHT : RIM_DARK);
-  shared.uRimK.value = L ? 1.25 : 1;
-  renderer.toneMappingExposure = L ? .95 : 1.0;
+  shared.uRimK.value = L ? .55 : 1; shared.uRimMode.value = L ? 1 : 0;
+  // ACES turned the pearl background grey; the light look is authored for direct output
+  renderer.toneMapping = L ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  spec.intensity = L ? (FULL ? 26 : 20) : (FULL ? 70 : 50);
+  fill.color.set(L ? "#fff4ee" : "#b8f2f5");
   scene.environment = L ? ENV.light : ENV.dark;
-  [blob.material, ribbonMat].forEach((m) => { if (m.attenuationColor) m.attenuationColor.set(L ? "#5FB8BD" : "#85CED1"); });
+  new Set([blob.material, ribA.material, ribB.material, drops.material]).forEach((m) => {
+    if (m.transmission) {           // full tier: real glass, tinted aqua, a touch of pearl iridescence
+      if (m.attenuationColor) m.attenuationColor.set(L ? "#4FAEB4" : (m === drops.material ? "#B8F2F5" : "#85CED1"));
+      m.iridescence = L ? .32 : (m === drops.material ? 0 : .18);
+      if (m !== blob.material && m !== drops.material) m.envMapIntensity = L ? .75 : 1.3;   // thin ribbons: keep them airy on pearl
+    } else {                        // lite tier: no transmission -> tinted, slightly reflective glass
+      m.color.set(L ? "#A6DCDF" : (m === drops.material ? "#dff7f8" : "#c9eef0"));
+      m.opacity = L ? .78 : (m === drops.material ? .7 : .6);
+      m.metalness = L ? .25 : .1;
+      if (m !== blob.material && m !== drops.material) m.envMapIntensity = L ? 1.0 : 1.7;
+    }
+  });
   front && front.theme(L);
 }
 
@@ -387,6 +411,7 @@ function degrade() {
   swap(drops, glassMaterial({ color: new THREE.Color("#dff7f8"), metalness: .05, roughness: .04, transparent: true, opacity: .7, envMapIntensity: 1.8, clearcoat: 1 }, "drop"));
   scene.traverse((o) => { if (o.material === ribbonMat) swap(o, liteRibbon); });
   minDt = 1000 / 30;
+  applyTheme();
   document.documentElement.classList.add("aq-lite"); AQ.tier = "lite";
   try { localStorage.setItem("aq-fx-slow", String(Date.now())); } catch (e) {}
   console.info("[aqua] slow frames — switched to the lite look");

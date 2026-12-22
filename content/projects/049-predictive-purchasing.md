@@ -1,5 +1,5 @@
 ---
-category: Prototypes & Open Source
+category: Enterprise & FinTech
 order: 60
 include: true
 name: Predictive Purchasing

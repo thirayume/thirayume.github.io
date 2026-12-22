@@ -1,5 +1,5 @@
 ---
-category: Prototypes & Open Source
+category: AI & Healthcare
 order: 54
 include: true
 name: SubdisTH-Que

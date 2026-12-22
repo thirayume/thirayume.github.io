@@ -357,7 +357,7 @@ const I18N = {
   "edu.title":"Education & Certifications","edu.degrees":"Education","edu.certs":"Certifications & Licenses","edu.allcerts":"View all certificates →","cs.title":"A random sample from the collection","cs.shuffle":"Show other certificates","cs.more":"certificates — view all","cs.open":"Open full certificate",
   "exp.eyebrow":"What I do","exp.title":"Expertise","exp.sub":"From research models to production systems and the strategy that ties them together.","exp.stack":"Full tech stack",
   "career.eyebrow":"Journey","work.title":"Work & Advisory","career.title":"Experience","con.title":"Consulting & Advisory",
-  "proj.eyebrow":"Selected work","proj.title":"Projects & Systems","proj.sub":"A selection across GeoAI, AI healthcare, cybersecurity, enterprise platforms and mobile.","proj.all":"All","proj.demo":"Live demo","proj.feat":"Featured",
+  "proj.eyebrow":"Selected work","proj.title":"Projects & Systems","proj.sub":"Production systems across GeoAI, AI healthcare, cybersecurity, enterprise platforms and mobile — filter by tech stack.","proj.all":"All","proj.demo":"Live demo","proj.feat":"Featured",
   "hubs.eyebrow":"Ecosystem","hubs.title":"Knowledge Hubs & Sub-Sites","hubs.sub":"Learning spaces I build and maintain — courses, a prompt library and hands-on tools, in one family of sites.",
   "hubs.live":"Live","hubs.soon":"Coming soon","hubs.more":"More hubs coming soon","hubs.moreDesc":"New knowledge spaces will appear here as they launch.","hubs.open":"Open hub",
   "rm.cites":"Citations","rm.h":"h-index","rm.i10":"i10-index","rm.works":"Indexed works","rm.byyear":"Citations per year","rm.src":"Live from","rm.upd":"updated","rm.citedby":"Cited by",
@@ -382,7 +382,7 @@ const I18N = {
   "edu.title":"การศึกษาและใบรับรอง","edu.degrees":"การศึกษา","edu.certs":"ใบรับรองและใบอนุญาต","edu.allcerts":"ดูเกียรติบัตรทั้งหมด →","cs.title":"สุ่มตัวอย่างจากคลังเกียรติบัตร","cs.shuffle":"สุ่มชุดใหม่","cs.more":"ใบ — ดูทั้งหมด","cs.open":"เปิดดูฉบับเต็ม",
   "exp.eyebrow":"สิ่งที่ผมทำ","exp.title":"ความเชี่ยวชาญ","exp.sub":"ตั้งแต่โมเดลงานวิจัย สู่ระบบใช้งานจริง และกลยุทธ์ที่เชื่อมทุกอย่างเข้าด้วยกัน","exp.stack":"เทคโนโลยีที่ใช้ทั้งหมด",
   "career.eyebrow":"เส้นทาง","work.title":"ประสบการณ์และงานที่ปรึกษา","career.title":"ประสบการณ์","con.title":"งานที่ปรึกษาและให้คำแนะนำ",
-  "proj.eyebrow":"ผลงานคัดสรร","proj.title":"ผลงานและระบบ","proj.sub":"ตัวอย่างผลงานด้าน GeoAI, AI สาธารณสุข, ความมั่นคงปลอดภัยไซเบอร์, ระบบองค์กร และโมบาย","proj.all":"ทั้งหมด","proj.demo":"ดูเดโม","proj.feat":"ผลงานเด่น",
+  "proj.eyebrow":"ผลงานคัดสรร","proj.title":"ผลงานและระบบ","proj.sub":"ระบบที่ใช้งานจริงด้าน GeoAI, AI สาธารณสุข, ความมั่นคงปลอดภัยไซเบอร์, ระบบองค์กร และโมบาย — เลือกดูตาม Tech Stack","proj.all":"ทั้งหมด","proj.demo":"ดูเดโม","proj.feat":"ผลงานเด่น",
   "hubs.eyebrow":"ระบบนิเวศความรู้","hubs.title":"ฮับความรู้และเว็บไซต์ย่อย","hubs.sub":"พื้นที่การเรียนรู้ที่ผมสร้างและดูแล — คอร์ส คลัง Prompt และเครื่องมือฝึกปฏิบัติ ในเว็บไซต์ตระกูลเดียวกัน",
   "hubs.live":"เปิดใช้งาน","hubs.soon":"เร็วๆ นี้","hubs.more":"ฮับใหม่กำลังมา","hubs.moreDesc":"พื้นที่ความรู้ใหม่จะปรากฏที่นี่เมื่อเปิดตัว","hubs.open":"เข้าสู่ฮับ",
   "rm.cites":"การอ้างอิง","rm.h":"h-index","rm.i10":"i10-index","rm.works":"ผลงานที่ถูกจัดทำดัชนี","rm.byyear":"การอ้างอิงรายปี","rm.src":"ข้อมูลสดจาก","rm.upd":"อัปเดต","rm.citedby":"อ้างอิง",
@@ -415,7 +415,7 @@ const DATA = { rotor:{en:[],th:[]}, facts:E2, expertise:E2, timeline:E2, topics:
 // all facts come from content/*.md -> build/build_data.py -> assets/data.js (window.CVDATA)
 if (window.CVDATA) {
   const cd = window.CVDATA;
-  ["timeline","projects","honors","pubs","clients","topics","members","gallery","documents","education","certifications","skills","publications","facts","expertise","stats","consulting","speaking","hubs","cert_count","services","research"].forEach(k => { if (cd[k] != null) DATA[k] = cd[k]; });
+  ["timeline","projects","honors","pubs","clients","topics","members","gallery","documents","education","certifications","skills","publications","facts","expertise","stats","consulting","speaking","hubs","cert_count","services","research","stacks"].forEach(k => { if (cd[k] != null) DATA[k] = cd[k]; });
   if (cd.featured_pub) DATA.featured_pub = cd.featured_pub;
   if (cd.site) {
     DATA.rotor = cd.site.rotor || DATA.rotor; DATA.site = cd.site;
@@ -565,22 +565,24 @@ function pagerControls(el,page,pages,goFn){
 }
 let projCat="__all";
 function projAll(){ return L("projects"); }
-function projItems(){ const a=projAll(); return projCat==="__all"?a:a.filter(p=>p[0]===projCat); }
+function projItems(){ const a=projAll(); return projCat==="__all"?a:a.filter(p=>(p[7]||[]).includes(projCat)); }
+const stackLabel=k=>((DATA.stacks&&DATA.stacks[lang])||[]).find(s=>s[0]===k)?.[1]||k;
 function projResume(){ clearInterval(projTimer); if(Math.ceil(projItems().length/PROJ_PER)>1 && !reduceMotion) projTimer=setInterval(()=>projGo(projPage+1),9000); }
 function setupProjects(){
-  const all=projAll(), cats=["__all"].concat([...new Set(all.map(p=>p[0]).filter(Boolean))]);
+  // filter by tech stack (groups derived from each project's tags at build time, most-used first)
+  const all=projAll(), cats=["__all"].concat(((DATA.stacks&&DATA.stacks[lang])||[]).map(s=>s[0]).filter(k=>all.some(p=>(p[7]||[]).includes(k))));
   if(projCat!=="__all" && !cats.includes(projCat)) projCat="__all";
   const fw=$("#pfilters");
-  fw.innerHTML=cats.map(c=>`<button type="button" data-cat="${esc(c)}" class="${c===projCat?'active':''}">${c==="__all"?T("proj.all"):esc(c)}</button>`).join("");
+  fw.innerHTML=cats.map(c=>`<button type="button" data-cat="${esc(c)}" class="${c===projCat?'active':''}">${c==="__all"?T("proj.all"):esc(stackLabel(c))}</button>`).join("");
   fw.querySelectorAll("button").forEach(b=>b.onclick=()=>{ projCat=b.dataset.cat; projPage=0; setupProjects(); });
   renderProjects();
 }
-function projCard([cat,h,p,tags,links,feat,img]){
-  links=links||[]; const mini=cat==="Prototypes & Open Source";
+function projCard([cat,h,p,tags,links,feat,img,stacks]){
+  links=links||[];
   const lk=links.length?`<div class="plinks">${links.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l||T("proj.demo"))} &#8599;</a>`).join("")}</div>`:"";
   const tg=`<div class="tags">${(tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`;
-  const meta=`<div class="pmeta"><span class="aq-tag">${esc(cat)}</span>${feat?`<span class="featb">★ ${T("proj.feat")}</span>`:""}</div>`;
-  return `<div class="card${feat?' feat':''}${mini?' mini':''}" data-aq-tilt="3">${img?`<img class="pimg" loading="lazy" decoding="async" src="${esc(img)}" alt="${esc(h)}" data-full="${esc(img)}">`:""}${meta}<h3>${h}</h3><p>${p}</p>${lk}${tg}</div>`;
+  const meta=`<div class="pmeta">${(stacks||[]).slice(0,2).map(k=>`<span class="aq-tag">${esc(stackLabel(k))}</span>`).join("")}${feat?`<span class="featb">★ ${T("proj.feat")}</span>`:""}</div>`;
+  return `<div class="card${feat?' feat':''}" data-aq-tilt="3">${img?`<img class="pimg" loading="lazy" decoding="async" src="${esc(img)}" alt="${esc(h)}" data-full="${esc(img)}">`:""}${meta}<h3>${h}</h3><p>${p}</p>${lk}${tg}</div>`;
 }
 function renderProjects(){
   const items=projItems(), pages=Math.max(1,Math.ceil(items.length/PROJ_PER));

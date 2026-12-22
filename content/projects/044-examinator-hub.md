@@ -1,5 +1,5 @@
 ---
-category: Prototypes & Open Source
+category: Enterprise & FinTech
 order: 55
 include: true
 name: Examinator Hub
