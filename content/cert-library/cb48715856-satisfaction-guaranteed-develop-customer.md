@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2024-06-26'
 issuer: Google (Coursera)
 title: Satisfaction Guaranteed Develop Customer Loyalty Online
 category: Business & Marketing

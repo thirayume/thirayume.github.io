@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-13'
 issuer: AI Pass TH
 title: AI for Software Delivery
 category: Technology & AI

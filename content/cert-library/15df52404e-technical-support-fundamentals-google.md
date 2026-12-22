@@ -1,6 +1,6 @@
 ---
 include: false
-date: ''
+date: '2023-11-04'
 issuer: Google (Coursera)
 title: Technical Support Fundamentals - Google
 category: Technology & AI

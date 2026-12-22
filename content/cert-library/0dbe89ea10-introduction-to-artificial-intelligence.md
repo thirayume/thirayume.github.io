@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2024-07-03'
 issuer: LinkedIn Learning
 title: Introduction to Artificial Intelligence
 category: Technology & AI

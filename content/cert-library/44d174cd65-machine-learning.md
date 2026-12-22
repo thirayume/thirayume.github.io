@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-14'
 issuer: AI Pass TH
 title: Machine Learning
 category: Technology & AI

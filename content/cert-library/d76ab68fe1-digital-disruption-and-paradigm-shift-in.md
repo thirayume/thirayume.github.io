@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2021-06-01'
 issuer: A.I. Experiential Program
 title: Digital Disruption and Paradigm Shift in education
 category: Technology & AI

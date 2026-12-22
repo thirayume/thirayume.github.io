@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2024-05-13'
 issuer: ''
 title: Easy e-Commerce  Basic Digital Commerce
 category: Business & Marketing

@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-14'
 issuer: AI Pass TH
 title: Prompt Engineering 101 เขียนคำสั่งให้ AI ทำ งานได้ดั่งใจ
 category: Technology & AI

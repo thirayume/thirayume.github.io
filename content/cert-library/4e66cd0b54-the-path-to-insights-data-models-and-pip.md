@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2023-12-21'
 issuer: Google (Coursera)
 title: The Path to Insights Data Models and Pipelines
 category: Technology & AI

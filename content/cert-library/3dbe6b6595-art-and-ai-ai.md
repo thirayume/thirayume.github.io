@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2024-08-17'
 issuer: ''
 title: Art and AI การผสมผสานความคิด และ การทำงานร่วมกับ AI
 category: Technology & AI

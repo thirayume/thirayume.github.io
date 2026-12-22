@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2024-07-01'
 issuer: ''
 title: Global Citizenship ในโลกวิถีใหม่
 category: Other

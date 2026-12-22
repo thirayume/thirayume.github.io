@@ -1,6 +1,6 @@
 ---
 category: Enterprise & FinTech
-order: 0.4
+order: 0.16
 include: true
 name: ERP (Connect Diagnostics)
 desc_en: ERPNext implementation for a medical-devices company, with a UAT issue tracker (dashboard by module, department and priority) to steer go-live.
@@ -10,6 +10,6 @@ tags:
 - ERPNext
 - Google Apps Script
 link: []
-featured: false
+featured: true
 image: projects/cd-erpnext-uat.jpg
 ---

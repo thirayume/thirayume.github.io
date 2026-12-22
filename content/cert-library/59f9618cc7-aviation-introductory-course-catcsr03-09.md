@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2023-07-09'
 issuer: ''
 title: Aviation Introductory Course CATCSR03-09072023
 category: Other

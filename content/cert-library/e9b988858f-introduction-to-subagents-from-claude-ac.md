@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-13'
 issuer: AI Pass TH
 title: Introduction to subagents from Claude Academy
 category: Technology & AI

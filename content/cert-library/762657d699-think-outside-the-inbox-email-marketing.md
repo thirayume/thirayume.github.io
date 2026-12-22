@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2024-01-07'
 issuer: Google (Coursera)
 title: Think Outside the Inbox Email Marketing
 category: Business & Marketing

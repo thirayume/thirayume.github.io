@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2024-01-02'
 issuer: Google (Coursera)
 title: System Administration and IT Infrastructure Services
 category: Technology & AI

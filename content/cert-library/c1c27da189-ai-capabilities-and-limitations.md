@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-24'
 issuer: AI Pass TH
 title: AI Capabilities and Limitations
 category: Technology & AI

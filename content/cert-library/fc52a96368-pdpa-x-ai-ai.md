@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-14'
 issuer: AI Pass TH
 title: PDPA x AI คุ้มครองข้อมูลส่วนบุคคลในการวิเคราะห์ข้อมูลด้วย AI
 category: Technology & AI

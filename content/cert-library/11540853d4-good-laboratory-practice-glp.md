@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2021-07-23'
 issuer: OECD
 title: Good Laboratory Practice (GLP)
 category: Health & Research

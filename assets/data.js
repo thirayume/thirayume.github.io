@@ -10,8 +10,8 @@ window.CVDATA = {
    [
     "Aug 2019–Present",
     "Researcher",
-    "Parasitic Disease Research Center, SUT",
-    "Researcher at PDRC (SUT)"
+    "Parasitic Disease Research Center",
+    "Researcher at the Parasitic Disease Research Center (PDRC)"
    ],
    [
     "2009–Present",
@@ -60,8 +60,8 @@ window.CVDATA = {
    [
     "Aug 2019–Present",
     "นักวิจัย",
-    "ศูนย์วิจัยโรคปรสิต มทส.",
-    "นักวิจัยศูนย์วิจัยโรคปรสิต (มทส.)"
+    "ศูนย์วิจัยโรคปรสิต",
+    "นักวิจัยศูนย์วิจัยโรคปรสิต"
    ],
    [
     "2009–Present",
@@ -104,6 +104,78 @@ window.CVDATA = {
  "projects": {
   "en": [
    [
+    "AI & Healthcare",
+    "OV-GeoAI v3",
+    "Clinical bio-surveillance and GeoAI forecasting platform for the liver fluke Opisthorchis viverrini across Thailand, down to sub-district level. A multi-host ODE model, spatial GAM and gradient-boosting ensembles run on live weather data, giving early warning up to 180 days ahead, CMIP6 climate projections and GIS export (GeoTIFF, GeoPackage, QGIS styles).",
+    [
+     "Python",
+     "Streamlit",
+     "GeoAI",
+     "Leaflet",
+     "Epidemiological modelling",
+     "CMIP6"
+    ],
+    [
+     [
+      "",
+      "https://ov-geoai-v3.streamlit.app/"
+     ]
+    ],
+    true,
+    "assets/projects/ov-geoai.jpg"
+   ],
+   [
+    "Global / PEZZ",
+    "GAS-C — Growth Analysis System (since GAS2008)",
+    "Clinical growth-analysis platform for PEZZ AG, Switzerland, in continuous use since 2008: patient auxology history, growth charts, TW2/TW3 bone-age scoring and Bayley-Pinneau adult-height prediction — modernised from desktop to cloud SaaS with iOS/Android companions.",
+    [
+     ".NET",
+     "VB.NET",
+     "SQL Server",
+     "Cloud SaaS",
+     "Clinical decision support"
+    ],
+    [],
+    true,
+    ""
+   ],
+   [
+    "Global / PEZZ",
+    "AI Letter Assistant — GAS-C AI Suite",
+    "Drafts the physician's assessment letter (German \"Beurteilung\") from GAS-C records — patient fact sheet, draft paragraph and comparable cases — with on-premise LLMs (incl. MedGemma 2), so patient data never leaves the clinic. Every draft is confirmed, edited or discarded by a physician; now in pilot with doctors' reviews and model benchmarking.",
+    [
+     ".NET",
+     "SQL Server",
+     "Local LLM",
+     "MedGemma",
+     "llama.cpp",
+     "Docker"
+    ],
+    [],
+    true,
+    ""
+   ],
+   [
+    "Enterprise & FinTech",
+    "ERP (World Fert)",
+    "Sales web app and ERP integration for a fertilizer wholesaler: connects the Winspeed ERP (MSSQL) and truck scale to a real-time sales app with live updates and role-based login.",
+    [
+     "React",
+     "Vite",
+     "TypeScript",
+     "Tailwind CSS",
+     "Express",
+     "MSSQL",
+     "Socket.IO",
+     "Docker",
+     "Winspeed",
+     "Truckscale"
+    ],
+    [],
+    true,
+    "assets/projects/worldfert.jpg"
+   ],
+   [
     "GeoAI & Spatial Data",
     "Urban Heat & Green Space Simulator",
     "Geospatial data platform that simulates urban heat and the cooling effect of green space for central Bangkok: what-if scenarios, a 2D/3D map with time slider and map swipe, a Thai Geo-LLM assistant that answers questions and drives the map, and one-click policy briefs (PDF/DOCX/GeoTIFF). Built on OGC API, STAC 1.0 and ISO 19115, with OIDC/RBAC, audit log and PDPA notice.",
@@ -124,27 +196,6 @@ window.CVDATA = {
     ],
     true,
     "assets/projects/urbanheat.jpg"
-   ],
-   [
-    "AI & Healthcare",
-    "OV-GeoAI v3",
-    "Clinical bio-surveillance and GeoAI forecasting platform for the liver fluke Opisthorchis viverrini across Thailand, down to sub-district level. A multi-host ODE model, spatial GAM and gradient-boosting ensembles run on live weather data, giving early warning up to 180 days ahead, CMIP6 climate projections and GIS export (GeoTIFF, GeoPackage, QGIS styles).",
-    [
-     "Python",
-     "Streamlit",
-     "GeoAI",
-     "Leaflet",
-     "Epidemiological modelling",
-     "CMIP6"
-    ],
-    [
-     [
-      "",
-      "https://ov-geoai-v3.streamlit.app/"
-     ]
-    ],
-    true,
-    "assets/projects/ov-geoai.jpg"
    ],
    [
     "Cybersecurity",
@@ -171,28 +222,81 @@ window.CVDATA = {
      "Google Apps Script"
     ],
     [],
-    false,
+    true,
     "assets/projects/cd-erpnext-uat.jpg"
    ],
    [
-    "Enterprise & FinTech",
-    "ERP (World Fert)",
-    "Sales web app and ERP integration for a fertilizer wholesaler: connects the Winspeed ERP (MSSQL) and truck scale to a real-time sales app with live updates and role-based login.",
+    "Global / PEZZ",
+    "Child-Growth / Growth-Guide / Bedwetting / PEZZPat",
+    "iOS/Android clinical apps for PEZZ AG — child growth tracking, growth guidance and bedwetting therapy — linked to the GAS-C platform.",
     [
-     "React",
-     "Vite",
-     "TypeScript",
-     "Tailwind CSS",
-     "Express",
-     "MSSQL",
-     "Socket.IO",
-     "Docker",
-     "Winspeed",
-     "Truckscale"
+     "iOS",
+     "Android"
+    ],
+    [],
+    true,
+    ""
+   ],
+   [
+    "AI & Healthcare",
+    "AI-Snaily",
+    "Real-time YOLO detection of liver-fluke host snails (98.7% accuracy) — basis of the 2026 Scientific Reports paper.",
+    [
+     "YOLO",
+     "Computer Vision"
+    ],
+    [],
+    true,
+    ""
+   ],
+   [
+    "Global / PEZZ",
+    "AI Bone Age — hand X-ray assessment",
+    "Automated bone-age reading from hand X-rays for GAS-C: bone age plus maturity stages of the 13 RUS bones for TW2/TW3 scoring, feeding the existing height-prediction engine. Fully local — X-rays stay on clinic hardware — and every reading is confirmed by a physician. R&D stage: auto-labelling and training pipeline on public datasets; clinical rollout follows the AI Letter go-live.",
+    [
+     "Python",
+     "Computer Vision",
+     "Segment Anything",
+     "DICOM",
+     "Docker"
+    ],
+    [],
+    true,
+    ""
+   ],
+   [
+    "AI & Healthcare",
+    "AI-OVMIF / AI-Helminths",
+    "Parasite-egg detection AI (OV, MIF, Cs, Ec, Al, Tt, Tspp) for DDC and NECTEC.",
+    [
+     "Deep Learning"
     ],
     [],
     false,
-    "assets/projects/worldfert.jpg"
+    ""
+   ],
+   [
+    "AI & Healthcare",
+    "AI Malaria & AI Leprosy",
+    "Computer-vision diagnosis tools for DDC and Rajpracha Samasai Institute.",
+    [
+     "Computer Vision"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "AI & Healthcare",
+    "3C & Long-Term Care",
+    "Web portal and GIS reporting system for the Dept. of Health.",
+    [
+     "GIS",
+     "Web"
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -237,54 +341,6 @@ window.CVDATA = {
     "assets/projects/gas-smart-school.jpg"
    ],
    [
-    "Global / PEZZ",
-    "GAS-C AI Suite",
-    "AI-assisted clinical workflow tools built on PEZZ's GAS-C records and clinical rules; every output is a draft that a physician confirms, edits or discards.",
-    [
-     ".NET",
-     "Python",
-     "LLM",
-     "Docker"
-    ],
-    [],
-    false,
-    ""
-   ],
-   [
-    "AI & Healthcare",
-    "AI-Snaily",
-    "Real-time YOLO detection of liver-fluke host snails (98.7% accuracy) — basis of the 2026 Scientific Reports paper.",
-    [
-     "YOLO",
-     "Computer Vision"
-    ],
-    [],
-    false,
-    ""
-   ],
-   [
-    "AI & Healthcare",
-    "AI-OVMIF / AI-Helminths",
-    "Parasite-egg detection AI (OV, MIF, Cs, Ec, Al, Tt, Tspp) for DDC and NECTEC.",
-    [
-     "Deep Learning"
-    ],
-    [],
-    false,
-    ""
-   ],
-   [
-    "AI & Healthcare",
-    "AI Malaria & AI Leprosy",
-    "Computer-vision diagnosis tools for DDC and Rajpracha Samasai Institute.",
-    [
-     "Computer Vision"
-    ],
-    [],
-    false,
-    ""
-   ],
-   [
     "AI & Healthcare",
     "Anamai Chatbot & COVID-19 System",
     "Rapid-response healthcare chatbot and pandemic info platform for the Dept. of Health.",
@@ -302,18 +358,6 @@ window.CVDATA = {
     "Liver-fluke/CCA and elderly-fall self-risk screening tools.",
     [
      "Mobile"
-    ],
-    [],
-    false,
-    ""
-   ],
-   [
-    "AI & Healthcare",
-    "3C & Long-Term Care",
-    "Web portal and GIS reporting system for the Dept. of Health.",
-    [
-     "GIS",
-     "Web"
     ],
     [],
     false,
@@ -363,30 +407,6 @@ window.CVDATA = {
     [
      "MT5",
      "n8n"
-    ],
-    [],
-    false,
-    ""
-   ],
-   [
-    "Global / PEZZ",
-    "GAS2008 / GAS2010",
-    "Growth Analysis System for PEZZ AG, Switzerland.",
-    [
-     "VB.NET",
-     "SQL Server"
-    ],
-    [],
-    false,
-    ""
-   ],
-   [
-    "Global / PEZZ",
-    "Child-Growth / Growth-Guide / Bedwetting / PEZZPat",
-    "iOS/Android clinical apps for PEZZ AG.",
-    [
-     "iOS",
-     "Android"
     ],
     [],
     false,
@@ -762,6 +782,78 @@ window.CVDATA = {
   ],
   "th": [
    [
+    "AI & Healthcare",
+    "OV-GeoAI v3",
+    "แพลตฟอร์มเฝ้าระวังทางคลินิกและพยากรณ์เชิงพื้นที่ (GeoAI) ของพยาธิใบไม้ตับ Opisthorchis viverrini ทั่วประเทศไทยถึงระดับตำบล ใช้แบบจำลอง ODE หลายโฮสต์ Spatial GAM และ Gradient Boosting ร่วมกับข้อมูลสภาพอากาศแบบเรียลไทม์ แจ้งเตือนล่วงหน้าได้ถึง 180 วัน พร้อมภาพฉายภูมิอากาศ CMIP6 และส่งออกข้อมูล GIS (GeoTIFF, GeoPackage, QGIS)",
+    [
+     "Python",
+     "Streamlit",
+     "GeoAI",
+     "Leaflet",
+     "Epidemiological modelling",
+     "CMIP6"
+    ],
+    [
+     [
+      "",
+      "https://ov-geoai-v3.streamlit.app/"
+     ]
+    ],
+    true,
+    "assets/projects/ov-geoai.jpg"
+   ],
+   [
+    "Global / PEZZ",
+    "GAS-C — Growth Analysis System (since GAS2008)",
+    "แพลตฟอร์มวิเคราะห์การเจริญเติบโตทางคลินิกของ PEZZ AG สวิตเซอร์แลนด์ ใช้งานต่อเนื่องตั้งแต่ปี 2008 — ประวัติการวัดร่างกายผู้ป่วย กราฟการเจริญเติบโต การคิดคะแนนอายุกระดูกแบบ TW2/TW3 และพยากรณ์ส่วนสูงเมื่อโตเต็มที่ (Bayley-Pinneau) พัฒนาจากเดสก์ท็อปสู่คลาวด์ SaaS พร้อมแอป iOS/Android",
+    [
+     ".NET",
+     "VB.NET",
+     "SQL Server",
+     "Cloud SaaS",
+     "Clinical decision support"
+    ],
+    [],
+    true,
+    ""
+   ],
+   [
+    "Global / PEZZ",
+    "AI Letter Assistant — GAS-C AI Suite",
+    "ร่างจดหมายประเมินผลของแพทย์ (Beurteilung ภาษาเยอรมัน) จากข้อมูล GAS-C — สรุปข้อมูลผู้ป่วย (Fact Sheet) ร่างย่อหน้าประเมิน และเคสที่ใกล้เคียง ด้วย LLM ที่รันภายในองค์กร (รวม MedGemma 2) ข้อมูลผู้ป่วยไม่ออกนอกคลินิก ทุกร่างแพทย์เป็นผู้ยืนยัน แก้ไข หรือปฏิเสธ ขณะนี้อยู่ในช่วงนำร่อง พร้อมระบบให้แพทย์ประเมินและเปรียบเทียบโมเดล",
+    [
+     ".NET",
+     "SQL Server",
+     "Local LLM",
+     "MedGemma",
+     "llama.cpp",
+     "Docker"
+    ],
+    [],
+    true,
+    ""
+   ],
+   [
+    "Enterprise & FinTech",
+    "ERP (World Fert)",
+    "เว็บแอปฝ่ายขายและระบบเชื่อมต่อ ERP สำหรับผู้ค้าส่งปุ๋ย — เชื่อม Winspeed ERP (MSSQL) และเครื่องชั่งรถบรรทุกเข้ากับแอปขายแบบเรียลไทม์ พร้อมสิทธิ์ผู้ใช้ตามบทบาท",
+    [
+     "React",
+     "Vite",
+     "TypeScript",
+     "Tailwind CSS",
+     "Express",
+     "MSSQL",
+     "Socket.IO",
+     "Docker",
+     "Winspeed",
+     "Truckscale"
+    ],
+    [],
+    true,
+    "assets/projects/worldfert.jpg"
+   ],
+   [
     "GeoAI & Spatial Data",
     "Urban Heat & Green Space Simulator",
     "แพลตฟอร์มข้อมูลภูมิสารสนเทศที่จำลองความร้อนในเมืองและผลการลดอุณหภูมิของพื้นที่สีเขียวในกรุงเทพฯ ชั้นใน — จำลองสถานการณ์ What-If แผนที่ 2D/3D พร้อมแถบเลื่อนเวลา ผู้ช่วย Thai Geo-LLM ที่ถามตอบและสั่งแผนที่ได้ และออกรายงาน Policy Brief (PDF/DOCX/GeoTIFF) ได้ในคลิกเดียว รองรับมาตรฐาน OGC API, STAC 1.0, ISO 19115 พร้อม OIDC/RBAC, audit log และประกาศ PDPA",
@@ -782,27 +874,6 @@ window.CVDATA = {
     ],
     true,
     "assets/projects/urbanheat.jpg"
-   ],
-   [
-    "AI & Healthcare",
-    "OV-GeoAI v3",
-    "แพลตฟอร์มเฝ้าระวังทางคลินิกและพยากรณ์เชิงพื้นที่ (GeoAI) ของพยาธิใบไม้ตับ Opisthorchis viverrini ทั่วประเทศไทยถึงระดับตำบล ใช้แบบจำลอง ODE หลายโฮสต์ Spatial GAM และ Gradient Boosting ร่วมกับข้อมูลสภาพอากาศแบบเรียลไทม์ แจ้งเตือนล่วงหน้าได้ถึง 180 วัน พร้อมภาพฉายภูมิอากาศ CMIP6 และส่งออกข้อมูล GIS (GeoTIFF, GeoPackage, QGIS)",
-    [
-     "Python",
-     "Streamlit",
-     "GeoAI",
-     "Leaflet",
-     "Epidemiological modelling",
-     "CMIP6"
-    ],
-    [
-     [
-      "",
-      "https://ov-geoai-v3.streamlit.app/"
-     ]
-    ],
-    true,
-    "assets/projects/ov-geoai.jpg"
    ],
    [
     "Cybersecurity",
@@ -829,28 +900,81 @@ window.CVDATA = {
      "Google Apps Script"
     ],
     [],
-    false,
+    true,
     "assets/projects/cd-erpnext-uat.jpg"
    ],
    [
-    "Enterprise & FinTech",
-    "ERP (World Fert)",
-    "เว็บแอปฝ่ายขายและระบบเชื่อมต่อ ERP สำหรับผู้ค้าส่งปุ๋ย — เชื่อม Winspeed ERP (MSSQL) และเครื่องชั่งรถบรรทุกเข้ากับแอปขายแบบเรียลไทม์ พร้อมสิทธิ์ผู้ใช้ตามบทบาท",
+    "Global / PEZZ",
+    "Child-Growth / Growth-Guide / Bedwetting / PEZZPat",
+    "แอปทางคลินิก iOS/Android ของ PEZZ AG — ติดตามการเจริญเติบโตของเด็ก คำแนะนำด้านการเจริญเติบโต และการรักษาภาวะปัสสาวะรดที่นอน เชื่อมกับแพลตฟอร์ม GAS-C",
     [
-     "React",
-     "Vite",
-     "TypeScript",
-     "Tailwind CSS",
-     "Express",
-     "MSSQL",
-     "Socket.IO",
-     "Docker",
-     "Winspeed",
-     "Truckscale"
+     "iOS",
+     "Android"
+    ],
+    [],
+    true,
+    ""
+   ],
+   [
+    "AI & Healthcare",
+    "AI-Snaily",
+    "การตรวจหอยพาหะพยาธิใบไม้ตับด้วย YOLO (แม่นยำ 98.7%) ฐานของบทความ Scientific Reports 2026",
+    [
+     "YOLO",
+     "Computer Vision"
+    ],
+    [],
+    true,
+    ""
+   ],
+   [
+    "Global / PEZZ",
+    "AI Bone Age — hand X-ray assessment",
+    "ประเมินอายุกระดูกอัตโนมัติจากภาพเอกซเรย์มือสำหรับ GAS-C — อ่านอายุกระดูกและระยะพัฒนาการของกระดูก RUS 13 ชิ้นเพื่อคิดคะแนน TW2/TW3 ส่งต่อให้ระบบพยากรณ์ส่วนสูงเดิม ทำงานภายในคลินิกทั้งหมด (ภาพเอกซเรย์ไม่ออกนอกเครื่อง) และแพทย์ยืนยันทุกผลอ่าน ขณะนี้อยู่ในขั้นวิจัยและพัฒนา: ไปป์ไลน์ติดป้ายกำกับอัตโนมัติและเทรนโมเดลบนชุดข้อมูลสาธารณะ เริ่มใช้งานทางคลินิกหลัง AI Letter ขึ้นระบบจริง",
+    [
+     "Python",
+     "Computer Vision",
+     "Segment Anything",
+     "DICOM",
+     "Docker"
+    ],
+    [],
+    true,
+    ""
+   ],
+   [
+    "AI & Healthcare",
+    "AI-OVMIF / AI-Helminths",
+    "ระบบ AI ตรวจหาไข่พยาธิ ให้กรมควบคุมโรคและ NECTEC",
+    [
+     "Deep Learning"
     ],
     [],
     false,
-    "assets/projects/worldfert.jpg"
+    ""
+   ],
+   [
+    "AI & Healthcare",
+    "AI Malaria & AI Leprosy",
+    "เครื่องมือวินิจฉัยด้วยคอมพิวเตอร์วิทัศน์",
+    [
+     "Computer Vision"
+    ],
+    [],
+    false,
+    ""
+   ],
+   [
+    "AI & Healthcare",
+    "3C & Long-Term Care",
+    "เว็บพอร์ทัลและระบบรายงาน GIS ให้กรมอนามัย",
+    [
+     "GIS",
+     "Web"
+    ],
+    [],
+    false,
+    ""
    ],
    [
     "Enterprise & FinTech",
@@ -895,54 +1019,6 @@ window.CVDATA = {
     "assets/projects/gas-smart-school.jpg"
    ],
    [
-    "Global / PEZZ",
-    "GAS-C AI Suite",
-    "เครื่องมือ AI ช่วยงานคลินิก สร้างบนข้อมูล GAS-C และกฎทางคลินิกของ PEZZ ทุกผลลัพธ์เป็นร่างให้แพทย์ยืนยัน แก้ไข หรือปฏิเสธ",
-    [
-     ".NET",
-     "Python",
-     "LLM",
-     "Docker"
-    ],
-    [],
-    false,
-    ""
-   ],
-   [
-    "AI & Healthcare",
-    "AI-Snaily",
-    "การตรวจหอยพาหะพยาธิใบไม้ตับด้วย YOLO (แม่นยำ 98.7%) ฐานของบทความ Scientific Reports 2026",
-    [
-     "YOLO",
-     "Computer Vision"
-    ],
-    [],
-    false,
-    ""
-   ],
-   [
-    "AI & Healthcare",
-    "AI-OVMIF / AI-Helminths",
-    "ระบบ AI ตรวจหาไข่พยาธิ ให้กรมควบคุมโรคและ NECTEC",
-    [
-     "Deep Learning"
-    ],
-    [],
-    false,
-    ""
-   ],
-   [
-    "AI & Healthcare",
-    "AI Malaria & AI Leprosy",
-    "เครื่องมือวินิจฉัยด้วยคอมพิวเตอร์วิทัศน์",
-    [
-     "Computer Vision"
-    ],
-    [],
-    false,
-    ""
-   ],
-   [
     "AI & Healthcare",
     "Anamai Chatbot & COVID-19 System",
     "แชตบอตสุขภาพและระบบข้อมูลโควิด-19 ให้กรมอนามัย",
@@ -960,18 +1036,6 @@ window.CVDATA = {
     "เครื่องมือคัดกรองความเสี่ยงพยาธิใบไม้ตับ-มะเร็งท่อน้ำดี และการหกล้มผู้สูงอายุ",
     [
      "Mobile"
-    ],
-    [],
-    false,
-    ""
-   ],
-   [
-    "AI & Healthcare",
-    "3C & Long-Term Care",
-    "เว็บพอร์ทัลและระบบรายงาน GIS ให้กรมอนามัย",
-    [
-     "GIS",
-     "Web"
     ],
     [],
     false,
@@ -1021,30 +1085,6 @@ window.CVDATA = {
     [
      "MT5",
      "n8n"
-    ],
-    [],
-    false,
-    ""
-   ],
-   [
-    "Global / PEZZ",
-    "GAS2008 / GAS2010",
-    "ระบบวิเคราะห์การเจริญเติบโต ให้ PEZZ AG",
-    [
-     "VB.NET",
-     "SQL Server"
-    ],
-    [],
-    false,
-    ""
-   ],
-   [
-    "Global / PEZZ",
-    "Child-Growth / Growth-Guide / Bedwetting / PEZZPat",
-    "แอปทางคลินิก iOS/Android ให้ PEZZ AG",
-    [
-     "iOS",
-     "Android"
     ],
     [],
     false,
@@ -1618,7 +1658,7 @@ window.CVDATA = {
    [
     "🔬",
     "Researcher",
-    "Parasitic Disease Research Center, SUT"
+    "Parasitic Disease Research Center"
    ]
   ],
   "th": [
@@ -1640,7 +1680,7 @@ window.CVDATA = {
    [
     "🔬",
     "นักวิจัย",
-    "ศูนย์วิจัยโรคปรสิต มทส."
+    "ศูนย์วิจัยโรคปรสิต"
    ]
   ]
  },
@@ -3120,165 +3160,252 @@ window.CVDATA = {
    "Journal",
    "Jenwithee T, Meererksom T, Limpanont Y, Sripa B, Laha T, Suwannatrai AT. (2026). Automated real-time surveillance of Bithynia snails using a comparative YOLO based approach for liver fluke host detection. Scientific Reports, 16, 14886.",
    "2026",
-   "https://doi.org/10.1038/s41598-026-43387-x"
+   "https://doi.org/10.1038/s41598-026-43387-x",
+   1
   ],
   [
    "Journal",
    "Kaewpitoon N, et al. (incl. Meererksom T). (2026). Advancing Diagnostic Accuracy in Liver Cancer: A Systematic Review of Artificial Intelligence Applications. Asian Pacific Journal of Cancer Prevention, 27(1), 5–17.",
    "2026",
-   "https://doi.org/10.31557/APJCP.2026.27.1.5"
+   "https://doi.org/10.31557/APJCP.2026.27.1.5",
+   1
   ],
   [
    "Journal",
    "Meererksom T et al. (2026). Balancing innovation and interpretation: evaluating artificial intelligence in adenoma detection. Wiener Klinische Wochenschrift.",
    "2026",
-   "https://doi.org/10.1007/s00508-025-02599-3"
+   "https://doi.org/10.1007/s00508-025-02599-3",
+   0
   ],
   [
    "Journal",
    "Meererksom T et al. (2025). Beyond Accuracy: Advancing ML-Guided Diagnosis of Obstructive Jaundice Through Clinical Integration. Clinical and Translational Gastroenterology.",
    "2025",
-   "https://doi.org/10.14309/ctg.0000000000000920"
+   "https://doi.org/10.14309/ctg.0000000000000920",
+   2
   ],
   [
    "Journal",
    "Meererksom T et al. (2025). Toward Clinical Readiness: Critical Reflections on PATHOMIQ_PRAD and Artificial Intelligence Histology. JCO Clinical Cancer Informatics.",
    "2025",
-   "https://doi.org/10.1200/CCI-25-00227"
+   "https://doi.org/10.1200/CCI-25-00227",
+   1
   ],
   [
    "Journal",
    "Meererksom T et al. (2025). Rethinking Machine-Learning Metrics in Schistosomiasis Control: Toward Predictive Equity, Field Readiness, and Sustainable Deployment. American Journal of Tropical Medicine and Hygiene.",
    "2025",
-   "https://doi.org/10.4269/ajtmh.25-0470a"
+   "https://doi.org/10.4269/ajtmh.25-0470a",
+   0
   ],
   [
    "Journal",
    "Bukkhunthod P, Meererksom T, et al. (2020). Animation as Supplementary Learning Material About Carcinogenic Liver Fluke in Classes for Primary Schoolchildren. Journal of Cancer Education, 35(1), 14–21.",
    "2020",
-   "https://doi.org/10.1007/s13187-018-1434-5"
+   "https://doi.org/10.1007/s13187-018-1434-5",
+   10
   ],
   [
    "Journal",
    "Kaewpitoon SJ, Ponphimai S, et al. (incl. Meererksom T). (2019). The prevalence of intestinal helminth infection in rural subdistricts of northeastern Thailand. Tropical Biomedicine, 36(1), 152–164.",
    "2019",
-   ""
+   "",
+   9
   ],
   [
    "Journal",
    "Kaewpitoon N, et al. (incl. Meererksom T). (2018). Detection of the carcinogenic liver fluke risk groups by verbal screening questionnaires using a mobile application. Asian Pacific Journal of Cancer Prevention.",
    "2018",
-   "https://doi.org/10.22034/APJCP.2018.19.7.2013"
+   "https://doi.org/10.22034/APJCP.2018.19.7.2013",
+   6
   ],
   [
    "Journal",
-   "Kaewpitoon SJ, et al. (incl. Meererksom T). (2018). A carcinogenic human liver fluke infection among migrant workers in NE Thailand. Tropical Biomedicine, 35(2), 453–463.",
+   "Kaewpitoon SJ, et al. (incl. Meererksom T). (2018). Opisthorchis viverrini infection among migrant workers in Nakhon Ratchasima province, Thailand, indicates continued need for active surveillance. Tropical Biomedicine, 35(2), 453–463.",
    "2018",
-   ""
+   "",
+   6
   ],
   [
    "Journal",
    "Kaewpitoon N, Kaewpitoon SJ, Meererksom T, et al. (2018). Detection of Opisthorchis viverrini Infection among the ASEAN Population in Thailand Using a Verbal Screening Test and Fecal Concentrator Kit. Iranian Journal of Parasitology, 13(2), 258–266.",
    "2018",
-   ""
+   "",
+   11
   ],
   [
    "Journal",
    "Kaewpitoon SJ, Sangwalee W, et al. (incl. Meererksom T). (2018). Active screening of gastrointestinal helminth infection in migrant workers in Thailand. Journal of International Medical Research.",
    "2018",
-   "https://doi.org/10.1177/0300060518786911"
+   "https://doi.org/10.1177/0300060518786911",
+   11
   ],
   [
    "Journal",
    "Kaewpitoon N, Meererksom T, et al. (2021). OVCCA Web Application as Supplementary Material to Facilitate Health Literacy Regarding Carcinogenic Liver Fluke. Asian Pacific Journal of Cancer Prevention, 22(9), 3045–3050.",
    "2021",
-   "https://doi.org/10.31557/APJCP.2021.22.9.3045"
+   "https://doi.org/10.31557/APJCP.2021.22.9.3045",
+   9
+  ],
+  [
+   "Journal",
+   "Rattanapitoon SK, Pechdee P, Boonsuya A, Meererksom T, Wakkhuwatapong P, Leng M, et al. (2020). Prevalence and intensity of helminths among inhabitants of the Chi River and Lahanna water reservoir areas of Northeastern Thailand. Tropical biomedicine.",
+   "2020",
+   "https://doi.org/10.47665/tb.37.3.730",
+   5
   ],
   [
    "Conference",
    "Meererksom T, Chan-aran S, Kaewpitoon SJ, Rujirakul R, Kaewpitoon N. (2016). SUT OVCCA Application: a high-potential tool for screening liver fluke and cholangiocarcinoma. 3rd Asian Symposium on Healthcare Without Borders, Fukuoka, Japan, pp. 90–96.",
    "2016",
-   ""
+   "",
+   null
   ],
   [
    "Conference",
    "Meererksom T. (2017). Health Application Development in Real-Life. 4th Asian Symposium on Healthcare Without Borders, Hiroshima, Japan, pp. 23–32.",
    "2017",
-   ""
+   "",
+   null
   ],
   [
    "Conference",
    "Meererksom T, Siripornmongkon W. (2018). Kunlóm: A self-risk assessment for falling among the elderly. 4th Conference on Public Health in Asia, Hiroshima, Japan.",
    "2018",
-   ""
+   "",
+   null
   ],
   [
    "Conference",
    "Kaewpitoon N, Meererksom T, et al. (2018). Effectiveness of the SUT-OVCCA mobile application for risk-group screening among rural populations. 5th International Congress on Infectious Diseases, Berlin, Germany.",
    "2018",
-   ""
+   "",
+   null
   ],
   [
    "Conference",
    "Kaewpitoon SJ, …, Meererksom T, et al. (2018). Prevention and control of carcinogenic liver fluke in rural communities through an inter-/trans-disciplinary university. 5th International Congress on Infectious Diseases, Berlin, Germany.",
    "2018",
-   ""
+   "",
+   null
   ],
   [
    "Conference",
    "Kaewpitoon SJ, …, Meererksom T. (2017). LaHanNa Project. 4th Engagement Thailand Annual Conference, Chulalongkorn University, Bangkok.",
    "2017",
-   ""
+   "",
+   null
   ],
   [
    "Conference",
    "Kaewpitoon N, Meererksom T, et al. (2017). A simple screening for liver-fluke risk group through a smartphone application. Annual Conference, Institute of Medicine, SUT.",
    "2017",
-   ""
+   "",
+   null
   ],
   [
    "Conference",
    "Meererksom T, Kaewpitoon SJ, Kaewpitoon N. (2016). SUT OVCCA iOS Application. National Conference, Institute of Medicine, SUT.",
    "2016",
-   ""
+   "",
+   null
   ],
   [
    "National",
    "ถิรายุ มีฤกษ์สม. (2555). การปฏิรูปการเรียนการสอนของคณะวิทยาการจัดการ มรภ.นครราชสีมา โดยใช้การจัดการความรู้: กรณีศึกษารายวิชาโครงสร้างข้อมูล.",
    "2012",
-   ""
+   "",
+   null
   ],
   [
    "National",
    "ถิรายุ มีฤกษ์สม. (2556). การศึกษาผลการจัดการเรียนรู้ด้วยเทคนิคการสอนแนะ รายวิชาสารสนเทศด้านการเงินและการธนาคาร.",
    "2013",
-   ""
+   "",
+   null
   ],
   [
    "National",
    "ถิรายุ มีฤกษ์สม. (2557). การพัฒนาผลสัมฤทธิ์ทางการเรียน วิชาระบบสารสนเทศเพื่องานธุรกิจ ด้วยทฤษฎีการสร้างองค์ความรู้.",
    "2014",
-   ""
+   "",
+   null
   ],
   [
    "National",
    "ถิรายุ มีฤกษ์สม. (2558). การจัดการเรียนรู้ด้วยปัญหาเป็นฐาน รายวิชาความมั่นคงของระบบสารสนเทศ.",
    "2015",
-   ""
+   "",
+   null
   ],
   [
    "National",
    "ถิรายุ มีฤกษ์สม. (2558). การประเมินความพึงพอใจของประชาชนต่อ อบต.หนองค่าย อ.ประทาย จ.นครราชสีมา.",
    "2015",
-   ""
+   "",
+   null
   ],
   [
    "National",
    "ถิรายุ มีฤกษ์สม. (2559). การประเมินความพึงพอใจของประชาชนต่อ อบต.วังไม้แดง อ.ประทาย จ.นครราชสีมา.",
    "2016",
-   ""
+   "",
+   null
   ]
  ],
+ "research": {
+  "updated": "2026-12-22",
+  "orcid": "0000-0001-6414-3607",
+  "openalex": "https://openalex.org/A5068681828",
+  "metrics": {
+   "works": 14,
+   "citations": 72,
+   "h_index": 6,
+   "i10_index": 3,
+   "by_year": [
+    [
+     2018,
+     0
+    ],
+    [
+     2019,
+     2
+    ],
+    [
+     2020,
+     14
+    ],
+    [
+     2021,
+     12
+    ],
+    [
+     2022,
+     8
+    ],
+    [
+     2023,
+     6
+    ],
+    [
+     2024,
+     9
+    ],
+    [
+     2025,
+     10
+    ],
+    [
+     2026,
+     11
+    ]
+   ]
+  },
+  "sources": [
+   "OpenAlex",
+   "ORCID"
+  ]
+ },
  "education": {
   "en": [
    [
@@ -3329,7 +3456,8 @@ window.CVDATA = {
    "AI Pass TH — 72 course certificates (ONDE, Ministry of Digital Economy and Society)",
    "Gemini Certified Educator (Google for Education, 2025–2028)",
    "Google Business Intelligence Professional Certificate (Coursera)",
-   "Google IT Support Professional Certificate (Coursera)"
+   "Google IT Support Professional Certificate (Coursera)",
+   "AI Agent — depa Digital Skill Roadmap course by Botnoi Group (2026)"
   ],
   "th": [
    "Super AI Engineer ระดับ 1 (AIAT) [22p21i0089]",
@@ -3344,7 +3472,8 @@ window.CVDATA = {
    "AI Pass TH — ใบรับรอง 72 หลักสูตร (สำนักงานคณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ)",
    "Gemini Certified Educator (Google for Education, 2568–2571)",
    "Google Business Intelligence Professional Certificate (Coursera)",
-   "Google IT Support Professional Certificate (Coursera)"
+   "Google IT Support Professional Certificate (Coursera)",
+   "AI Agent — หลักสูตรรับรองโดย depa (Digital Skill Roadmap) จัดโดย Botnoi Group (2569)"
   ]
  },
  "skills": {
@@ -3355,7 +3484,7 @@ window.CVDATA = {
    ],
    [
     "Local AI & On-Prem LLMs",
-    "llama.cpp / llama-server, Ollama, Open WebUI, OpenCode, OpenBot, NVIDIA DGX Spark, Apple Silicon (macOS), Docker deployments, private RAG & coding agents — data stays in-house"
+    "llama.cpp / llama-server, Ollama, Open WebUI, OpenCode, OpenBot, OpenClaw, Hermes Agent, NVIDIA DGX Spark, Apple Silicon (macOS), Docker deployments, private RAG & coding agents — data stays in-house"
    ],
    [
     "Data, GIS & GeoAI",
@@ -3397,7 +3526,7 @@ window.CVDATA = {
    ],
    [
     "Local AI และ LLM ในองค์กร (On-Premise)",
-    "llama.cpp / llama-server, Ollama, Open WebUI, OpenCode, OpenBot, NVIDIA DGX Spark, Apple Silicon (macOS), Docker deployments, private RAG & coding agents — data stays in-house"
+    "llama.cpp / llama-server, Ollama, Open WebUI, OpenCode, OpenBot, OpenClaw, Hermes Agent, NVIDIA DGX Spark, Apple Silicon (macOS), Docker deployments, private RAG & coding agents — data stays in-house"
    ],
    [
     "ข้อมูล GIS และ GeoAI",
@@ -3435,8 +3564,8 @@ window.CVDATA = {
  },
  "site": {
   "hero_kicker": {
-   "en": "Available for advisory & collaboration",
-   "th": "เปิดรับงานที่ปรึกษาและความร่วมมือ"
+   "en": "Open for consulting · system development · speaking & training · learning media · freelance",
+   "th": "เปิดรับงานที่ปรึกษา · พัฒนาระบบ · วิทยากร · พัฒนาสื่อ · ฟรีแลนซ์ที่เกี่ยวข้อง"
   },
   "hero_iam": {
    "en": "Hi, I'm",
@@ -3507,8 +3636,8 @@ window.CVDATA = {
    "th": "AI · เทคโนโลยีสุขภาพ · ดิจิทัล"
   },
   "fact_status": {
-   "en": "Open to advisory & collaboration",
-   "th": "เปิดรับงานที่ปรึกษา"
+   "en": "Open for consulting, system development, speaking, learning media & related freelance work",
+   "th": "เปิดรับงานที่ปรึกษา พัฒนาระบบ วิทยากร พัฒนาสื่อ และฟรีแลนซ์ที่เกี่ยวข้อง"
   },
   "services_title": {
    "en": "Hire me as…",
@@ -4241,7 +4370,7 @@ window.CVDATA = {
    ],
    [
     "Status",
-    "Open to advisory & collaboration"
+    "Open for consulting, system development, speaking, learning media & related freelance work"
    ]
   ],
   "th": [
@@ -4263,7 +4392,7 @@ window.CVDATA = {
    ],
    [
     "สถานะ",
-    "เปิดรับงานที่ปรึกษา"
+    "เปิดรับงานที่ปรึกษา พัฒนาระบบ วิทยากร พัฒนาสื่อ และฟรีแลนซ์ที่เกี่ยวข้อง"
    ]
   ]
  },
@@ -4501,7 +4630,7 @@ window.CVDATA = {
    ]
   ]
  },
- "cert_count": 208,
+ "cert_count": 209,
  "featured_pub": [
   "Journal",
   "Jenwithee T, Meererksom T, Limpanont Y, Sripa B, Laha T, Suwannatrai AT. (2026). Automated real-time surveillance of Bithynia snails using a comparative YOLO based approach for liver fluke host detection. Scientific Reports, 16, 14886.",

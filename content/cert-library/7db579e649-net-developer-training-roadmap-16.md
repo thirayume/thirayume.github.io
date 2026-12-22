@@ -1,6 +1,6 @@
 ---
 include: false
-date: ''
+date: '2006-03-23'
 issuer: Microsoft
 title: .NET Developer Training Roadmap (16 หน้า)
 category: Technology & AI

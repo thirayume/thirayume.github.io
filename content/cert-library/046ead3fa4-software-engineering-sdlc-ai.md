@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-27'
 issuer: AI Pass TH
 title: แนวคิดพื้นฐาน Software Engineering และการออกแบบลูปงาน SDLC ด้วย AI
 category: Technology & AI

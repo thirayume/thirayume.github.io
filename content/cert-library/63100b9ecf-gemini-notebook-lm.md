@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-14'
 issuer: AI Pass TH
 title: อัปเกรดชีวิตมหาวิทยาลัยให้ง่ายและไวขึ้น ด้วย Gemini และ Notebook LM
 category: Technology & AI

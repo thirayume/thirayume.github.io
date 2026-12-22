@@ -1,6 +1,6 @@
 ---
 category: Cybersecurity
-order: 0.3
+order: 0.15
 include: true
 name: Cyber Range & War-Game Platform
 desc_en: 'Cyber range and war-game platform for a national security organization: practice labs in seven formats (including SOC, log analysis, threat hunting and OT), competitions (Jeopardy, Attack-Defense, King of the Hill), multi-domain war games with SITREP, team communications and live scoring, and a Unity WebGL digital twin.'

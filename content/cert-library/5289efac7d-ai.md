@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-13'
 issuer: AI Pass TH
 title: การตรวจสอบและปรับปรุงผลลัพธ์จาก AI ฉบับเริ่มต้น
 category: Teaching & Education

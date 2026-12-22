@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2024-06-30'
 issuer: Google (Coursera)
 title: Foundations of Project Management
 category: Business & Marketing

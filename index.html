@@ -199,6 +199,7 @@
     <div class="edu-grid reveal" id="education">
       <div class="aq-glass panel"><div class="aq-eyebrow" data-i18n="edu.degrees"></div><div id="edu-list"></div></div>
       <div class="aq-glass panel"><div class="aq-eyebrow" data-i18n="edu.certs"></div><div class="certchips" id="cert-list"></div>
+        <div class="certsample" id="certsample" hidden><div class="cs-head"><span data-i18n="cs.title"></span><button type="button" class="cs-shuffle" id="cs-shuffle" aria-label="Shuffle">&#x21bb;</button></div><div class="cs-grid" id="cs-grid"></div></div>
         <a class="aq-btn aq-btn--sm allcerts" href="certificates.html"><span data-i18n="edu.allcerts"></span></a></div>
     </div>
   </div>
@@ -245,6 +246,11 @@
       <div class="aq-eyebrow" data-i18n="res.eyebrow"></div>
       <h2 class="aq-h2" data-i18n="res.title"></h2>
       <p class="aq-lead" data-i18n="res.sub"></p>
+    </div>
+    <div class="rmetrics aq-glass reveal" id="rmetrics" hidden>
+      <div class="rm-cells" id="rm-cells"></div>
+      <div class="rm-chart"><div class="rm-lbl" data-i18n="rm.byyear"></div><div class="rm-bars" id="rm-bars"></div></div>
+      <div class="rm-src" id="rm-src"></div>
     </div>
     <h3 class="subh reveal" data-i18n="res.pubs"></h3>
     <div class="pub-feature aq-glass is-glow reveal">
@@ -348,12 +354,13 @@ const I18N = {
   "bento.proj":"Featured Projects","bento.courses":"My Courses","bento.coursesDesc":"AI & digital-skills courses, a ready-to-copy Prompt Library and hands-on tools.",
   "bento.certs":"All Certificates","bento.certsLab":"certificates & awards — searchable","bento.exp":"Core Expertise",
   "about.eyebrow":"About","about.title":"","about.p1":"","about.p2":"",
-  "edu.title":"Education & Certifications","edu.degrees":"Education","edu.certs":"Certifications & Licenses","edu.allcerts":"View all certificates →",
+  "edu.title":"Education & Certifications","edu.degrees":"Education","edu.certs":"Certifications & Licenses","edu.allcerts":"View all certificates →","cs.title":"A random sample from the collection","cs.shuffle":"Show other certificates","cs.more":"certificates — view all","cs.open":"Open full certificate",
   "exp.eyebrow":"What I do","exp.title":"Expertise","exp.sub":"From research models to production systems and the strategy that ties them together.","exp.stack":"Full tech stack",
   "career.eyebrow":"Journey","work.title":"Work & Advisory","career.title":"Experience","con.title":"Consulting & Advisory",
   "proj.eyebrow":"Selected work","proj.title":"Projects & Systems","proj.sub":"A selection across GeoAI, AI healthcare, cybersecurity, enterprise platforms and mobile.","proj.all":"All","proj.demo":"Live demo","proj.feat":"Featured",
   "hubs.eyebrow":"Ecosystem","hubs.title":"Knowledge Hubs & Sub-Sites","hubs.sub":"Learning spaces I build and maintain — courses, a prompt library and hands-on tools, in one family of sites.",
   "hubs.live":"Live","hubs.soon":"Coming soon","hubs.more":"More hubs coming soon","hubs.moreDesc":"New knowledge spaces will appear here as they launch.","hubs.open":"Open hub",
+  "rm.cites":"Citations","rm.h":"h-index","rm.i10":"i10-index","rm.works":"Indexed works","rm.byyear":"Citations per year","rm.src":"Live from","rm.upd":"updated","rm.citedby":"Cited by",
   "res.eyebrow":"Research","res.title":"Research, Speaking & Honors","res.sub":"Peer-reviewed work, recognition, and the organizations I teach and advise.","res.pubs":"Publications",
   "res.badge":"Featured · Nature portfolio","res.more":"Peer-reviewed journals, international conferences, and national publications.",
   "hon.title":"Honors & Recognition","hon.Award":"Award","hon.Judge":"Judge","hon.Invited Speaker":"Invited Speaker","hon.Recognition":"Recognition",
@@ -372,12 +379,13 @@ const I18N = {
   "bento.proj":"ผลงานเด่น","bento.courses":"คอร์สของผม","bento.coursesDesc":"คอร์ส AI และทักษะดิจิทัล คลัง Prompt พร้อมคัดลอก และเครื่องมือฝึกปฏิบัติ",
   "bento.certs":"เกียรติบัตรทั้งหมด","bento.certsLab":"ใบรับรองและรางวัล — ค้นหาได้","bento.exp":"ความเชี่ยวชาญหลัก",
   "about.eyebrow":"เกี่ยวกับ","about.title":"","about.p1":"","about.p2":"",
-  "edu.title":"การศึกษาและใบรับรอง","edu.degrees":"การศึกษา","edu.certs":"ใบรับรองและใบอนุญาต","edu.allcerts":"ดูเกียรติบัตรทั้งหมด →",
+  "edu.title":"การศึกษาและใบรับรอง","edu.degrees":"การศึกษา","edu.certs":"ใบรับรองและใบอนุญาต","edu.allcerts":"ดูเกียรติบัตรทั้งหมด →","cs.title":"สุ่มตัวอย่างจากคลังเกียรติบัตร","cs.shuffle":"สุ่มชุดใหม่","cs.more":"ใบ — ดูทั้งหมด","cs.open":"เปิดดูฉบับเต็ม",
   "exp.eyebrow":"สิ่งที่ผมทำ","exp.title":"ความเชี่ยวชาญ","exp.sub":"ตั้งแต่โมเดลงานวิจัย สู่ระบบใช้งานจริง และกลยุทธ์ที่เชื่อมทุกอย่างเข้าด้วยกัน","exp.stack":"เทคโนโลยีที่ใช้ทั้งหมด",
   "career.eyebrow":"เส้นทาง","work.title":"ประสบการณ์และงานที่ปรึกษา","career.title":"ประสบการณ์","con.title":"งานที่ปรึกษาและให้คำแนะนำ",
   "proj.eyebrow":"ผลงานคัดสรร","proj.title":"ผลงานและระบบ","proj.sub":"ตัวอย่างผลงานด้าน GeoAI, AI สาธารณสุข, ความมั่นคงปลอดภัยไซเบอร์, ระบบองค์กร และโมบาย","proj.all":"ทั้งหมด","proj.demo":"ดูเดโม","proj.feat":"ผลงานเด่น",
   "hubs.eyebrow":"ระบบนิเวศความรู้","hubs.title":"ฮับความรู้และเว็บไซต์ย่อย","hubs.sub":"พื้นที่การเรียนรู้ที่ผมสร้างและดูแล — คอร์ส คลัง Prompt และเครื่องมือฝึกปฏิบัติ ในเว็บไซต์ตระกูลเดียวกัน",
   "hubs.live":"เปิดใช้งาน","hubs.soon":"เร็วๆ นี้","hubs.more":"ฮับใหม่กำลังมา","hubs.moreDesc":"พื้นที่ความรู้ใหม่จะปรากฏที่นี่เมื่อเปิดตัว","hubs.open":"เข้าสู่ฮับ",
+  "rm.cites":"การอ้างอิง","rm.h":"h-index","rm.i10":"i10-index","rm.works":"ผลงานที่ถูกจัดทำดัชนี","rm.byyear":"การอ้างอิงรายปี","rm.src":"ข้อมูลสดจาก","rm.upd":"อัปเดต","rm.citedby":"อ้างอิง",
   "res.eyebrow":"งานวิจัย","res.title":"งานวิจัย วิทยากร และเกียรติประวัติ","res.sub":"ผลงานวิจัยที่ผ่านการประเมิน การได้รับการยกย่อง และองค์กรที่ผมสอนและให้คำปรึกษา","res.pubs":"ผลงานตีพิมพ์",
   "res.badge":"ผลงานเด่น · เครือ Nature","res.more":"บทความวารสาร การประชุมวิชาการนานาชาติ และผลงานระดับชาติ",
   "hon.title":"รางวัลและการยกย่อง","hon.Award":"รางวัล","hon.Judge":"กรรมการตัดสิน","hon.Invited Speaker":"วิทยากรรับเชิญ","hon.Recognition":"การยกย่อง",
@@ -407,7 +415,7 @@ const DATA = { rotor:{en:[],th:[]}, facts:E2, expertise:E2, timeline:E2, topics:
 // all facts come from content/*.md -> build/build_data.py -> assets/data.js (window.CVDATA)
 if (window.CVDATA) {
   const cd = window.CVDATA;
-  ["timeline","projects","honors","pubs","clients","topics","members","gallery","documents","education","certifications","skills","publications","facts","expertise","stats","consulting","speaking","hubs","cert_count","services"].forEach(k => { if (cd[k] != null) DATA[k] = cd[k]; });
+  ["timeline","projects","honors","pubs","clients","topics","members","gallery","documents","education","certifications","skills","publications","facts","expertise","stats","consulting","speaking","hubs","cert_count","services","research"].forEach(k => { if (cd[k] != null) DATA[k] = cd[k]; });
   if (cd.featured_pub) DATA.featured_pub = cd.featured_pub;
   if (cd.site) {
     DATA.rotor = cd.site.rotor || DATA.rotor; DATA.site = cd.site;
@@ -435,7 +443,7 @@ function apply(){
   document.dispatchEvent(new Event("pf:render"));
 }
 function renderBento(){
-  const feat = L("projects").filter(p=>p[5]).slice(0,2);
+  const feat = L("projects").filter(p=>p[5]).sort((a,b)=>!!b[6]-!!a[6]).slice(0,2);  // featured, pictured first
   $("#bento-proj").innerHTML = feat.map(p=>`<span class="bthumb">${p[6]?`<img src="${esc(p[6])}" alt="" loading="lazy" decoding="async">`:`<i class="glyph"></i>`}<span>${esc(p[1])}</span></span>`).join("");
   $("#bento-chips").innerHTML = L("expertise").slice(0,6).map(e=>`<span title="${esc(e[1])}">${esc(String(e[1]).split(/\s+(?:&|และ)\s+/)[0])}</span>`).join("");
   if (DATA.cert_count) $("#bento-certn").textContent = DATA.cert_count;
@@ -587,12 +595,33 @@ function pubItems(){ return (DATA.publications||[]).filter(p=>!((p[3]||"").inclu
 function pubResume(){ clearInterval(pubTimer); if(Math.ceil(pubItems().length/PUB_PER)>1 && !reduceMotion) pubTimer=setInterval(()=>pubGo(pubPage+1),8000); }
 function renderPubs(){
   if(DATA.featured_pub){const fp=DATA.featured_pub; $("#feat-cite").innerHTML=fp[1]; $("#feat-doi").innerHTML=fp[3]?`<a class="aq-btn aq-btn--sm" href="${fp[3]}" target="_blank" rel="noopener">DOI &rarr; ${fp[3].replace("https://doi.org/","")}</a>`:"";}
+  renderMetrics();
   if(!DATA.publications)return;
   const items=pubItems(), pages=Math.max(1,Math.ceil(items.length/PUB_PER));
   if(pubPage>=pages)pubPage=0;
   const TL={Journal:lang==="th"?"วารสาร":"Journal",Conference:lang==="th"?"ประชุมวิชาการ":"Conference",National:lang==="th"?"ระดับชาติ":"National"};
-  $("#pub-list").innerHTML=items.slice(pubPage*PUB_PER,pubPage*PUB_PER+PUB_PER).map(p=>`<div class="p"><span class="yr">${p[2]||""}</span><span><span class="ptype">${TL[p[0]]||p[0]}</span>${p[1]}${p[3]?` &middot; <a href="${p[3]}" target="_blank" rel="noopener">DOI</a>`:""}</span></div>`).join("");
+  $("#pub-list").innerHTML=items.slice(pubPage*PUB_PER,pubPage*PUB_PER+PUB_PER).map(p=>`<div class="p"><span class="yr">${p[2]||""}</span><span><span class="ptype">${TL[p[0]]||p[0]}</span>${p[1]}${p[3]?` &middot; <a href="${p[3]}" target="_blank" rel="noopener">DOI</a>`:""}${p[4]?` <span class="citepill" title="${T("rm.citedby")} ${p[4]} (OpenAlex)">${T("rm.citedby")} ${p[4]}</span>`:""}</span></div>`).join("");
   pagerControls($("#pub-pager"),pubPage,pages,pubGo); pubResume();
+}
+// ---- research metrics: snapshot from the build (OpenAlex + ORCID), refreshed live from OpenAlex when the section is near ----
+let rmLive=null, rmWired=false;
+function renderMetrics(){
+  const R=DATA.research, box=document.getElementById("rmetrics"); if(!R||!R.metrics){ box.hidden=true; return; }
+  const m=Object.assign({}, R.metrics, rmLive||{}); box.hidden=false;
+  const cell=(n,k)=>`<div class="rm"><div class="rm-n">${n==null?"—":Number(n).toLocaleString(lang==="th"?"th-TH":"en-US")}</div><div class="rm-k">${T(k)}</div></div>`;
+  $("#rm-cells").innerHTML=cell(m.citations,"rm.cites")+cell(m.h_index,"rm.h")+cell(m.i10_index,"rm.i10")+cell(m.works,"rm.works");
+  const by=(m.by_year||[]).slice(-9), mx=Math.max(1,...by.map(b=>b[1]));
+  $("#rm-bars").innerHTML=by.map(([y,c])=>`<div class="rb" title="${y}: ${c}"><i style="height:${Math.max(3,Math.round(c/mx*100))}%"></i><span>${String(y).slice(2)}</span></div>`).join("");
+  const d=new Date((rmLive&&rmLive.updated)||R.updated); const ds=isNaN(d)?"":d.toLocaleDateString(lang==="th"?"th-TH":"en-GB",{day:"numeric",month:"short",year:"numeric"});
+  $("#rm-src").innerHTML=`${T("rm.src")} <a href="${esc(R.openalex||"https://openalex.org")}" target="_blank" rel="noopener">OpenAlex</a> · <a href="https://orcid.org/${esc(R.orcid)}" target="_blank" rel="noopener">ORCID</a>${ds?` · ${T("rm.upd")} ${ds}`:""}`;
+  if(!rmWired){ rmWired=true;
+    new IntersectionObserver((es,o)=>{ if(!es.some(e=>e.isIntersecting)) return; o.disconnect();
+      fetch(`https://api.openalex.org/authors/orcid:${R.orcid}?select=works_count,cited_by_count,summary_stats,counts_by_year`)
+        .then(r=>r.ok?r.json():Promise.reject()).then(a=>{ const s=a.summary_stats||{};
+          rmLive={works:a.works_count,citations:a.cited_by_count,h_index:s.h_index,i10_index:s.i10_index,
+                  by_year:(a.counts_by_year||[]).map(c=>[c.year,c.cited_by_count]).sort((x,y)=>x[0]-y[0]),updated:new Date().toISOString()};
+          renderMetrics(); }).catch(()=>{});
+    },{rootMargin:"400px"}).observe(box); }
 }
 function pubGo(p){const pages=Math.max(1,Math.ceil(pubItems().length/PUB_PER));pubPage=((p%pages)+pages)%pages;renderPubs();}
 // ---- rotor (small aqua line under the name) ----
@@ -621,6 +650,33 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLight();});
 $("#yr").textContent=new Date().getFullYear();
 apply(); if(!reduceMotion) setInterval(rotor,2600);
 if (window.AQ) AQ.trackSections([...document.querySelectorAll("#nav a")]);
+
+// ---- random certificate sample (lazy-loads assets/certs.js only when the block nears view) ----
+(function(){
+  const box=$("#certsample"), grid=$("#cs-grid"); if(!box||!("IntersectionObserver" in window)) return;
+  let lib=null, timer=null, seen=false, onScreen=false;
+  const N=()=>innerWidth<560?5:7;   // + the "view all" tile = full 3x2 / 4x2 grid
+  const hid=c=>((c.thumb||"").match(/([0-9a-f]{10})\.jpg$/)||[])[1]||"";
+  const when=d=>{ if(!d) return ""; const [y,m]=d.split("-"); return m? new Date(+y,+m-1,1).toLocaleDateString(lang==="th"?"th-TH":"en-GB",{month:"short",year:"numeric"}) : y; };
+  function draw(){
+    const a=lib.slice(); for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}
+    box.classList.add("is-swap"); $("#cs-shuffle").setAttribute("aria-label",T("cs.shuffle"));
+    setTimeout(()=>{
+      grid.innerHTML=a.slice(0,N()).map(c=>`<a class="cs" href="certificates.html?open=${hid(c)}" title="${esc(c.title)} · ${esc(c.issuer)}" aria-label="${esc(T("cs.open"))}: ${esc(c.title)}"><img src="assets/${esc(c.thumb)}" loading="lazy" decoding="async" alt=""><span>${esc(when(c.date))}</span></a>`).join("")
+        +`<a class="cs cs--more" href="certificates.html"><b>${lib.length}</b><span>${esc(T("cs.more"))}</span></a>`;
+      box.classList.remove("is-swap");
+    }, lib===null?0:260);
+  }
+  const loop=()=>{ clearInterval(timer); if(!reduceMotion && onScreen && !document.hidden) timer=setInterval(draw,7000); };
+  function ready(){ lib=(window.CERTLIB||[]).filter(c=>c.thumb); if(!lib.length) return; box.hidden=false; draw(); loop(); }
+  new IntersectionObserver(es=>{ es.forEach(e=>{ onScreen=e.isIntersecting;
+    if(onScreen && !seen){ seen=true; if(window.CERTLIB) ready(); else { const sc=document.createElement("script"); sc.src="assets/certs.js"; sc.onload=ready; document.body.appendChild(sc); } }
+    else if(lib) loop(); }); },{rootMargin:"300px"}).observe(box.parentNode);
+  box.addEventListener("mouseenter",()=>clearInterval(timer)); box.addEventListener("mouseleave",loop);
+  document.addEventListener("visibilitychange",()=>lib&&loop());
+  $("#cs-shuffle").onclick=()=>{ if(lib){ draw(); loop(); window.AQ&&AQ.sfx&&AQ.sfx("tick"); } };
+  $("#lang").addEventListener("click",()=>lib&&draw());
+})();
 
 // ---- the Deep Dive storytelling layer (needs DATA/lang/T/esc above) ----
 { const st=document.createElement("script"); st.src="assets/aqua/story.js"; document.body.appendChild(st); }

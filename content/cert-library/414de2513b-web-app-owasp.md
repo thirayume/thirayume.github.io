@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-27'
 issuer: AI Pass TH
 title: การตรวจสอบความครอบคลุมของโค้ด และตรวจช่องโหว่ Web App ตามมาตรฐาน OWASP
 category: Teaching & Education

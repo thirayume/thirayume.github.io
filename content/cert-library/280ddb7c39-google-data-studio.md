@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2021-08-08'
 issuer: GEG Asia-Pacific 2021
 title: Google Data Studio
 category: Teaching & Education

@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-27'
 issuer: AI Pass TH
 title: การออกแบบ Test Case Test Data และการสร้าง AI Workflow เพื่อแก้บั๊กและทดสอบระบบ
 category: Teaching & Education

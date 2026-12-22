@@ -1,6 +1,6 @@
 ---
 include: false
-date: ''
+date: '2023-12-21'
 issuer: Google (Coursera)
 title: Google Business Intelligence Certificate
 category: Technology & AI

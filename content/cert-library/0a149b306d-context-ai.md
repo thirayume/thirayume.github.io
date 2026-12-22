@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-27'
 issuer: AI Pass TH
 title: การแนบไฟล์สร้าง Context ให้ AI เพื่อผลลัพธ์ที่มีคุณภาพ
 category: Technology & AI

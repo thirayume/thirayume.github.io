@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2024-06-24'
 issuer: Google
 title: Google AI Essentials
 category: Technology & AI

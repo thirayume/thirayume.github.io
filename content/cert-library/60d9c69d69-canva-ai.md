@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-14'
 issuer: AI Pass TH
 title: แพลนการสอนได้ง่ายขึ้นกว่าเดิมด้วย Canva AI
 category: Teaching & Education

@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-08'
 issuer: AI Pass TH
 title: depa_แก้โจทย์ธุรกิจ ด้วย AI
 category: Business & Marketing

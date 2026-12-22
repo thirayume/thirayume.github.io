@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-27'
 issuer: AI Pass TH
 title: ควบคุมต้นทุนและประสิทธิภาพ AI อย่าง Professional
 category: Technology & AI

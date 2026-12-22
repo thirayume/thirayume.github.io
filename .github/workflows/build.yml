@@ -1,4 +1,4 @@
-# Rebuild the portfolio data + CV PDFs whenever content changes (e.g. a save in /admin) and once a month.
+# Rebuild the portfolio data + CV PDFs whenever content changes (e.g. a save in /admin) and once a week.
 # Generated files are committed back to main; GitHub Pages then publishes them.
 name: Build site & CV
 
@@ -15,10 +15,10 @@ on:
       - "assets/headshot.jpg"
       - ".github/workflows/build.yml"
   workflow_dispatch:
-  # Time-based content ("{{years}}" = experience counted to the month since May 2008) changes without any
-  # edit, so rebuild the data and CV PDFs on the 1st of every month as well (08:00 Bangkok time).
+  # Some content changes without any edit: "{{years}}" (experience counted to the month since May 2008) and the
+  # citation counts / h-index pulled from OpenAlex + ORCID — so rebuild every Monday 08:00 Bangkok time as well.
   schedule:
-    - cron: "0 1 1 * *"
+    - cron: "0 1 * * 1"
 
 permissions:
   contents: write
@@ -70,7 +70,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/data.js assets/certs.js cv/*.pdf assets/gallery/thumb assets/certs/thumb
+          git add assets/data.js assets/certs.js assets/research.json cv/*.pdf assets/gallery/thumb assets/certs/thumb
           if git diff --cached --quiet; then
             echo "Nothing to commit"; echo "PUSHED=0" >> "$GITHUB_ENV"; exit 0
           fi

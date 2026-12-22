@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2023-12-12'
 issuer: Google (Coursera)
 title: Foundations of Digital Marketing and E-commerce
 category: Business & Marketing

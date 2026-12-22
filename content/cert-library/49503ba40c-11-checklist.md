@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2024-02-14'
 issuer: ''
 title: หลักสูตร 11 checklist พิชิตธุรกิจออนไลน์
 category: Business & Marketing

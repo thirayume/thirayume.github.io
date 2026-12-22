@@ -1,6 +1,6 @@
 ---
 include: false
-date: ''
+date: '2024-05-21'
 issuer: ''
 title: CERT PDMO ที่ปรึกษากระทรวงการคลัง
 category: Awards & Roles

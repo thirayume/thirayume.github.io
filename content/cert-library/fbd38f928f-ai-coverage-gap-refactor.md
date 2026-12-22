@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-27'
 issuer: AI Pass TH
 title: เวิร์กชอปการเขียนระบบทดสอบ และการใช้ AI ค้นหา Coverage Gap พร้อม Refactor โค้ด
 category: Teaching & Education

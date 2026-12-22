@@ -154,6 +154,8 @@ $("#lbx").onclick = close; $("#lb").onclick = e => { if(e.target.id==="lb") clos
 addEventListener("keydown", e => { if(e.key==="Escape" && $("#lb").classList.contains("open")) close(); });
 const p = new URLSearchParams(location.search); if(p.get("q")) $("#q").value = p.get("q");
 chrome();
+if(p.get("open")){ const i = LIB.findIndex(c => (c.thumb||"").endsWith("/"+p.get("open")+".jpg"));
+  const b = i>=0 && document.querySelector(`.cert[data-i="${i}"]`); if(b){ b.scrollIntoView({block:"center"}); b.click(); } }
 </script>
 </body>
 </html>

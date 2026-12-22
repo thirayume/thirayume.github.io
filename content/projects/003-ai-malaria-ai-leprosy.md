@@ -1,6 +1,6 @@
 ---
 category: AI & Healthcare
-order: 3
+order: 0.21
 include: true
 name: AI Malaria & AI Leprosy
 desc_en: Computer-vision diagnosis tools for DDC and Rajpracha Samasai Institute.

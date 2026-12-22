@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2024-05-14'
 issuer: ''
 title: Basic Network สำหรับมือใหม่สาย IT
 category: Technology & AI

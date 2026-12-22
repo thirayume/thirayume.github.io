@@ -1,7 +1,7 @@
 ---
 hero_kicker:
-  en: Available for advisory & collaboration
-  th: เปิดรับงานที่ปรึกษาและความร่วมมือ
+  en: Open for consulting · system development · speaking & training · learning media · freelance
+  th: เปิดรับงานที่ปรึกษา · พัฒนาระบบ · วิทยากร · พัฒนาสื่อ · ฟรีแลนซ์ที่เกี่ยวข้อง
 hero_iam:
   en: Hi, I'm
   th: สวัสดีครับ ผมคือ
@@ -42,8 +42,8 @@ fact_focus:
   en: AI · Healthcare Tech · Digital Transformation
   th: AI · เทคโนโลยีสุขภาพ · ดิจิทัล
 fact_status:
-  en: Open to advisory & collaboration
-  th: เปิดรับงานที่ปรึกษา
+  en: Open for consulting, system development, speaking, learning media & related freelance work
+  th: เปิดรับงานที่ปรึกษา พัฒนาระบบ วิทยากร พัฒนาสื่อ และฟรีแลนซ์ที่เกี่ยวข้อง
 services_title:
   en: Hire me as…
   th: ร่วมงานกับผมในบทบาท…

@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2024-06-24'
 issuer: Google (Coursera)
 title: Assess for Success Marketing Analytics and Measurement
 category: Business & Marketing

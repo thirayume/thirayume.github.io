@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2023-12-21'
 issuer: Google (Coursera)
 title: Google Business Intelligence
 category: Technology & AI

@@ -56,8 +56,8 @@ The count is month-precise: it goes up on 1 May each year (Apr 2027 → 18, May 
 
 ## PDFs always follow the current content
 Every push to `content/**` (an /admin save is a push) runs `.github/workflows/build.yml`, which rebuilds `data.js` and
-re-renders `cv/*.pdf` from the templates. The same workflow also runs on the 1st of every month (08:00 Bangkok) so
-time-based text such as `{{years}}` in the PDFs moves on without a content edit. GitHub pauses scheduled workflows after
+re-renders `cv/*.pdf` from the templates. The same workflow also runs every Monday (08:00 Bangkok) so time-based text
+such as `{{years}}` and the citation numbers move on without a content edit. GitHub pauses scheduled workflows after
 60 days without repository activity — re-enable it under *Actions* if that happens, or run it by hand (*Run workflow*).
 The 2-page designed résumé shows a compact stack (first 5 items of each group, no parenthetical detail) and only the
 speaker / trainer / presenter rows; the full CV keeps everything. `render_pdfs.py` warns if a résumé spills past 2 pages.
@@ -72,3 +72,11 @@ out staff mobile numbers, personal e-mails, meeting IDs/passwords and anything f
 `content/services/*.md` — one card per role (icon, role, who it is for, what you get, proof from real work, tags).
 Section heading, intro, the 4 engagement steps (`A — detail | B — detail | …`) and the calendar URL are in `content/site.md`
 (`services_*`, `availability_*`, `calendar_url`). The calendar must stay shared as *free/busy only* in Google Calendar.
+
+## Research metrics (automatic)
+`build/fetch_research.py` reads the works linked to ORCID 0000-0001-6414-3607 from **OpenAlex** (which aggregates Crossref,
+PubMed, ORCID …) and writes `assets/research.json`: citations, h-index, i10-index, citations per year, a "cited by" count per
+publication (matched by DOI, or by title when there is no DOI) and any ORCID-linked paper that is not yet in
+`content/publications` (added to the list and the CV automatically). The website also refreshes the four numbers live from
+OpenAlex when the Research section scrolls into view. Google Scholar has no public API, so its numbers can't be pulled.
+If a paper is matched wrongly, give it its DOI in /admin → Publications; if a new paper shows up twice, write its exact title.

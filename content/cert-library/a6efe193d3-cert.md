@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-12-07'
 issuer: AI Pass TH
 title: ระบบอัจฉริยะกับการวางแผนเส้นทางและบริหารกองรถ
 category: Technology & AI

@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2024-06-30'
 issuer: LinkedIn Learning
 title: Ethics in the Age of Generative AI
 category: Health & Research

@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-14'
 issuer: AI Pass TH
 title: Data Science, Engineer, Big Data & Visualization
 category: Technology & AI

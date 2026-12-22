@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2024-01-03'
 issuer: Google (Coursera)
 title: IT Security Defense against the digital dark arts
 category: Technology & AI

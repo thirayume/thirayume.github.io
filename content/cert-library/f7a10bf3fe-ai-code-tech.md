@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-23'
 issuer: AI Pass TH
 title: AI ช่วยเขียน Code และพัฒนาเว็บ ทักษะทางเลือกสำหรับแรงงานสาย Tech
 category: Technology & AI

@@ -14,6 +14,7 @@ os.environ.setdefault("PYTHONIOENCODING", "utf-8")
 PY = sys.executable
 
 STEPS = [
+    ("research metrics (OpenAlex + ORCID) -> assets/research.json", [PY, "fetch_research.py"]),
     ("content -> data.json + assets/data.js + assets/certs.js", [PY, "build_data.py"]),
     ("full CV html", [PY, "gen_fullcv.py"]),
     ("full CV + ATS resume .docx", ["node", "build.js"]),

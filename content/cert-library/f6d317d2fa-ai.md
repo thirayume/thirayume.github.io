@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-14'
 issuer: AI Pass TH
 title: ตั้งเป้าหมายด้วย AI ฝึกสร้างนิสัยและ ทบทวนผลรายสัปดาห์
 category: Technology & AI

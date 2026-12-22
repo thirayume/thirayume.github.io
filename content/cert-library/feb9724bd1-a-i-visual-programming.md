@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2021-06-02'
 issuer: A.I. Experiential Program
 title: A.I. Visual Programming
 category: Technology & AI

@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2007-02-07'
 issuer: Microsoft
 title: Digital Literacy Certificate Test
 category: Technology & AI

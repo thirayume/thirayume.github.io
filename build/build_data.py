@@ -105,6 +105,23 @@ data = {
                "useIn": clean(r.get("UseIn")) or "Web", "title": bil(r,"Title"), "caption": bil(r,"Caption")}
               for r in pick("Gallery")] if "Gallery" in wb.sheetnames else []),
 }
+
+# ---- research: citation counts + ORCID/OpenAlex works not yet listed (build/fetch_research.py -> assets/research.json) ----
+RESEARCH = {}
+try:
+    with open(os.path.join(PORT, "research.json"), encoding="utf-8") as f: RESEARCH = json.load(f)
+except (OSError, ValueError):
+    pass
+def _rkey(link, cit):
+    m = re.search(r"10\.\d{4,9}/\S+", link or "")
+    if m: return m.group(0).rstrip(".").lower()
+    return re.sub(r"[^a-z0-9ก-๙]+", " ", re.sub(r"<[^>]+>", " ", cit or "").lower()).strip()[:80]
+for p in data["publications"]:
+    p["cites"] = RESEARCH.get("cites", {}).get(_rkey(p["link"], p["citation"]))
+for e in RESEARCH.get("extra", []):          # place each new work after the last listed one from the same or a later year
+    row = {"type": e["type"], "citation": e["citation"], "year": e["year"], "link": e["link"], "featured": "", "cites": e.get("cites"), "auto": True}
+    at = max([i + 1 for i, q in enumerate(data["publications"]) if (q["year"] or "0") >= e["year"]] or [0])
+    data["publications"].insert(at, row)
 # speaking (invitation letters are attached to each engagement as "docs"): most recent first, undated last
 data["speaking"].sort(key=lambda s: datekey(s.get("date","")), reverse=True)
 
@@ -149,7 +166,8 @@ pf = {
   "gallery": [{"file": "assets/" + g["file"], "thumb": "assets/" + thumbpath(g["file"]), "category": g["category"],
                "title": g["title"], "caption": g["caption"]}
               for g in data["gallery"] if g["useIn"] in ("Web", "Both") and g["file"]],
-  "publications": [[p["type"], p["citation"], p["year"], p["link"]] for p in data["publications"]],
+  "publications": [[p["type"], p["citation"], p["year"], p["link"], p.get("cites")] for p in data["publications"]],
+  "research": {k: RESEARCH.get(k) for k in ("updated", "orcid", "openalex", "metrics", "sources")} if RESEARCH else None,
   "education": {lang: [[e["degree"][lang], e["org"][lang], e["year"]] for e in data["education"]] for lang in ("en","th")},
   "certifications": {lang: [c["name"][lang] + ((" [" + c["ref"] + "]") if c["ref"] else "") for c in data["certifications"]] for lang in ("en","th")},
   "skills": {lang: [[s["group"][lang], s["items"]] for s in data["skills"]] for lang in ("en","th")},

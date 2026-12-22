@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2021-06-07'
 issuer: A.I. Experiential Program
 title: Computer Vision
 category: Technology & AI

@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2025-09-13'
 issuer: Google
 title: Gemini Certified Educator
 category: Teaching & Education

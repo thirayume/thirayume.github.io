@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2024-05-13'
 issuer: ETDA
 title: Digital Citizen ส่งต่อความรู้สู่พลเมืองดิจิทัล
 category: Technology & AI

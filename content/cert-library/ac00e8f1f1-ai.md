@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-23'
 issuer: AI Pass TH
 title: ค้นหาตัวตนด้วย AI วางแผนชีวิตจากจุดแข็งและคุณค่าในตัวเอง
 category: Technology & AI

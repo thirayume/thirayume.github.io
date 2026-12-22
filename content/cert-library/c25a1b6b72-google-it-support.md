@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2024-01-03'
 issuer: Google (Coursera)
 title: Google IT Support
 category: Technology & AI

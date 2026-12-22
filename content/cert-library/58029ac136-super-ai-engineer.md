@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2020-12-25'
 issuer: AIAT
 title: Super AI Engineer
 category: Technology & AI

@@ -1,6 +1,6 @@
 ---
 category: AI & Healthcare
-order: 6
+order: 0.22
 include: true
 name: 3C & Long-Term Care
 desc_en: Web portal and GIS reporting system for the Dept. of Health.

@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-12-07'
 issuer: AI Pass TH
 title: ค้นให้ไว วิจัยให้ลึก ได้รายงานพร้อมอ้างอิงในไม่กี่นาที
 category: Health & Research

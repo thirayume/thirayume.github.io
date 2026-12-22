@@ -1,6 +1,6 @@
 ---
 category: Enterprise & FinTech
-order: 0.7
+order: 0.24
 include: true
 name: Google Apps Script Solutions
 desc_en: 'Web apps on Google Workspace for schools and organizations: Smart School Office (student records, attendance, QR check-in, finance dashboard), KH-Saraban e-correspondence register, a personal health-record form with dashboard, and a research database.'

@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2021-06-04'
 issuer: A.I. Experiential Program
 title: Data Science & A.I. Process
 category: Technology & AI

@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-13'
 issuer: AI Pass TH
 title: ทำงานให้ smart กว่าเดิมด้วย AI
 category: Technology & AI

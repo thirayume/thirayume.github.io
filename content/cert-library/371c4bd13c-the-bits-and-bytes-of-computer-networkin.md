@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2023-12-12'
 issuer: Google (Coursera)
 title: The Bits and Bytes of Computer Networking
 category: Technology & AI

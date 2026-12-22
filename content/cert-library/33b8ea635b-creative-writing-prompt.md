@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2024-07-29'
 issuer: ''
 title: Creative Writing Prompt
 category: Technology & AI

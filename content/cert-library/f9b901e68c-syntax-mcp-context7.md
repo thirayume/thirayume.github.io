@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-13'
 issuer: AI Pass TH
 title: แก้ปมโค้ดตกรุ่นและปัญหา Syntax เก่า ด้วย MCP และเครื่องมือ Context7
 category: Technology & AI

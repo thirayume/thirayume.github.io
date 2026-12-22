@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2024-05-14'
 issuer: ''
 title: ก้าวสู่การเป็นนักการตลาดดิจิทัล
 category: Business & Marketing

@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2020-11-17'
 issuer: ''
 title: EC
 category: Other

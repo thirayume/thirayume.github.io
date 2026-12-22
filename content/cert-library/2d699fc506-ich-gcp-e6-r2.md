@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2021-07-15'
 issuer: ICH GCP
 title: ICH GCP E6 (R2)
 category: Health & Research

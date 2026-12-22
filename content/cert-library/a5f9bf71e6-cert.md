@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-12-07'
 issuer: AI Pass TH
 title: คลังคำสั่งเด็ด ใช้ได้จริงทุกวัน ทุกอาชีพ
 category: Technology & AI

@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-12-07'
 issuer: AI Pass TH
 title: จัดระเบียบงานให้ AI รู้บริบทครบ จบในที่เดียว
 category: Technology & AI

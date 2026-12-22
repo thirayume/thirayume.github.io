@@ -1,6 +1,6 @@
 ---
 category: GeoAI & Spatial Data
-order: 0.1
+order: 0.14
 include: true
 name: Urban Heat & Green Space Simulator
 desc_en: 'Geospatial data platform that simulates urban heat and the cooling effect of green space for central Bangkok: what-if scenarios, a 2D/3D map with time slider and map swipe, a Thai Geo-LLM assistant that answers questions and drives the map, and one-click policy briefs (PDF/DOCX/GeoTIFF). Built on OGC API, STAC 1.0 and ISO 19115, with OIDC/RBAC, audit log and PDPA notice.'

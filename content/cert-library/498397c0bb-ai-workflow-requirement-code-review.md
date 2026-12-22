@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2026-11-27'
 issuer: AI Pass TH
 title: การใช้ AI Workflow ช่วยแตกรายการงานย่อย จาก Requirement และกระบวนการ Code Review
 category: Technology & AI

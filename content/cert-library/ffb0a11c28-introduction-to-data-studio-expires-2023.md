@@ -1,6 +1,6 @@
 ---
 include: true
-date: ''
+date: '2020-04-10'
 issuer: Google Analytics Academy
 title: Introduction to Data Studio (expires 2023-04-10)
 category: Technology & AI

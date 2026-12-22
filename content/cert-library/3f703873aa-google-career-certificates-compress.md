@@ -1,6 +1,6 @@
 ---
 include: false
-date: ''
+date: '2024-07-06'
 issuer: Google (Coursera)
 title: Google Career Certificates_compress
 category: Technology & AI
