@@ -5,7 +5,7 @@ One table drives everything:
   * content/<folder>/*.md   (front matter = one record)   <- edited in /admin (Sveltia CMS)
   * build/content.py        md  -> Excel-shaped rows       (build_data.py consumes these)
   * build/export_xlsx.py    md  -> .xlsx backup            (same sheets/columns as the old master Excel)
-  * build/make_cms_config.py -> admin/config.yml
+  * build/make_cms_config.py -> admin/content/config.yml
 
 Each field: (excel_header, key, widget, label)
   widget: string | text | number | bool | list (list of strings) | links | image | images (list of images) | select:<a>,<b>

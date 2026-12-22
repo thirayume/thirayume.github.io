@@ -5,7 +5,7 @@ The old master Excel is retired; a backup `.xlsx` is exported on every build.
 
 ## Editing (normal way)
 
-1. Open **https://thirayume.github.io/admin/**
+1. Open **https://thirayume.github.io/admin/** (admin hub, Google sign-in) → *Website content*, or go straight to **https://thirayume.github.io/admin/content/**
 2. *Sign In Using Access Token* — a GitHub fine-grained token with **Contents: Read and write**
    on `thirayume/thirayume.github.io` only (or *Work with Local Repository* in Chrome/Edge, pointing at this folder).
 3. Edit and **Save**. Each save is a commit to `main`.
@@ -41,7 +41,7 @@ Outputs: `assets/data.js`, `assets/certs.js`, `cv/*.pdf`, `build/out/*.docx`, `b
 | `gen_fullcv.py`, `build.js`, `designed_docx.js`, `resume_html.js` | CV HTML/DOCX generators |
 | `render_pdfs.py` | headless Edge/Chrome → `cv/*.pdf` |
 | `export_xlsx.py` | md → Excel backup |
-| `make_cms_config.py` | schema → `admin/config.yml` (run after changing `schema.py`) |
+| `make_cms_config.py` | schema → `admin/content/config.yml` (run after changing `schema.py`) |
 
 New certificates for the **All Certificates** page: upload the image in /admin → *All certificates (library)*,
 or on the local PC drop the file into `cv_build/assets/certificates/` and run `python cv_build/build_cert_library.py`.

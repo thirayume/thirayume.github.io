@@ -338,7 +338,7 @@
 <footer>
   <div class="aq-wrap foot">
     <div>© <span id="yr"></span> Thirayu Meererksom — ถิรายุ มีฤกษ์สม</div>
-    <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="/MyCourse/" data-i18n="hero.courses"></a><a href="certificates.html" data-i18n="bento.certs"></a><span data-i18n="foot.note"></span><button type="button" id="neonAdmin" class="foot-admin" hidden></button></div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="/MyCourse/" data-i18n="hero.courses"></a><a href="certificates.html" data-i18n="bento.certs"></a><span data-i18n="foot.note"></span><a id="neonAdminLink" href="admin/" hidden></a><button type="button" id="neonAdmin" class="foot-admin" hidden></button></div>
   </div>
 </footer>
 
@@ -371,7 +371,7 @@ const I18N = {
   "team.eyebrow":"People","spk.team":"Training team & co-speakers",
   "ct.eyebrow":"Get in touch","ct.title":"","ct.sub":"","ct.cv":"Full CV (PDF)",
   "foot.note":"Technology · Research · Business",
-  "neon.signin":"Admin sign-in","neon.signout":"Sign out","neon.notadmin":"Signed in — not an admin","proj.client":"Client","proj.adminonly":"Admin only"
+  "neon.signin":"Admin sign-in","neon.admin":"Admin","neon.signout":"Sign out","neon.notadmin":"Signed in — not an admin","proj.client":"Client","proj.adminonly":"Admin only"
  },
  th:{
   "nav.services":"บริการ","nav.journey":"เส้นทาง","nav.about":"เกี่ยวกับ","nav.work":"การทำงาน",
@@ -397,7 +397,7 @@ const I18N = {
   "team.eyebrow":"ทีมงาน","spk.team":"ทีมวิทยากรและผู้บรรยายร่วม",
   "ct.eyebrow":"ติดต่อ","ct.title":"","ct.sub":"","ct.cv":"CV ฉบับเต็ม (PDF)",
   "foot.note":"เทคโนโลยี · งานวิจัย · ธุรกิจ",
-  "neon.signin":"เข้าสู่ระบบผู้ดูแล","neon.signout":"ออกจากระบบ","neon.notadmin":"เข้าสู่ระบบแล้ว — ไม่ใช่ผู้ดูแล","proj.client":"ลูกค้า","proj.adminonly":"เห็นเฉพาะผู้ดูแล"
+  "neon.signin":"เข้าสู่ระบบผู้ดูแล","neon.admin":"ผู้ดูแลระบบ","neon.signout":"ออกจากระบบ","neon.notadmin":"เข้าสู่ระบบแล้ว — ไม่ใช่ผู้ดูแล","proj.client":"ลูกค้า","proj.adminonly":"เห็นเฉพาะผู้ดูแล"
  }
 };
 const E2 = {en:[],th:[]};
@@ -639,7 +639,8 @@ async function loadPrivate(st){
   renderProjects();
 }
 function neonUi(st){
-  const b=$("#neonAdmin"); if(!b) return;
+  const b=$("#neonAdmin"), al=$("#neonAdminLink"); if(!b) return;
+  if(al){ al.hidden=!(st&&st.isAdmin); al.textContent=T("neon.admin"); }
   b.hidden=!(st&&st.enabled);
   if(b.hidden) return;
   b.textContent=st.user?(st.isAdmin?T("neon.signout"):T("neon.notadmin")+" · "+T("neon.signout")):T("neon.signin");

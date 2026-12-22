@@ -1,14 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="th" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Content Manager · Thirayu Meererksom</title>
+<title>Admin · THIRAYUME</title>
 <link rel="icon" href="../favicon.ico">
+<script>(function(d){try{d.dataset.theme=localStorage.getItem("theme")||"dark";}catch(e){}})(document.documentElement);</script>
+<link rel="stylesheet" href="../assets/aqua/aqua-theme.css">
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
-<!-- Sveltia CMS: edits content/*.md in this repo; GitHub Actions then rebuilds the site + CV PDFs. -->
-<script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+<!-- Admin hub. Public file by design: it holds no data or secrets. Everything private is fetched from Neon
+     after a Google sign-in, and Postgres Row-Level Security only returns it to admins (MyCourse db/schema.sql). -->
+<header class="adm-top">
+  <a class="adm-brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26">THIRAYUME <span>Admin</span></a>
+  <div class="adm-who" id="who"></div>
+</header>
+<nav class="adm-tabs" id="tabs" hidden></nav>
+<main class="adm-main" id="main"><p class="adm-muted">กำลังโหลด…</p></main>
+<script type="module" src="admin.js"></script>
 </body>
 </html>
