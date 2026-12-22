@@ -11,9 +11,10 @@
    Nothing secret lives here: the database URL is public by design. What a user can read is decided
    in Postgres by Row-Level Security (see MyCourse db/schema.sql). */
 
-// HTTPS Neon database URL (no credentials): Neon Console → project → Data API.
+// Public endpoints (no credentials) from Neon Console → project → Data API / Auth.
 // Empty = Neon features stay off and both sites behave exactly as before.
-const DB_URL = "";
+const DATA_API_URL = "https://ep-muddy-surf-biv000oj.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1";
+const AUTH_URL = "https://ep-muddy-surf-biv000oj.neonauth.c-5.ap-southeast-1.aws.neon.tech/neondb/auth";
 const SDK = "https://esm.sh/@neon/neon-js@0.10.3";
 
 const state = { enabled: false, user: null, isAdmin: false };
@@ -41,10 +42,10 @@ async function refresh() {
 }
 
 const ready = (async () => {
-  if (!DB_URL) return { ...state };
+  if (!DATA_API_URL || !AUTH_URL) return { ...state };
   try {
     const { createClient } = await import(SDK);
-    client = createClient(DB_URL);
+    client = createClient({ auth: { url: AUTH_URL }, dataApi: { url: DATA_API_URL } });
     state.enabled = true;
     api.db = client;
     await refresh();
