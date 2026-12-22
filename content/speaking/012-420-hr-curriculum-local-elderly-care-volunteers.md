@@ -11,4 +11,7 @@ topic_th: แนวทางหลักสูตร Care Manager / Caregiver (7
 location: Chiang Mai
 role: Speaker/Trainer
 status: Confirmed
+docs:
+- label: 'Invitation letter'
+  url: assets/docs/invitations/2020-01-moph-long-term-care-workshop.pdf
 ---

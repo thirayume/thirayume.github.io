@@ -52,3 +52,23 @@ Write `{{years}}` in any content field instead of a fixed number — it means fu
 The website resolves the tokens live in the browser (index.html), so the figure moves on by itself every May;
 `build_data.py` resolves them into `build/data.json` for the CV/résumé generators (re-render PDFs to refresh).
 Examples: stats number `'{{years}}+'` → 18+ · "Over {{years}} years" · "กว่า {{years}} ปี".
+The count is month-precise: it goes up on 1 May each year (Apr 2027 → 18, May 2027 → 19).
+
+## PDFs always follow the current content
+Every push to `content/**` (an /admin save is a push) runs `.github/workflows/build.yml`, which rebuilds `data.js` and
+re-renders `cv/*.pdf` from the templates. The same workflow also runs on the 1st of every month (08:00 Bangkok) so
+time-based text such as `{{years}}` in the PDFs moves on without a content edit. GitHub pauses scheduled workflows after
+60 days without repository activity — re-enable it under *Actions* if that happens, or run it by hand (*Run workflow*).
+The 2-page designed résumé shows a compact stack (first items of each group, no parenthetical detail) and only the
+speaker / trainer / presenter rows; the full CV keeps everything. `render_pdfs.py` warns if a résumé spills past 2 pages.
+
+## Invitation letters on the speaking list
+*Speaking & training* entries have a **Docs** field (label + file). Put the PDF in `assets/docs/invitations/` and link it,
+e.g. `Invitation letter = assets/docs/invitations/2025-08-vu-smart-public-health.pdf`. Before publishing a letter, black
+out staff mobile numbers, personal e-mails, meeting IDs/passwords and anything financial, and export it image-only
+(so no text survives under the boxes). Entries with and without a letter stay in one list.
+
+## Services ("Hire me as…")
+`content/services/*.md` — one card per role (icon, role, who it is for, what you get, proof from real work, tags).
+Section heading, intro, the 4 engagement steps (`A — detail | B — detail | …`) and the calendar URL are in `content/site.md`
+(`services_*`, `availability_*`, `calendar_url`). The calendar must stay shared as *free/busy only* in Google Calendar.

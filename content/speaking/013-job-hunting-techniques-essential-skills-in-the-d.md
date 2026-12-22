@@ -11,4 +11,7 @@ topic_th: เทคนิคการหางานและทักษะท�
 location: Nakhon Ratchasima
 role: Speaker/Trainer
 status: Confirmed
+docs:
+- label: 'Invitation letter'
+  url: assets/docs/invitations/2025-03-nrru-career-readiness.pdf
 ---

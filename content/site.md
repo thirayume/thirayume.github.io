@@ -44,4 +44,22 @@ fact_focus:
 fact_status:
   en: Open to advisory & collaboration
   th: เปิดรับงานที่ปรึกษา
+services_title:
+  en: Hire me as…
+  th: ร่วมงานกับผมในบทบาท…
+services_sub:
+  en: '{{years}} years across code, research and business means one person can lead the technology, run the delivery and keep it tied to the business case. Pick the role you need — or combine them.'
+  th: 'ประสบการณ์กว่า {{years}} ปี ทั้งด้านโค้ด งานวิจัย และธุรกิจ ทำให้ผมนำได้ทั้งเทคโนโลยี การส่งมอบงาน และผูกทุกอย่างไว้กับเป้าหมายทางธุรกิจ เลือกบทบาทที่คุณต้องการ — หรือผสมกันก็ได้'
+services_steps:
+  en: Listen & diagnose — goals, constraints, current systems | Roadmap — options, costs and a plan you can defend | Build & deliver — with your team, vendors and agencies | Hand over & train — documentation, training, support
+  th: รับฟังและวินิจฉัย — เป้าหมาย ข้อจำกัด และระบบเดิม | วางแผนงาน — ทางเลือก งบประมาณ และแผนที่ชี้แจงได้ | สร้างและส่งมอบ — ร่วมกับทีม ผู้รับจ้าง และหน่วยงาน | ส่งต่อและฝึกอบรม — เอกสาร การอบรม และการดูแลต่อเนื่อง
+availability_title:
+  en: Availability
+  th: ตารางว่าง
+availability_sub:
+  en: My live calendar shows only free / busy — pick an open slot and send me a message.
+  th: ปฏิทินนี้แสดงเฉพาะช่วงว่าง / ไม่ว่าง — เลือกช่วงที่ว่างแล้วส่งข้อความหาผมได้เลย
+calendar_url:
+  en: https://calendar.google.com/calendar/embed?src=thirayu.m%40gmail.com&ctz=Asia%2FBangkok
+  th: https://calendar.google.com/calendar/embed?src=thirayu.m%40gmail.com&ctz=Asia%2FBangkok
 ---

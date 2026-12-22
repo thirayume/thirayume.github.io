@@ -50,7 +50,11 @@ const D = {
 
 function page1(lang) {
   const contacts = D.contacts.map(c => `<li><span class="ci">${c.i}</span>${L(c.t, lang)}</li>`).join("");
-  const skills = DJ.skills.map(s => `<div class="skg"><div class="skh">${s.group[lang]}</div><div class="ski">${s.items}</div></div>`).join("");
+  // the 2-page résumé shows a compact stack (first items, no parenthetical detail); the full CV keeps every item
+  const compact = it => { const out = []; let buf = "", d = 0;
+    for (const ch of String(it || "")) { if (ch === "(") d++; else if (ch === ")") d--; if ((ch === "," || ch === ";") && d <= 0) { out.push(buf); buf = ""; } else buf += ch; }
+    out.push(buf); return out.map(x => x.replace(/\s*\([^)]*\)/g, "").trim()).filter(Boolean).slice(0, SKILL_MAX).join(", "); };
+  const skills = DJ.skills.map(s => `<div class="skg"><div class="skh">${s.group[lang]}</div><div class="ski">${compact(s.items)}</div></div>`).join("");
   const certs = L(D.certs, lang).map(c => `<li>${c}</li>`).join("");
   const mem = L(D.mem, lang).map(c => `<li>${c}</li>`).join("");
   const hon = L(D.hon, lang).map(c => `<li>${c}</li>`).join("");
@@ -83,10 +87,13 @@ function page1(lang) {
 </div>`;
 }
 
+const SKILL_MAX = 6;
+
 function page2(lang) {
   const cons = DJ.consulting.map(c => `
     <div class="citem"><span class="r">${c.role[lang]}</span> <span class="c">— ${c.client}</span>${c.topic[lang]?`<div class="t">${c.topic[lang]}</div>`:""}</div>`).join("");
-  const spk = DJ.speaking.map(s => {
+  // page 2 is the speaking list: committee seats / expert reviews stay in the full CV only
+  const spk = DJ.speaking.filter(s => /speak|train|present/i.test(s.role || "Speaker")).map(s => {
     const work = s.topic[lang] || s.event[lang];
     return `<div class="sitem"><span class="o">${s.org[lang]}</span>${work?` — <span class="t">${work}</span>`:""}</div>`;
   }).join("");
@@ -115,8 +122,8 @@ function html(lang) {
   html,body{font-family:${f};color:var(--ink);font-size:10.2px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   body{background:#fff;}
   .wrap{display:grid;grid-template-columns:33.5% 66.5%;min-height:297mm;background:linear-gradient(to right,var(--navy) 0,var(--navy) 33.5%,#fff 33.5%,#fff 100%);}
-  .side{color:var(--side);padding:0 16px 24px;}
-  .photo{display:flex;justify-content:center;padding:22px 0 14px;}
+  .side{color:var(--side);padding:0 16px 12px;}
+  .photo{display:flex;justify-content:center;padding:20px 0 10px;}
   .photo img{width:118px;height:118px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.85);box-shadow:0 6px 18px rgba(0,0,0,.35);}
   .side h2{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9fc1ea;margin:16px 0 7px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:4px;}
   .side ul{list-style:none;}
@@ -125,7 +132,7 @@ function html(lang) {
   .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px;}
   .chip{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);color:#eaf1fc;border-radius:20px;padding:3px 9px;font-size:9px;}
   .sklist{margin-top:2px;}
-  .skg{margin:5px 0;}
+  .skg{margin:3px 0;}
   .skh{color:#9fc1ea;font-size:8.8px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;}
   .ski{color:#cfdaee;font-size:8.4px;line-height:1.36;margin-top:1px;}
   .side .lst li{margin:5px 0;font-size:9.4px;color:#e3ebf8;padding-left:11px;position:relative;}
@@ -133,7 +140,7 @@ function html(lang) {
   .main{padding:24px 26px 24px 28px;}
   .nm{font-size:27px;font-weight:800;color:var(--navy);letter-spacing:-.4px;line-height:1.05;}
   .rl{color:var(--accent);font-weight:600;font-size:11px;margin-top:5px;}
-  .mh{display:flex;align-items:center;gap:9px;margin:15px 0 7px;}
+  .mh{display:flex;align-items:center;gap:9px;margin:13px 0 6px;}
   .mh h2{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);font-weight:800;white-space:nowrap;}
   .mh .ln{height:2px;background:linear-gradient(to right,var(--accent),transparent);flex:1;border-radius:2px;}
   .lead{margin-top:12px;color:#33414f;font-size:10.4px;line-height:1.62;}
@@ -152,22 +159,22 @@ function html(lang) {
   .p2top .nm2{font-size:23px;font-weight:800;letter-spacing:-.3px;}
   .p2top .sub2{color:#7fdccf;font-size:11px;font-weight:700;margin-top:4px;letter-spacing:.05em;text-transform:uppercase;}
   .p2body{padding:16px 38px 28px;}
-  .p2h{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);font-weight:800;border-bottom:2px solid var(--accent);padding-bottom:3px;margin:14px 0 8px;}
+  .p2h{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);font-weight:800;border-bottom:2px solid var(--accent);padding-bottom:3px;margin:11px 0 7px;}
   .p2h:first-child{margin-top:2px;}
   .citem{margin:5px 0;}
   .citem .r{font-weight:700;color:var(--navy);font-size:10.6px;}
   .citem .c{color:var(--accent);font-size:9.8px;font-weight:600;}
   .citem .t{color:#36424f;font-size:9.8px;margin-top:0;}
   .slist{column-count:2;column-gap:26px;}
-  .sitem{margin:3.5px 0;font-size:9.9px;line-height:1.4;break-inside:avoid;padding-left:11px;position:relative;}
+  .sitem{margin:2.5px 0;font-size:9.9px;line-height:1.36;break-inside:avoid;padding-left:11px;position:relative;}
   .sitem:before{content:"▪";color:var(--accent);position:absolute;left:0;font-size:7px;top:2px;}
   .sitem .o{font-weight:700;color:var(--navy);}
   .sitem .t{color:#36424f;}
   .tflow{column-count:2;column-gap:26px;}
-  .tflow .tt{font-size:9.7px;color:#36424f;margin:3px 0;break-inside:avoid;padding-left:13px;position:relative;}
+  .tflow .tt{font-size:9.7px;color:#36424f;margin:2px 0;break-inside:avoid;padding-left:13px;position:relative;}
   .tflow .tt:before{content:"▪";color:var(--accent);position:absolute;left:0;font-size:8px;top:1px;}
   .govwrap{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px;}
-  .govwrap .gv{background:#eef4fb;border:1px solid #d8e6f5;color:#27496f;border-radius:8px;padding:6px 12px;font-size:10px;font-weight:600;}
+  .govwrap .gv{background:#eef4fb;border:1px solid #d8e6f5;color:#27496f;border-radius:8px;padding:4px 11px;font-size:10px;font-weight:600;}
 </style></head>
 <body>${page1(lang)}${page2(lang)}</body></html>`;
 }

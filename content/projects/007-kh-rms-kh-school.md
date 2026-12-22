@@ -6,7 +6,7 @@ name: KH-RMS & KH-School
 desc_en: Hospital and school management platforms.
 desc_th: ระบบบริหารโรงพยาบาลและโรงเรียน
 tags:
-- .NET Core 8
+- .NET
 - Angular
 link: []
 featured: false

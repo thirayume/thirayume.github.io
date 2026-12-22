@@ -5,7 +5,7 @@ window.CVDATA = {
     "Aug 2019–Present",
     "Biz & Tech Consultant",
     "KASIRA HOUSE Co., Ltd.",
-    "Directed national-scale AI healthcare platforms (AI-OVCCA, AI-Malaria, AI-Snaily) across provinces with NECTEC & the Ministry of Public Health. Designed scalable microservices (Docker, Kubernetes, Kong) and led KH-RMS hospital & KH-School delivery on .NET Core 8 + Angular. CyberSec Consultant at Big Boom Asia Co., Ltd."
+    "Directed national-scale AI healthcare platforms (AI-OVCCA, AI-Malaria, AI-Snaily) across provinces with NECTEC & the Ministry of Public Health. Designed scalable microservices (Docker, Kubernetes, Kong) and led KH-RMS hospital & KH-School delivery on .NET + Angular. CyberSec Consultant at Big Boom Asia Co., Ltd."
    ],
    [
     "Aug 2019–Present",
@@ -55,7 +55,7 @@ window.CVDATA = {
     "Aug 2019–Present",
     "ที่ปรึกษาธุรกิจและเทคโนโลยี",
     "บริษัท กษิรา เฮาส์ จำกัด",
-    "กำกับแพลตฟอร์ม AI สาธารณสุขระดับประเทศ (AI-OVCCA, AI-Malaria, AI-Snaily) ร่วมกับ NECTEC และกระทรวงสาธารณสุข ออกแบบ Microservices (Docker, Kubernetes, Kong) และนำทีมพัฒนา KH-RMS และ KH-School ด้วย .NET Core 8 + Angular และที่ปรึกษาความปลอดภัยสารสนเทศ บมจ. บิ๊กบูม เอเชีย"
+    "กำกับแพลตฟอร์ม AI สาธารณสุขระดับประเทศ (AI-OVCCA, AI-Malaria, AI-Snaily) ร่วมกับ NECTEC และกระทรวงสาธารณสุข ออกแบบ Microservices (Docker, Kubernetes, Kong) และนำทีมพัฒนา KH-RMS และ KH-School ด้วย .NET + Angular และที่ปรึกษาความปลอดภัยสารสนเทศ บมจ. บิ๊กบูม เอเชีย"
    ],
    [
     "Aug 2019–Present",
@@ -108,7 +108,7 @@ window.CVDATA = {
     "Urban Heat & Green Space Simulator",
     "Geospatial data platform that simulates urban heat and the cooling effect of green space for central Bangkok: what-if scenarios, a 2D/3D map with time slider and map swipe, a Thai Geo-LLM assistant that answers questions and drives the map, and one-click policy briefs (PDF/DOCX/GeoTIFF). Built on OGC API, STAC 1.0 and ISO 19115, with OIDC/RBAC, audit log and PDPA notice.",
     [
-     "React 19",
+     "React",
      "MapLibre GL",
      "FastAPI",
      "PostGIS",
@@ -151,7 +151,7 @@ window.CVDATA = {
     "Cyber Range & War-Game Platform",
     "Cyber range and war-game platform for a national security organization: practice labs in seven formats (including SOC, log analysis, threat hunting and OT), competitions (Jeopardy, Attack-Defense, King of the Hill), multi-domain war games with SITREP, team communications and live scoring, and a Unity WebGL digital twin.",
     [
-     "React 19",
+     "React",
      "Vite",
      "Three.js",
      "Unity WebGL",
@@ -179,11 +179,11 @@ window.CVDATA = {
     "ERP (World Fert)",
     "Sales web app and ERP integration for a fertilizer wholesaler: connects the Winspeed ERP (MSSQL) and truck scale to a real-time sales app with live updates and role-based login.",
     [
-     "React 19",
+     "React",
      "Vite",
      "TypeScript",
      "Tailwind CSS",
-     "Express 5",
+     "Express",
      "MSSQL",
      "Socket.IO",
      "Docker",
@@ -324,7 +324,7 @@ window.CVDATA = {
     "KH-RMS & KH-School",
     "Hospital and school management platforms.",
     [
-     ".NET Core 8",
+     ".NET",
      "Angular"
     ],
     [],
@@ -766,7 +766,7 @@ window.CVDATA = {
     "Urban Heat & Green Space Simulator",
     "แพลตฟอร์มข้อมูลภูมิสารสนเทศที่จำลองความร้อนในเมืองและผลการลดอุณหภูมิของพื้นที่สีเขียวในกรุงเทพฯ ชั้นใน — จำลองสถานการณ์ What-If แผนที่ 2D/3D พร้อมแถบเลื่อนเวลา ผู้ช่วย Thai Geo-LLM ที่ถามตอบและสั่งแผนที่ได้ และออกรายงาน Policy Brief (PDF/DOCX/GeoTIFF) ได้ในคลิกเดียว รองรับมาตรฐาน OGC API, STAC 1.0, ISO 19115 พร้อม OIDC/RBAC, audit log และประกาศ PDPA",
     [
-     "React 19",
+     "React",
      "MapLibre GL",
      "FastAPI",
      "PostGIS",
@@ -809,7 +809,7 @@ window.CVDATA = {
     "Cyber Range & War-Game Platform",
     "แพลตฟอร์ม Cyber Range และ War Game สำหรับหน่วยงานด้านความมั่นคง — ห้องฝึก 7 รูปแบบ (เช่น SOC, Log Analysis, Threat Hunting, OT) การแข่งขัน Jeopardy, Attack-Defense, King of the Hill การฝึก War Game หลายมิติพร้อม SITREP การสื่อสารในทีมและระบบคะแนนแบบเรียลไทม์ และ Digital Twin ด้วย Unity WebGL",
     [
-     "React 19",
+     "React",
      "Vite",
      "Three.js",
      "Unity WebGL",
@@ -837,11 +837,11 @@ window.CVDATA = {
     "ERP (World Fert)",
     "เว็บแอปฝ่ายขายและระบบเชื่อมต่อ ERP สำหรับผู้ค้าส่งปุ๋ย — เชื่อม Winspeed ERP (MSSQL) และเครื่องชั่งรถบรรทุกเข้ากับแอปขายแบบเรียลไทม์ พร้อมสิทธิ์ผู้ใช้ตามบทบาท",
     [
-     "React 19",
+     "React",
      "Vite",
      "TypeScript",
      "Tailwind CSS",
-     "Express 5",
+     "Express",
      "MSSQL",
      "Socket.IO",
      "Docker",
@@ -982,7 +982,7 @@ window.CVDATA = {
     "KH-RMS & KH-School",
     "ระบบบริหารโรงพยาบาลและโรงเรียน",
     [
-     ".NET Core 8",
+     ".NET",
      "Angular"
     ],
     [],
@@ -3115,44 +3115,6 @@ window.CVDATA = {
    }
   }
  ],
- "documents": [
-  {
-   "date": "10 Sep 2025",
-   "type": "Speaking",
-   "org": "Vongchavalitkul University (Public Health)",
-   "topic": "Speaker — Smart Public Health & Occupational Safety with AI"
-  },
-  {
-   "date": "6–10 Aug 2025",
-   "type": "Training",
-   "org": "Khonburi School / Korat PAO",
-   "topic": "Trainer — E-Sport (Korat Esports VP)"
-  },
-  {
-   "date": "1 Apr 2025",
-   "type": "Speaking",
-   "org": "Nakhon Ratchasima Rajabhat University (Digital Media)",
-   "topic": "Speaker — job-hunting & digital-era skills"
-  },
-  {
-   "date": "31 Jan 2020",
-   "type": "Consulting/Expert",
-   "org": "Department of Disease Control (กองโรคติดต่อทั่วไป)",
-   "topic": "Helminth stool verification (Formalin-Ether) — Kasira House"
-  },
-  {
-   "date": "17 Jan 2020",
-   "type": "Speaking",
-   "org": "Department of Health (กรมอนามัย, สำนักอนามัยผู้สูงอายุ)",
-   "topic": "Speaker — Long Term Care (3C)/Care Manager curriculum, Chiang Mai"
-  },
-  {
-   "date": "-",
-   "type": "Committee/Board",
-   "org": "School board committee",
-   "topic": "Invitation — school board (Children's Day)"
-  }
- ],
  "publications": [
   [
    "Journal",
@@ -3388,62 +3350,78 @@ window.CVDATA = {
  "skills": {
   "en": [
    [
-    "Frontend",
-    "HTML5, CSS3/SASS, JavaScript, TypeScript; Angular, React/Next.js, Vue/Nuxt.js; Webpack/Vite; Bootstrap, Tailwind, Material UI"
+    "AI & Generative AI",
+    "LLM apps & prompt engineering, AI agents & workflow automation (n8n), Custom GPTs / Gemini Gems, chatbots (Dialogflow, LINE), Computer Vision (YOLO, PyTorch, TensorFlow), Deep Learning, NLP"
    ],
    [
-    "Backend",
-    ".NET / .NET Core (C#, VB.NET), PHP (Laravel), Python (FastAPI/Flask), Node.js/Express, Java; REST & WCF Web Services, LINE LIFF/Messaging API"
+    "Data, GIS & GeoAI",
+    "Python data stack (Jupyter), time-series forecasting (SARIMA), epidemiological modelling, BI dashboards (Power BI, Looker Studio), PostGIS, MapLibre GL, Leaflet, OGC API / STAC, Streamlit, climate data (CMIP6)"
    ],
    [
-    "AI / Data",
-    "Computer Vision (YOLO, TensorFlow/PyTorch), Deep Learning, NLP, Data Science, SARIMA/Time-Series forecasting, Business Intelligence"
+    "Frontend & 3D",
+    "TypeScript / JavaScript, React / Next.js, Angular, Vue / Nuxt, Tailwind CSS, Vite; Three.js, A-Frame, AR.js, Unity WebGL"
    ],
    [
-    "Databases",
-    "MS SQL Server, MySQL, PostgreSQL, Oracle; MongoDB, CouchDB, ElasticSearch; Neo4j (graph); RabbitMQ; Redis"
+    "Backend & APIs",
+    ".NET (C#, VB.NET), Node.js / Express, Python (FastAPI, Flask), PHP (Laravel), Java; REST, WebSockets (Socket.IO), LINE LIFF / Messaging API, payments, passkeys"
    ],
    [
-    "Cloud / DevOps",
-    "Docker, Kubernetes, Kong API Gateway, NGINX, Portainer; Azure, AWS, GCP; CI/CD (Azure DevOps, GitHub Actions); VMware; Linux / Windows Server / macOS"
+    "Databases & BaaS",
+    "SQL Server, PostgreSQL, MySQL, Oracle, MongoDB, Redis, Elasticsearch, Neo4j, RabbitMQ; Supabase, Google Sheets / Apps Script backends"
    ],
    [
-    "Mobile",
-    "Android (Java), iOS (Objective-C, Swift); Flutter/Dart, React Native, Ionic; Unity"
+    "Cloud, DevOps & Security",
+    "Docker, Kubernetes, Kong API Gateway, NGINX, Portainer; Azure, AWS, GCP, Vercel; CI/CD (GitHub Actions, Azure DevOps); Linux / Windows Server; DevSecOps, cyber-range & CTF platforms"
    ],
    [
-    "Business / Other",
-    "Agile & Waterfall, BA/SA, System & Platform Architecture, UI/UX, ERP (Odoo, ERPNext), IoT/RFID, MarTech, Adobe Creative Cloud, SME Coaching"
+    "Mobile, IoT & Drones",
+    "Android, iOS (Swift), Flutter, React Native, Ionic; Raspberry Pi, RFID; drone mapping & photogrammetry (MAVSDK, OpenSfM)"
+   ],
+   [
+    "Business Systems & Low-code",
+    "ERP (Odoo, ERPNext / Frappe), POS, Google Apps Script, AppSheet, n8n, MarTech"
+   ],
+   [
+    "Delivery & Strategy",
+    "Agile / Scrum & Waterfall, project & program management, BA / SA, system & platform architecture, UI/UX, digital-transformation roadmaps, SME coaching"
    ]
   ],
   "th": [
    [
-    "ฟรอนต์เอนด์",
-    "HTML5, CSS3/SASS, JavaScript, TypeScript; Angular, React/Next.js, Vue/Nuxt.js; Webpack/Vite; Bootstrap, Tailwind, Material UI"
+    "AI และ Generative AI",
+    "LLM apps & prompt engineering, AI agents & workflow automation (n8n), Custom GPTs / Gemini Gems, chatbots (Dialogflow, LINE), Computer Vision (YOLO, PyTorch, TensorFlow), Deep Learning, NLP"
    ],
    [
-    "แบ็กเอนด์",
-    ".NET / .NET Core (C#, VB.NET), PHP (Laravel), Python (FastAPI/Flask), Node.js/Express, Java; REST & WCF Web Services, LINE LIFF/Messaging API"
+    "ข้อมูล GIS และ GeoAI",
+    "Python data stack (Jupyter), time-series forecasting (SARIMA), epidemiological modelling, BI dashboards (Power BI, Looker Studio), PostGIS, MapLibre GL, Leaflet, OGC API / STAC, Streamlit, climate data (CMIP6)"
    ],
    [
-    "AI / ข้อมูล",
-    "Computer Vision (YOLO, TensorFlow/PyTorch), Deep Learning, NLP, Data Science, SARIMA/Time-Series forecasting, Business Intelligence"
+    "Frontend และ 3D",
+    "TypeScript / JavaScript, React / Next.js, Angular, Vue / Nuxt, Tailwind CSS, Vite; Three.js, A-Frame, AR.js, Unity WebGL"
    ],
    [
-    "ฐานข้อมูล",
-    "MS SQL Server, MySQL, PostgreSQL, Oracle; MongoDB, CouchDB, ElasticSearch; Neo4j (graph); RabbitMQ; Redis"
+    "Backend และ API",
+    ".NET (C#, VB.NET), Node.js / Express, Python (FastAPI, Flask), PHP (Laravel), Java; REST, WebSockets (Socket.IO), LINE LIFF / Messaging API, payments, passkeys"
    ],
    [
-    "คลาวด์ / DevOps",
-    "Docker, Kubernetes, Kong API Gateway, NGINX, Portainer; Azure, AWS, GCP; CI/CD (Azure DevOps, GitHub Actions); VMware; Linux / Windows Server / macOS"
+    "ฐานข้อมูลและ BaaS",
+    "SQL Server, PostgreSQL, MySQL, Oracle, MongoDB, Redis, Elasticsearch, Neo4j, RabbitMQ; Supabase, Google Sheets / Apps Script backends"
    ],
    [
-    "โมบาย",
-    "Android (Java), iOS (Objective-C, Swift); Flutter/Dart, React Native, Ionic; Unity"
+    "คลาวด์ DevOps และความปลอดภัย",
+    "Docker, Kubernetes, Kong API Gateway, NGINX, Portainer; Azure, AWS, GCP, Vercel; CI/CD (GitHub Actions, Azure DevOps); Linux / Windows Server; DevSecOps, cyber-range & CTF platforms"
    ],
    [
-    "ธุรกิจ / อื่น ๆ",
-    "Agile & Waterfall, BA/SA, System & Platform Architecture, UI/UX, ERP (Odoo, ERPNext), IoT/RFID, MarTech, Adobe Creative Cloud, SME Coaching"
+    "Mobile IoT และโดรน",
+    "Android, iOS (Swift), Flutter, React Native, Ionic; Raspberry Pi, RFID; drone mapping & photogrammetry (MAVSDK, OpenSfM)"
+   ],
+   [
+    "ระบบธุรกิจและ Low-code",
+    "ERP (Odoo, ERPNext / Frappe), POS, Google Apps Script, AppSheet, n8n, MarTech"
+   ],
+   [
+    "การบริหารงานและกลยุทธ์",
+    "Agile / Scrum & Waterfall, project & program management, BA / SA, system & platform architecture, UI/UX, digital-transformation roadmaps, SME coaching"
    ]
   ]
  },
@@ -3523,6 +3501,30 @@ window.CVDATA = {
   "fact_status": {
    "en": "Open to advisory & collaboration",
    "th": "เปิดรับงานที่ปรึกษา"
+  },
+  "services_title": {
+   "en": "Hire me as…",
+   "th": "ร่วมงานกับผมในบทบาท…"
+  },
+  "services_sub": {
+   "en": "{{years}} years across code, research and business means one person can lead the technology, run the delivery and keep it tied to the business case. Pick the role you need — or combine them.",
+   "th": "ประสบการณ์กว่า {{years}} ปี ทั้งด้านโค้ด งานวิจัย และธุรกิจ ทำให้ผมนำได้ทั้งเทคโนโลยี การส่งมอบงาน และผูกทุกอย่างไว้กับเป้าหมายทางธุรกิจ เลือกบทบาทที่คุณต้องการ — หรือผสมกันก็ได้"
+  },
+  "services_steps": {
+   "en": "Listen & diagnose — goals, constraints, current systems | Roadmap — options, costs and a plan you can defend | Build & deliver — with your team, vendors and agencies | Hand over & train — documentation, training, support",
+   "th": "รับฟังและวินิจฉัย — เป้าหมาย ข้อจำกัด และระบบเดิม | วางแผนงาน — ทางเลือก งบประมาณ และแผนที่ชี้แจงได้ | สร้างและส่งมอบ — ร่วมกับทีม ผู้รับจ้าง และหน่วยงาน | ส่งต่อและฝึกอบรม — เอกสาร การอบรม และการดูแลต่อเนื่อง"
+  },
+  "availability_title": {
+   "en": "Availability",
+   "th": "ตารางว่าง"
+  },
+  "availability_sub": {
+   "en": "My live calendar shows only free / busy — pick an open slot and send me a message.",
+   "th": "ปฏิทินนี้แสดงเฉพาะช่วงว่าง / ไม่ว่าง — เลือกช่วงที่ว่างแล้วส่งข้อความหาผมได้เลย"
+  },
+  "calendar_url": {
+   "en": "https://calendar.google.com/calendar/embed?src=thirayu.m%40gmail.com&ctz=Asia%2FBangkok",
+   "th": "https://calendar.google.com/calendar/embed?src=thirayu.m%40gmail.com&ctz=Asia%2FBangkok"
   }
  },
  "stats": {
@@ -3805,103 +3807,204 @@ window.CVDATA = {
     "May–Jun 2026",
     "Chantawapi Co. / Thai Media Fund",
     "Media & AI literacy for early-childhood teachers",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [],
+    "SMART TEACHER SMART KIDS WITH AI (4 regions)"
+   ],
+   [
+    "9 Jan 2026",
+    "Tessaban 2 School (Wat Samorai), Nakhon Ratchasima",
+    "School board committee member (alumni representative) — honorary guest at the opening ceremony",
+    "Committee",
+    [
+     [
+      "Invitation letter",
+      "assets/docs/invitations/2026-01-school-board-childrens-day.pdf"
+     ]
+    ],
+    "National Children's Day 2026 — School Board Committee"
    ],
    [
     "10 Sep 2025",
     "Vongchavalitkul University",
     "Smart Public Health & Occupational Safety: Using Technology & AI Wisely",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [
+     [
+      "Invitation letter",
+      "assets/docs/invitations/2025-08-vu-smart-public-health.pdf"
+     ]
+    ],
+    "Student Readiness Program, Faculty of Public Health"
    ],
    [
     "6–10 Aug 2025",
     "Khonburi School, Nakhon Ratchasima PAO",
     "E-Sport skills training",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [
+     [
+      "Invitation letter",
+      "assets/docs/invitations/2025-07-khonburi-esport-jamboree.pdf"
+     ]
+    ],
+    "7th National Local Scout Jamboree — Life Skills: E-Sport"
    ],
    [
     "1 Apr 2025",
     "Nakhon Ratchasima Rajabhat University",
     "Job-hunting techniques & essential skills in the digital era",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [
+     [
+      "Invitation letter",
+      "assets/docs/invitations/2025-03-nrru-career-readiness.pdf"
+     ]
+    ],
+    "Career-readiness workshop (Digital Media program)"
    ],
    [
     "Jan 2024-Dec 2025",
     "TRUE Digital",
     "True Digital Community Builder 2024 - 2025",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [],
+    "True Community Builder 2024 - 2025"
    ],
    [
     "Oct 2023",
     "Suan Sunandha Rajabhat University",
     "Green Tourism for community-based tourism",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [],
+    "SME Restart"
    ],
    [
     "Oct 2022-Sep 2025",
     "Office of SMEs Promotion (OSMEP)",
     "AI for MSME",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [],
+    "AI for MSME"
    ],
    [
     "Nov 2022–Jan 2026",
     "Suan Sunandha Rajabhat University",
     "SME Business Development Services (BDS) Market",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [],
+    "BDS Market"
    ],
    [
     "Jan 2022–Jan 2026",
     "Suan Sunandha Rajabhat University",
     "Thai SME-GP",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [],
+    "Thai SME-GP"
    ],
    [
     "Jan 2022-Present",
     "ETDA",
     "ETDA Digital Citizen (EDC)",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [],
+    "ETDA DIGITAL CITIZEN (EDC)"
    ],
    [
     "Oct 2020-Present",
     "Department of Disease Control",
     "Artificial Intelligence for Automated Microscopic Helminth Screening",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [
+     [
+      "Field-test invitation 2019",
+      "assets/docs/invitations/2019-11-ddc-ai-helminth-field-test.pdf"
+     ],
+     [
+      "Speaker invitation 2020",
+      "assets/docs/invitations/2020-08-ddc-ai-helminth-workshop.pdf"
+     ],
+     [
+      "Speaker invitation 2022",
+      "assets/docs/invitations/2022-11-ddc-ai-helminth-workshop.pdf"
+     ]
+    ],
+    "Artificial Intelligence for Automated Microscopic Helminth Screening"
    ],
    [
     "17 Jan 2020",
     "Department of Health (Bureau of Elderly Health), MoPH",
     "Care Manager / Caregiver (70/420 hr) curriculum & local elderly-care volunteers",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [
+     [
+      "Invitation letter",
+      "assets/docs/invitations/2020-01-moph-long-term-care-workshop.pdf"
+     ]
+    ],
+    "Workshop — Long Term Care (3C) & Blockchain health records"
+   ],
+   [
+    "Jan 2020",
+    "Department of Disease Control (Bureau of General Communicable Diseases)",
+    "Delivered through KASIRA HOUSE — verified species identification for the national helminth survey",
+    "Consultant/Expert",
+    [],
+    "Expert verification — helminth stool examinations (Formalin-Ether Concentration Technique)"
    ],
    [
     "Jan 2019-Present",
     "Ministry of Social Development & Human Security",
     "OTOP Nawatwithi Community-Based Tourism (Nakhon Ratchasima and Buriram)",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [],
+    "OTOP Nawatwithi Community-Based Tourism (Nakhon Ratchasima and Buriram)"
    ],
    [
     "Oct 2018-Sep 2024",
     "Ministry of Public Health",
     "AI in healthcare",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [],
+    "AI in healthcare"
    ],
    [
     "29 Apr 2018",
     "COPHA / INTESDA",
     "Kunlom: a self-risk assessment for falling among the elderly",
-    "Featured Speaker"
+    "Featured Speaker",
+    [],
+    "4th Conference on Public Health in Asia (COPHA 2018)"
    ],
    [
     "1–3 Aug 2017",
     "INTESDA",
     "Health application development in real life",
-    "Plenary Speaker"
+    "Plenary Speaker",
+    [],
+    "4th Asian Symposium on Healthcare Without Borders"
    ],
    [
     "3–5 Nov 2016",
     "INTESDA",
     "SUTOVCCA application: a high-potential tool for screening liver fluke and cholangiocarcinoma",
-    "Selected Presenter"
+    "Selected Presenter",
+    [],
+    "3rd Asian Symposium on Healthcare Without Borders (HWB-ICT4HD 2016)"
+   ],
+   [
+    "23 Apr 2010",
+    "Computer Center, Khon Kaen University",
+    "UTP cabling installation & troubleshooting for university IT staff and students",
+    "Speaker/Trainer",
+    [
+     [
+      "Invitation letter",
+      "assets/docs/invitations/2010-03-kku-utp-workshop.pdf"
+     ]
+    ],
+    "Workshop — structured UTP cabling installation & troubleshooting"
    ]
   ],
   "th": [
@@ -3909,103 +4012,204 @@ window.CVDATA = {
     "May–Jun 2026",
     "บริษัท จันทวาปี จำกัด / กองทุนพัฒนาสื่อปลอดภัยและสร้างสรรค์",
     "การรู้เท่าทันสื่อและ AI สำหรับครูปฐมวัย",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [],
+    "โครงการอบรม SMART TEACHER SMART KIDS WITH AI (4 ภูมิภาค)"
+   ],
+   [
+    "9 Jan 2026",
+    "โรงเรียนเทศบาล 2 (วัดสมอราย) นครราชสีมา",
+    "กรรมการสถานศึกษาขั้นพื้นฐาน (ผู้แทนศิษย์เก่า) — ร่วมเป็นเกียรติในพิธีเปิดงาน",
+    "Committee",
+    [
+     [
+      "Invitation letter",
+      "assets/docs/invitations/2026-01-school-board-childrens-day.pdf"
+     ]
+    ],
+    "งานวันเด็กแห่งชาติ ประจำปี 2569 — คณะกรรมการสถานศึกษาขั้นพื้นฐาน"
    ],
    [
     "10 Sep 2025",
     "มหาวิทยาลัยวงษ์ชวลิตกุล",
     "Smart Public Health & Occupational Safety: ใช้เทคโนโลยีและ AI อย่างชาญฉลาด",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [
+     [
+      "Invitation letter",
+      "assets/docs/invitations/2025-08-vu-smart-public-health.pdf"
+     ]
+    ],
+    "โครงการเตรียมความพร้อมนักศึกษา คณะสาธารณสุขศาสตร์"
    ],
    [
     "6–10 Aug 2025",
     "โรงเรียนครบุรี อบจ.นครราชสีมา",
     "ถ่ายทอดทักษะกีฬา E-Sport",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [
+     [
+      "Invitation letter",
+      "assets/docs/invitations/2025-07-khonburi-esport-jamboree.pdf"
+     ]
+    ],
+    "งานชุมนุมลูกเสือท้องถิ่นแห่งชาติ ครั้งที่ 7 — ทักษะชีวิต E-Sport"
    ],
    [
     "1 Apr 2025",
     "มหาวิทยาลัยราชภัฏนครราชสีมา",
     "เทคนิคการหางานและทักษะที่จำเป็นในยุคดิจิทัล",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [
+     [
+      "Invitation letter",
+      "assets/docs/invitations/2025-03-nrru-career-readiness.pdf"
+     ]
+    ],
+    "โครงการอบรมเตรียมความพร้อมเพื่อการประกอบวิชาชีพ (สาขาเทคโนโลยีดิจิทัลมีเดีย)"
    ],
    [
     "Jan 2024-Dec 2025",
     "ทรู ดิจิทัล",
     "True Digital Community Builder 2024 - 2025",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [],
+    "True Digital Community Builder 2024 - 2025"
    ],
    [
     "Oct 2023",
     "มหาวิทยาลัยราชภัฏสวนสุนันทา",
     "การท่องเที่ยวสีเขียวโดยชุมชน",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [],
+    "SME Restart"
    ],
    [
     "Oct 2022-Sep 2025",
     "สำนักงานส่งเสริมวิสาหกิจขนาดกลางและขนาดย่อม (สสว.)",
     "อบรม AI สำหรับ MSME",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [],
+    "อบรม AI สำหรับ MSME"
    ],
    [
     "Nov 2022–Jan 2026",
     "มหาวิทยาลัยราชภัฏสวนสุนันทา",
     "ตลาดบริการพัฒนาธุรกิจ SME",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [],
+    "ตลาด BDS"
    ],
    [
     "Jan 2022–Jan 2026",
     "มหาวิทยาลัยราชภัฏสวนสุนันทา",
     "Thai SME-GP",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [],
+    "Thai SME-GP"
    ],
    [
     "Jan 2022-Present",
     "สพธอ. (ETDA)",
     "การสร้างความตระหนักรู้ในการใช้อินเทอร์เน็ต ETDA Digital Citizen (EDC)",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [],
+    "ETDA Digital Citizen (EDC)"
    ],
    [
     "Oct 2020-Present",
     "กรมควบคุมโรค",
     "AI สำหรับตรวจคัดกรองหนอนพยาธิด้วยกล้องจุลทรรศน์อัตโนมัติ",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [
+     [
+      "Field-test invitation 2019",
+      "assets/docs/invitations/2019-11-ddc-ai-helminth-field-test.pdf"
+     ],
+     [
+      "Speaker invitation 2020",
+      "assets/docs/invitations/2020-08-ddc-ai-helminth-workshop.pdf"
+     ],
+     [
+      "Speaker invitation 2022",
+      "assets/docs/invitations/2022-11-ddc-ai-helminth-workshop.pdf"
+     ]
+    ],
+    "AI สำหรับตรวจคัดกรองหนอนพยาธิด้วยกล้องจุลทรรศน์อัตโนมัติ"
    ],
    [
     "17 Jan 2020",
     "กรมอนามัย (สำนักอนามัยผู้สูงอายุ) กระทรวงสาธารณสุข",
     "แนวทางหลักสูตร Care Manager / Caregiver (70/420 ชม.) และอาสาสมัครบริบาลท้องถิ่น",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [
+     [
+      "Invitation letter",
+      "assets/docs/invitations/2020-01-moph-long-term-care-workshop.pdf"
+     ]
+    ],
+    "ประชุมเชิงปฏิบัติการ Long Term Care (3C) และบันทึกสุขภาพผ่าน Blockchain"
+   ],
+   [
+    "Jan 2020",
+    "กรมควบคุมโรค (กองโรคติดต่อทั่วไป)",
+    "ดำเนินการผ่านบริษัท กษิรา เฮาส์ — ตรวจยืนยันชนิดหนอนพยาธิสำหรับงานสำรวจระดับประเทศ",
+    "Consultant/Expert",
+    [],
+    "ผู้เชี่ยวชาญตรวจยืนยันชนิดหนอนพยาธิในอุจจาระ (Formalin-Ether Concentration Technique)"
    ],
    [
     "Jan 2019-Present",
     "กระทรวงการพัฒนาสังคมและความมั่นคงของมนุษย์",
     "OTOP นวัตวิถี พื้นที่จังหวัดนครราชสีมา และบุรีรัมย์",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [],
+    "OTOP นวัตวิถี พื้นที่จังหวัดนครราชสีมา และบุรีรัมย์"
    ],
    [
     "Oct 2018-Sep 2024",
     "กระทรวงสาธารณสุข",
     "AI ด้านสุขภาพ",
-    "Speaker/Trainer"
+    "Speaker/Trainer",
+    [],
+    "AI ด้านสุขภาพ"
    ],
    [
     "29 Apr 2018",
     "COPHA / INTESDA",
     "Kunlom: แอปประเมินความเสี่ยงการหกล้มด้วยตนเองในผู้สูงอายุ",
-    "Featured Speaker"
+    "Featured Speaker",
+    [],
+    "การประชุม COPHA 2018"
    ],
    [
     "1–3 Aug 2017",
     "INTESDA",
     "การพัฒนาแอปพลิเคชันสุขภาพในการใช้งานจริง",
-    "Plenary Speaker"
+    "Plenary Speaker",
+    [],
+    "4th Asian Symposium on Healthcare Without Borders"
    ],
    [
     "3–5 Nov 2016",
     "INTESDA",
     "แอป SUTOVCCA: เครื่องมือคัดกรองพยาธิใบไม้ตับและมะเร็งท่อน้ำดี",
-    "Selected Presenter"
+    "Selected Presenter",
+    [],
+    "HWB-ICT4HD 2016"
+   ],
+   [
+    "23 Apr 2010",
+    "ศูนย์คอมพิวเตอร์ มหาวิทยาลัยขอนแก่น",
+    "เทคนิคการติดตั้งและแก้ไขปัญหาสาย UTP สำหรับบุคลากรและนักศึกษา",
+    "Speaker/Trainer",
+    [
+     [
+      "Invitation letter",
+      "assets/docs/invitations/2010-03-kku-utp-workshop.pdf"
+     ]
+    ],
+    "อบรมเชิงปฏิบัติการ หลักสูตรเทคนิคการติดตั้งและแก้ไขปัญหาสาย UTP"
    ]
   ]
  },
@@ -4103,7 +4307,189 @@ window.CVDATA = {
    ]
   ]
  },
- "cert_count": 206,
+ "services": {
+  "en": [
+   [
+    "🧭",
+    "Fractional CTO / Technology Leader",
+    "Organisations and growing companies that need senior technical leadership — without a full-time hire.",
+    [
+     "Technology strategy and a roadmap the board can follow",
+     "Architecture and platform decisions — cloud, microservices, data, security",
+     "Engineering standards, CI/CD and DevSecOps for your team or vendors",
+     "Technical due diligence and vendor selection"
+    ],
+    [
+     "Technical partner to PEZZ AG, Switzerland, since 2009 — legacy systems moved to cloud SaaS and iOS/Android at ~99.9% uptime",
+     "Designed the AI microservices platform (Kong API Gateway, Docker/NVIDIA) for the Department of Disease Control",
+     "Built a cyber range and war-game platform for a national security organisation"
+    ],
+    [
+     "Strategy",
+     "Architecture",
+     "DevSecOps",
+     "Cloud"
+    ]
+   ],
+   [
+    "🧠",
+    "Technology & AI Consultant",
+    "Teams that want AI, data or GeoAI working in production — not just in a demo.",
+    [
+     "AI opportunity assessment and a proof of concept on your data",
+     "Computer-vision, LLM and chatbot solutions built to run in production",
+     "Data, dashboard and GIS / GeoAI platforms",
+     "Security review and hands-on cyber exercises"
+    ],
+    [
+     "AI-Snaily: real-time YOLO detection at 98.7% accuracy — published in Scientific Reports (Nature portfolio)",
+     "AI-Helminths and AI-Malaria diagnostic tools for the Department of Disease Control and NECTEC",
+     "OV-GeoAI: disease bio-surveillance and forecasting across Thailand, down to sub-district level"
+    ],
+    [
+     "Computer Vision",
+     "LLM",
+     "GeoAI",
+     "Cybersecurity"
+    ]
+   ],
+   [
+    "📋",
+    "Project / Program Manager",
+    "Multi-stakeholder delivery — government agencies, hospitals, universities and their vendors.",
+    [
+     "Scope, plan, budget and a clear definition of done",
+     "Agile delivery that keeps agencies, vendors and users aligned",
+     "UAT, rollout and training for real users",
+     "Executive reporting on progress, risks and outcomes"
+    ],
+    [
+     "Directed national-scale AI healthcare platforms across provinces with NECTEC and the Ministry of Public Health",
+     "Led KH-RMS hospital and KH-School platform delivery",
+     "Project Manager at Cimatt Business Group; Special Project Lead at Nakhon Ratchasima Rajabhat University (2011–2019)"
+    ],
+    [
+     "Agile",
+     "Stakeholders",
+     "UAT",
+     "Rollout"
+    ]
+   ],
+   [
+    "📈",
+    "Business & Digital Transformation Consultant",
+    "SMEs, community enterprises and organisations taking their business digital.",
+    [
+     "Business diagnosis and a digital roadmap",
+     "Product, brand and packaging development",
+     "Standards and market access (GAP / GHP / GMP)",
+     "Digital marketing, e-commerce and AI skills for your team"
+    ],
+    [
+     "MBA and certified SME Coach (OSMEP)",
+     "Consultant in Thai SME-GP, BDS and AI for MSME programmes",
+     "Product development for silk, dairy, coffee and herbal brands; GAP/GHP/GMP for Pak Chong custard apple"
+    ],
+    [
+     "MBA",
+     "SME Coach",
+     "E-commerce",
+     "Branding"
+    ]
+   ]
+  ],
+  "th": [
+   [
+    "🧭",
+    "CTO แบบพาร์ทไทม์ / ผู้นำด้านเทคโนโลยี",
+    "องค์กรและบริษัทที่กำลังเติบโต ที่ต้องการผู้นำด้านเทคนิคระดับอาวุโส โดยไม่ต้องจ้างประจำเต็มเวลา",
+    [
+     "กลยุทธ์เทคโนโลยีและโรดแมปที่ผู้บริหารติดตามได้",
+     "ตัดสินใจด้านสถาปัตยกรรมและแพลตฟอร์ม — คลาวด์ ไมโครเซอร์วิส ข้อมูล และความปลอดภัย",
+     "มาตรฐานงานวิศวกรรม CI/CD และ DevSecOps สำหรับทีมหรือผู้รับจ้าง",
+     "ตรวจสอบความพร้อมทางเทคนิคและคัดเลือกผู้ให้บริการ"
+    ],
+    [
+     "พันธมิตรด้านเทคนิคของ PEZZ AG สวิตเซอร์แลนด์ ตั้งแต่ปี 2009 — ย้ายระบบเดิมสู่คลาวด์ SaaS และ iOS/Android ด้วยความเสถียรราว 99.9%",
+     "ออกแบบแพลตฟอร์ม AI แบบไมโครเซอร์วิส (Kong API Gateway, Docker/NVIDIA) ให้กรมควบคุมโรค",
+     "พัฒนาแพลตฟอร์ม Cyber Range และ War-Game ให้หน่วยงานด้านความมั่นคง"
+    ],
+    [
+     "Strategy",
+     "Architecture",
+     "DevSecOps",
+     "Cloud"
+    ]
+   ],
+   [
+    "🧠",
+    "ที่ปรึกษาด้านเทคโนโลยีและ AI",
+    "ทีมที่ต้องการให้ AI ข้อมูล หรือ GeoAI ใช้งานได้จริงในระบบ — ไม่ใช่แค่เดโม",
+    [
+     "ประเมินโอกาสการใช้ AI และทำต้นแบบบนข้อมูลจริงของคุณ",
+     "โซลูชัน Computer Vision, LLM และแชตบอต ที่พร้อมใช้งานจริง",
+     "แพลตฟอร์มข้อมูล แดชบอร์ด และ GIS / GeoAI",
+     "ทบทวนความปลอดภัยและฝึกซ้อมไซเบอร์ภาคปฏิบัติ"
+    ],
+    [
+     "AI-Snaily: ตรวจจับด้วย YOLO แบบเรียลไทม์ แม่นยำ 98.7% — ตีพิมพ์ใน Scientific Reports (เครือ Nature)",
+     "เครื่องมือวินิจฉัย AI-Helminths และ AI-Malaria ให้กรมควบคุมโรคและ NECTEC",
+     "OV-GeoAI: ระบบเฝ้าระวังและพยากรณ์โรคทั่วประเทศ ละเอียดถึงระดับตำบล"
+    ],
+    [
+     "Computer Vision",
+     "LLM",
+     "GeoAI",
+     "Cybersecurity"
+    ]
+   ],
+   [
+    "📋",
+    "ผู้จัดการโครงการ / โปรแกรม",
+    "งานที่มีผู้เกี่ยวข้องหลายฝ่าย — หน่วยงานรัฐ โรงพยาบาล มหาวิทยาลัย และผู้รับจ้าง",
+    [
+     "กำหนดขอบเขต แผนงาน งบประมาณ และเกณฑ์ส่งมอบที่ชัดเจน",
+     "บริหารงานแบบ Agile ให้หน่วยงาน ผู้รับจ้าง และผู้ใช้เดินไปทางเดียวกัน",
+     "ทดสอบรับงาน (UAT) นำระบบขึ้นใช้งาน และอบรมผู้ใช้จริง",
+     "รายงานผู้บริหารเรื่องความคืบหน้า ความเสี่ยง และผลลัพธ์"
+    ],
+    [
+     "นำโครงการแพลตฟอร์ม AI สาธารณสุขระดับประเทศหลายจังหวัด ร่วมกับ NECTEC และกระทรวงสาธารณสุข",
+     "นำทีมส่งมอบระบบ KH-RMS (โรงพยาบาล) และ KH-School",
+     "ผู้จัดการโครงการ บริษัท ไซแมท บิสซิเนส กรุ๊ป และหัวหน้าโครงการพิเศษ มรภ.นครราชสีมา (2011–2019)"
+    ],
+    [
+     "Agile",
+     "Stakeholders",
+     "UAT",
+     "Rollout"
+    ]
+   ],
+   [
+    "📈",
+    "ที่ปรึกษาธุรกิจและการเปลี่ยนผ่านดิจิทัล",
+    "SME วิสาหกิจชุมชน และองค์กรที่กำลังพาธุรกิจสู่ดิจิทัล",
+    [
+     "วินิจฉัยธุรกิจและวางโรดแมปดิจิทัล",
+     "พัฒนาผลิตภัณฑ์ แบรนด์ และบรรจุภัณฑ์",
+     "มาตรฐานและการเข้าถึงตลาด (GAP / GHP / GMP)",
+     "การตลาดดิจิทัล อีคอมเมิร์ซ และทักษะ AI สำหรับทีมงาน"
+    ],
+    [
+     "MBA และโค้ช SME ที่ได้รับการรับรองจาก สสว.",
+     "ที่ปรึกษาในโครงการ Thai SME-GP, BDS และ AI for MSME",
+     "พัฒนาผลิตภัณฑ์ผ้าไหม นม กาแฟ และสมุนไพร และยื่นมาตรฐาน GAP/GHP/GMP น้อยหน่าเพชรปากช่อง"
+    ],
+    [
+     "MBA",
+     "SME Coach",
+     "E-commerce",
+     "Branding"
+    ]
+   ]
+  ]
+ },
+ "cert_count": 208,
  "featured_pub": [
   "Journal",
   "Jenwithee T, Meererksom T, Limpanont Y, Sripa B, Laha T, Suwannatrai AT. (2026). Automated real-time surveillance of Bithynia snails using a comparative YOLO based approach for liver fluke host detection. Scientific Reports, 16, 14886.",

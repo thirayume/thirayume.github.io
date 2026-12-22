@@ -475,3 +475,54 @@ html.story-rm .story__stick{position:relative;height:auto}
 html.story-rm .moment{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.dive-pill .dot{animation:none}}
 @media (max-width:1399px){.dive-hud{display:none}}       /* only where there is a free gutter beside the content */
+
+/* invitation letters attached to speaking rows */
+.docrow .docs{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.docpill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;font-size:12px;font-weight:500;color:var(--accent2);
+  border:1px solid var(--line-strong);background:rgba(133,206,209,.07);transition:.2s}
+.docpill svg{width:14px;height:14px}
+.docpill:hover{color:var(--on-accent);background:var(--aq-aqua);border-color:transparent}
+html[data-theme="light"] .docpill{color:var(--accent)}
+
+/* ---------- SERVICES · hire me as… ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+@media (max-width:820px){.svc-grid{grid-template-columns:1fr}}
+.svc{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.6vw,32px);overflow:hidden}
+.svc__top{display:flex;align-items:center;gap:14px}
+.svc__ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;border:1px solid var(--line-strong);
+  background:radial-gradient(circle at 30% 25%,rgba(184,242,245,.35),rgba(133,206,209,.06) 70%)}
+.svc__role{font-size:clamp(20px,1.9vw,25px);font-weight:600;letter-spacing:var(--track-disp);line-height:1.15;margin:0}
+.svc__for{color:var(--soft);font-size:15px;margin:0}
+.svc__for b{color:var(--accent);font-weight:600;margin-right:4px}
+.svc__lbl{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:4px}
+html[lang="th"] .svc__lbl{letter-spacing:.04em;font-size:12.5px}
+.svc__get,.svc__proof{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14.5px}
+.svc__get li{position:relative;padding-left:16px;color:var(--ink)}
+.svc__get li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--aq-aqua);box-shadow:0 0 8px var(--aq-aqua)}
+.svc__proof li{display:flex;gap:9px;color:var(--soft);font-size:14px}
+.svc__proof svg{flex:none;width:16px;height:16px;margin-top:2px;color:var(--accent)}
+.svc__foot{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;border-top:1px solid var(--line)}
+.svc__tags{display:flex;flex-wrap:wrap;gap:6px}
+.svc__tags span{font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.svc__cta{font-size:14px;font-weight:600;color:var(--accent);white-space:nowrap}
+.svc__cta span{display:inline-block;transition:transform .25s var(--ease)}
+.svc__cta:hover span{transform:translateX(4px)}
+.svc-how{margin-top:clamp(28px,4vw,44px)}
+.svc-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+@media (max-width:900px){.svc-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.svc-steps{grid-template-columns:1fr}}
+.svc-steps li{position:relative;display:flex;flex-direction:column;gap:4px;padding:16px 16px 16px 18px;border-radius:var(--r-sm);border:1px solid var(--line);background:rgba(133,206,209,.04)}
+.svc-steps .n{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.08em}
+.svc-steps b{font-weight:600;font-size:15.5px}
+.svc-steps li span:last-child:not(.n){color:var(--mut);font-size:13.5px}
+
+/* ---------- AVAILABILITY (Google Calendar, free/busy only) ---------- */
+.avail{margin-top:clamp(20px,3vw,32px);padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:14px}
+.avail__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.avail__sub{color:var(--soft);font-size:14.5px;margin:6px 0 0;max-width:60ch}
+.avail__frame{position:relative;border-radius:var(--r-sm);overflow:hidden;background:#fff;border:1px solid var(--line-strong);height:clamp(420px,58vh,620px)}
+.avail__frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* Google's embed has no dark theme: dim it in dark mode so it sits in the page */
+html:not([data-theme="light"]) .avail__frame iframe{filter:invert(.9) hue-rotate(180deg) saturate(.85)}
+html:not([data-theme="light"]) .avail__frame{background:#161a1c}
+.avail__open{align-self:flex-end;font-size:13px;color:var(--accent)}

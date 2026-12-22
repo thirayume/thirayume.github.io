@@ -90,7 +90,7 @@ data = {
   "education":   [{"degree": bil(r,"Degree"), "org": bil(r,"Institution"), "year": clean(r.get("Year")), "detail": bil(r,"Detail")} for r in pick("Education")],
   "experience":  [{"title": bil(r,"Title"), "org": bil(r,"Org"), "period": clean(r.get("Period")), "bullets": {"en": bullets(r.get("Bullets_EN")), "th": bullets(r.get("Bullets_TH")) or bullets(r.get("Bullets_EN"))}} for r in pick("Experience")],
   "consulting":  [{"role": bil(r,"Role"), "client": clean(r.get("Client_Program")), "topic": bil(r,"Topic"), "period": clean(r.get("Period")), "note": clean(r.get("Note"))} for r in pick("Consulting_Advisory")],
-  "speaking":    [{"date": clean(r.get("Date")), "event": bil(r,"Event"), "org": bil(r,"Organizer"), "topic": bil(r,"Topic"), "location": clean(r.get("Location")), "role": clean(r.get("Role")), "status": clean(r.get("Status"))} for r in pick("Speaking")],
+  "speaking":    [{"date": clean(r.get("Date")), "event": bil(r,"Event"), "org": bil(r,"Organizer"), "topic": bil(r,"Topic"), "location": clean(r.get("Location")), "role": clean(r.get("Role")), "status": clean(r.get("Status")), "docs": links(r.get("Docs"))} for r in pick("Speaking")],
   "topics":      [bil(r,"Topic") for r in pick("Speaking_Topics")],
   "gov":         [bil(r,"Name") for r in pick("Government_Clients")],
   "publications":[{"type": clean(r.get("Type")), "citation": clean(r.get("Citation")), "year": clean(r.get("Year")), "link": clean(r.get("Link")), "featured": clean(r.get("Featured"))} for r in pick("Publications")],
@@ -104,19 +104,18 @@ data = {
   "gallery": ([{"file": clean(r.get("File")), "category": clean(r.get("Category")),
                "useIn": clean(r.get("UseIn")) or "Web", "title": bil(r,"Title"), "caption": bil(r,"Caption")}
               for r in pick("Gallery")] if "Gallery" in wb.sheetnames else []),
-  "documents": ([{"date": clean(r.get("Date")), "type": clean(r.get("Type")),
-                 "org": clean(r.get("Organizer")), "topic": clean(r.get("Topic / Role"))}
-                for r in rows("Documents") if str(r.get("Publish","")).strip().upper() == "Y"]
-                if "Documents" in wb.sheetnames else []),
 }
-# sort invitation documents + speaking: most recent first, undated last
-data["documents"].sort(key=lambda d: datekey(d.get("date","")), reverse=True)
+# speaking (invitation letters are attached to each engagement as "docs"): most recent first, undated last
 data["speaking"].sort(key=lambda s: datekey(s.get("date","")), reverse=True)
 
 # ---- web-content sheets (Site / Stats / Expertise) ----
 site = content.site()
 stats = [{"num":clean(r.get("Number")),"label":bil(r,"Label")} for r in pick("Stats")] if "Stats" in wb.sheetnames else []
 expertise = [{"icon":clean(r.get("Icon")),"title":bil(r,"Title"),"desc":bil(r,"Desc"),"tags":clean(r.get("Tags"))} for r in pick("Expertise")] if "Expertise" in wb.sheetnames else []
+services = [{"icon":clean(r.get("Icon")),"role":bil(r,"Role"),"for":bil(r,"For"),
+             "deliver":{"en":bullets(r.get("Bullets_Deliver_EN")),"th":bullets(r.get("Bullets_Deliver_TH")) or bullets(r.get("Bullets_Deliver_EN"))},
+             "proof":{"en":bullets(r.get("Bullets_Proof_EN")),"th":bullets(r.get("Bullets_Proof_TH")) or bullets(r.get("Bullets_Proof_EN"))},
+             "tags":[t.strip() for t in clean(r.get("Tags")).split(",") if t.strip()]} for r in pick("Services")] if "Services" in wb.sheetnames else []
 hubs = [{"name":bil(r,"Name"),"url":clean(r.get("URL")),"desc":bil(r,"Desc"),"status":(clean(r.get("Status")) or "live").lower(),
          "icon":clean(r.get("Icon")),"links":links(r.get("Link"))} for r in pick("Hubs")] if "Hubs" in wb.sheetnames else []
 FACT_LABELS = {"education":{"en":"Education","th":"การศึกษา"},"based":{"en":"Based in","th":"ฐานที่ตั้ง"},
@@ -150,7 +149,6 @@ pf = {
   "gallery": [{"file": "assets/" + g["file"], "thumb": "assets/" + thumbpath(g["file"]), "category": g["category"],
                "title": g["title"], "caption": g["caption"]}
               for g in data["gallery"] if g["useIn"] in ("Web", "Both") and g["file"]],
-  "documents": data["documents"],
   "publications": [[p["type"], p["citation"], p["year"], p["link"]] for p in data["publications"]],
   "education": {lang: [[e["degree"][lang], e["org"][lang], e["year"]] for e in data["education"]] for lang in ("en","th")},
   "certifications": {lang: [c["name"][lang] + ((" [" + c["ref"] + "]") if c["ref"] else "") for c in data["certifications"]] for lang in ("en","th")},
@@ -159,13 +157,14 @@ pf = {
   "stats": {lang: [[s["num"], s["label"][lang]] for s in stats] for lang in ("en","th")},
   "expertise": {lang: [[e["icon"], e["title"][lang], e["desc"][lang], [t.strip() for t in e["tags"].split(",") if t.strip()]] for e in expertise] for lang in ("en","th")},
   "consulting": {lang: [[c["role"][lang], c["client"], c["topic"][lang], c["period"]] for c in data["consulting"]] for lang in ("en","th")},
-  "speaking": {lang: [[s["date"], s["org"][lang], (s["topic"][lang] or s["event"][lang]), s["role"]] for s in data["speaking"]] for lang in ("en","th")},
+  "speaking": {lang: [[s["date"], s["org"][lang], (s["topic"][lang] or s["event"][lang]), s["role"], s["docs"], s["event"][lang]] for s in data["speaking"]] for lang in ("en","th")},
   "facts": {lang: [[FACT_LABELS["education"][lang], sget("fact_education",lang)],
                    [FACT_LABELS["based"][lang], data["profile"]["location"][lang]],
                    [FACT_LABELS["focus"][lang], sget("fact_focus",lang)],
                    [FACT_LABELS["languages"][lang], data["profile"]["languages"][lang]],
                    [FACT_LABELS["status"][lang], sget("fact_status",lang)]] for lang in ("en","th")},
   "hubs": {lang: [[h["icon"], h["name"][lang], h["desc"][lang], h["url"], h["status"], h["links"]] for h in hubs] for lang in ("en","th")},
+  "services": {lang: [[v["icon"], v["role"][lang], v["for"][lang], v["deliver"][lang], v["proof"][lang], v["tags"]] for v in services] for lang in ("en","th")},
   "cert_count": len(content.cert_library()),
   "featured_pub": next(([p["type"],p["citation"],p["year"],p["link"]] for p in data["publications"] if p.get("featured")=="Y"), None),
   "profile": {**data["profile"], "photo": data["profile"]["photo"].removeprefix("portfolio/")},

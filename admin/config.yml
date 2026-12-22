@@ -303,6 +303,84 @@ collections:
         label: TH
         widget: string
         required: false
+    - name: services_title
+      label: services title
+      widget: object
+      required: false
+      fields:
+      - name: en
+        label: EN
+        widget: string
+        required: false
+      - name: th
+        label: TH
+        widget: string
+        required: false
+    - name: services_sub
+      label: services sub
+      widget: object
+      required: false
+      fields:
+      - name: en
+        label: EN
+        widget: text
+        required: false
+      - name: th
+        label: TH
+        widget: text
+        required: false
+    - name: services_steps
+      label: services steps
+      widget: object
+      required: false
+      fields:
+      - name: en
+        label: EN
+        widget: text
+        required: false
+      - name: th
+        label: TH
+        widget: text
+        required: false
+    - name: availability_title
+      label: availability title
+      widget: object
+      required: false
+      fields:
+      - name: en
+        label: EN
+        widget: string
+        required: false
+      - name: th
+        label: TH
+        widget: string
+        required: false
+    - name: availability_sub
+      label: availability sub
+      widget: object
+      required: false
+      fields:
+      - name: en
+        label: EN
+        widget: text
+        required: false
+      - name: th
+        label: TH
+        widget: text
+        required: false
+    - name: calendar_url
+      label: calendar url
+      widget: object
+      required: false
+      fields:
+      - name: en
+        label: EN
+        widget: string
+        required: false
+      - name: th
+        label: TH
+        widget: string
+        required: false
 - name: projects
   label: Projects
   folder: content/projects
@@ -521,6 +599,18 @@ collections:
     label: Status
     required: false
     widget: string
+  - name: docs
+    label: Invitation letters (label + file, e.g. assets/docs/invitations/x.pdf) — redact phone numbers first
+    required: false
+    widget: list
+    fields:
+    - name: label
+      label: Label
+      widget: string
+      required: false
+    - name: url
+      label: URL
+      widget: string
   sortable_fields:
     fields:
     - order
@@ -981,6 +1071,77 @@ collections:
       direction: ascending
   editor:
     preview: false
+- name: services
+  label: Services (hire me as…)
+  folder: content/services
+  extension: md
+  format: frontmatter
+  create: true
+  slug: '{{slug}}'
+  identifier_field: icon
+  summary: '{{icon}} {{role_en}}'
+  fields:
+  - name: order
+    label: Order (smaller = first)
+    required: false
+    widget: number
+    value_type: float
+    hint: เลขน้อยแสดงก่อน ใช้ทศนิยมได้ เช่น 0.5
+  - name: include
+    label: Show
+    required: false
+    widget: boolean
+    default: true
+    hint: ปิดเพื่อซ่อนรายการนี้ (Hide when off)
+  - name: icon
+    label: Icon (emoji)
+    required: true
+    widget: string
+  - name: role_en
+    label: Role EN
+    required: false
+    widget: string
+  - name: role_th
+    label: Role TH
+    required: false
+    widget: string
+  - name: for_en
+    label: Who it is for (EN)
+    required: false
+    widget: text
+  - name: for_th
+    label: Who it is for (TH)
+    required: false
+    widget: text
+  - name: bullets_deliver_en
+    label: What you get (EN)
+    required: false
+    widget: list
+  - name: bullets_deliver_th
+    label: What you get (TH)
+    required: false
+    widget: list
+  - name: bullets_proof_en
+    label: Proof — real work (EN)
+    required: false
+    widget: list
+  - name: bullets_proof_th
+    label: Proof — real work (TH)
+    required: false
+    widget: list
+  - name: tags
+    label: Tags
+    required: false
+    widget: list
+  sortable_fields:
+    fields:
+    - order
+    - icon
+    default:
+      field: order
+      direction: ascending
+  editor:
+    preview: false
 - name: gallery
   label: Gallery
   folder: content/gallery
@@ -1048,48 +1209,6 @@ collections:
   media_folder: /assets/gallery
   public_folder: gallery
   thumbnail: file
-  editor:
-    preview: false
-- name: documents
-  label: Invitation letters (public list)
-  folder: content/documents
-  extension: md
-  format: frontmatter
-  create: true
-  slug: '{{slug}}'
-  identifier_field: organizer
-  summary: '{{date}} — {{organizer}}'
-  fields:
-  - name: order
-    label: Order (smaller = first)
-    required: false
-    widget: number
-    value_type: float
-    hint: เลขน้อยแสดงก่อน ใช้ทศนิยมได้ เช่น 0.5
-  - name: type
-    label: Type
-    required: false
-    widget: string
-  - name: date
-    label: Date
-    required: false
-    widget: string
-  - name: organizer
-    label: Organizer
-    required: true
-    widget: string
-  - name: topic_role
-    label: Topic / Role
-    required: false
-    widget: string
-  sortable_fields:
-    fields:
-    - order
-    - date
-    - organizer
-    default:
-      field: order
-      direction: ascending
   editor:
     preview: false
 - name: stats

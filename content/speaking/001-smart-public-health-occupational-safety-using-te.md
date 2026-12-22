@@ -11,4 +11,7 @@ topic_th: 'Smart Public Health & Occupational Safety: ใช้เทคโน�
 location: Nakhon Ratchasima
 role: Speaker/Trainer
 status: Confirmed
+docs:
+- label: 'Invitation letter'
+  url: assets/docs/invitations/2025-08-vu-smart-public-health.pdf
 ---

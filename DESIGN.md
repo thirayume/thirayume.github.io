@@ -59,9 +59,16 @@ Motion is slow and physical (springs, ripples, drift), never bouncy.
 - All animation pauses when the tab is hidden. Sound is off by default (`localStorage["aq-sound"]`) and no AudioContext is created before a gesture.
 
 ## The Deep Dive (portfolio scroll story — `assets/aqua/story.js`)
-The profile is one continuous dive: **Surface** (hero) → **00 Diving in** (the About paragraph lights up word by word, pinned) →
-**01 Journey** (three eras: Foundations 2004–09 · Teaching & Building 2010–17 · Research & AI 2018–now; pinned era panel beside a
-scrolling list of moments) → expertise ribbon → detailed sections → **Back to surface** at Contact.
+The page is written for someone deciding whether to hire him (as fractional CTO, technology & AI consultant, project /
+program manager or business & digital-transformation consultant). It is one continuous dive: **Surface** (hero) →
+**00 Diving in** (the About paragraph lights up word by word, pinned) → **01 Hire me as…** (four role cards from
+`content/services/*.md`, each with what you get and proof from real work, plus a 4-step "how an engagement runs" strip) →
+**Projects & Systems** (+ "Work in pictures": system/field photos only — certificates live on `certificates.html`) →
+**Journey** (three eras: Foundations 2004–09 · Teaching & Building 2010–17 · Research & AI 2018–now; pinned era panel beside a
+scrolling list of moments) → expertise ribbon → about / stack / work / research (speaking rows open their invitation
+letters) → hubs → team → **Back to surface** at Contact, which carries the free/busy Google Calendar embed.
+Nav: Services · Projects · Journey · Research · Hubs · Contact. Chapter ids live in `story.js` (`CH`, `BIG`) and the 3D camera
+stops in `hero3d.js` (`ids`, `preset`) — keep both in page order when sections move.
 - Built only from CV data (timeline, education, honors, featured publication, gallery). The three era headlines are the only
   hand-written copy, and they summarise those same facts — keep them in sync when the CV changes.
 - Era art is hand-drawn SVG (strata + code bracket · ripples from a drop · neural net scanning an egg-cell), drawn by scroll via

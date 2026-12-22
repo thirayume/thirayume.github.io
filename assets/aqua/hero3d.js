@@ -283,11 +283,12 @@ function measure() {
     const px = Math.min(W - 120, r.left + r.width * (W < 821 ? .84 : .86)), py = r.top + sy + r.height * (W < 821 ? .1 : .14);
     heroKey = { sx: px / W * 2 - 1, sy: -(py / H * 2 - 1) };
   }
-  const ids = ["hero", "story", "journey", "about", "projects", "hubs", "contact"];
+  const ids = ["hero", "story", "services", "projects", "journey", "about", "hubs", "contact"];
   const M = W < 821 ? 2.1 : 1;
   const preset = {
     hero: { sx: heroKey.sx, sy: heroKey.sy, d: 10 * (W < 821 ? 1.9 : 1), az: 0, el: 0 },
     story: { sx: .74, sy: -.42, d: 14 * M, az: .5, el: .12 },        // drifts down-right behind the manifesto
+    services: { sx: .86, sy: .58, d: 13 * M, az: 1.1, el: .2 },        // rises to the upper-right margin beside the role cards
     journey: { sx: .97, sy: -.92, d: 21 * M, az: -.7, el: -.1 },     // sinks far down-right (small) so the era art reads clearly
     about: { sx: .80, sy: .56, d: 11.5 * M, az: .8, el: .22 },
     projects: { sx: .84, sy: -.52, d: 12 * M, az: -.9, el: -.15 },

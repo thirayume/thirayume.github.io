@@ -11,4 +11,7 @@ topic_th: ถ่ายทอดทักษะกีฬา E-Sport
 location: Nakhon Ratchasima
 role: Speaker/Trainer
 status: Confirmed
+docs:
+- label: 'Invitation letter'
+  url: assets/docs/invitations/2025-07-khonburi-esport-jamboree.pdf
 ---

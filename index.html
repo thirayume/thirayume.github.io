@@ -43,9 +43,9 @@
   <div class="aq-wrap"><div class="aq-topbar__in aq-glass">
     <a class="aq-brand" href="#top" aria-label="THIRAYUME — top"><i class="aq-dot"></i>THIRAYUME</a>
     <nav class="aq-nav" id="nav" aria-label="Main">
-      <a href="#about" data-i18n="nav.about"></a>
-      <a href="#work" data-i18n="nav.work"></a>
+      <a href="#services" data-i18n="nav.services"></a>
       <a href="#projects" data-i18n="nav.projects"></a>
+      <a href="#journey" data-i18n="nav.journey"></a>
       <a href="#research" data-i18n="nav.research"></a>
       <a href="#hubs" data-i18n="nav.hubs"></a>
       <a href="#contact" data-i18n="nav.contact"></a>
@@ -137,6 +137,38 @@
   </div>
 </section>
 
+<!-- SERVICES · chapter 01: hire me as… (content/services/*.md + site.md services_*) -->
+<section class="services" id="services">
+  <div class="aq-wrap">
+    <div class="sec-head reveal">
+      <div class="chap-tag"><span class="num">01</span><span data-i18n="svc.eyebrow"></span></div>
+      <h2 class="aq-h2" data-i18n="services.title"></h2>
+      <p class="aq-lead" data-i18n="services.sub"></p>
+    </div>
+    <div class="svc-grid" id="svc-grid"></div>
+    <div class="svc-how reveal"><div class="aq-eyebrow" data-i18n="svc.how"></div><ol class="svc-steps" id="svc-steps"></ol></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="aq-wrap">
+    <div class="sec-head reveal">
+      <div class="aq-eyebrow" data-i18n="proj.eyebrow"></div>
+      <h2 class="aq-h2" data-i18n="proj.title"></h2>
+      <p class="aq-lead" data-i18n="proj.sub"></p>
+    </div>
+    <div class="gfilters reveal" id="pfilters"></div>
+    <div class="grid cards3" id="project-cards"></div>
+    <div class="gpager" id="project-pager"></div>
+    <h3 class="subh reveal" data-i18n="gal.title"></h3>
+    <p class="aq-lead reveal" style="margin-bottom:6px" data-i18n="gal.sub"></p>
+    <div class="gfilters reveal" id="gfilters"></div>
+    <div class="ggrid" id="ggrid"></div>
+    <div class="gpager" id="gpager"></div>
+  </div>
+</section>
+
 <!-- JOURNEY · three eras built from timeline + education + honors (story.js) -->
 <section class="journey" id="journey">
   <div class="aq-wrap">
@@ -205,32 +237,6 @@
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="aq-wrap">
-    <div class="sec-head reveal">
-      <div class="aq-eyebrow" data-i18n="proj.eyebrow"></div>
-      <h2 class="aq-h2" data-i18n="proj.title"></h2>
-      <p class="aq-lead" data-i18n="proj.sub"></p>
-    </div>
-    <div class="gfilters reveal" id="pfilters"></div>
-    <div class="grid cards3" id="project-cards"></div>
-    <div class="gpager" id="project-pager"></div>
-  </div>
-</section>
-
-<!-- KNOWLEDGE HUBS (content/hubs/*.md via /admin) -->
-<section id="hubs">
-  <div class="aq-wrap">
-    <div class="sec-head reveal">
-      <div class="aq-eyebrow" data-i18n="hubs.eyebrow"></div>
-      <h2 class="aq-h2" data-i18n="hubs.title"></h2>
-      <p class="aq-lead" data-i18n="hubs.sub"></p>
-    </div>
-    <div class="hubs reveal" id="hub-list"></div>
-  </div>
-</section>
-
 <!-- RESEARCH: publications · honors · speaking -->
 <section id="research">
   <div class="aq-wrap">
@@ -262,7 +268,6 @@
         <div class="aq-glass panel reveal"><div class="aq-eyebrow" data-i18n="spk.engagements"></div><div id="speaking-list"></div></div>
         <div>
           <div class="aq-glass panel reveal"><div class="aq-eyebrow" data-i18n="spk.topics"></div><ul class="topiclist" id="topics"></ul></div>
-          <div class="aq-glass panel reveal" style="margin-top:20px"><div class="aq-eyebrow" id="docs-h" data-i18n="spk.docs"></div><div id="doclist"></div></div>
         </div>
       </div>
       <h3 class="subh reveal" data-i18n="spk.lead"></h3>
@@ -271,17 +276,15 @@
   </div>
 </section>
 
-<!-- GALLERY -->
-<section id="gallery">
+<!-- KNOWLEDGE HUBS (content/hubs/*.md via /admin) -->
+<section id="hubs">
   <div class="aq-wrap">
     <div class="sec-head reveal">
-      <div class="aq-eyebrow" data-i18n="gal.eyebrow"></div>
-      <h2 class="aq-h2" data-i18n="gal.title"></h2>
-      <p class="aq-lead" data-i18n="gal.sub"></p>
+      <div class="aq-eyebrow" data-i18n="hubs.eyebrow"></div>
+      <h2 class="aq-h2" data-i18n="hubs.title"></h2>
+      <p class="aq-lead" data-i18n="hubs.sub"></p>
     </div>
-    <div class="gfilters reveal" id="gfilters"></div>
-    <div class="ggrid" id="ggrid"></div>
-    <div class="gpager" id="gpager"></div>
+    <div class="hubs reveal" id="hub-list"></div>
   </div>
 </section>
 
@@ -309,6 +312,13 @@
         <a class="aq-btn" id="cvbtn2" href="cv/Thirayu_Meererksom_CV_EN.pdf" target="_blank" rel="noopener">⬇ <span data-i18n="ct.cv"></span></a>
       </div>
     </div>
+    <div class="avail aq-glass reveal" id="avail">
+      <div class="avail__head">
+        <div><div class="aq-eyebrow" data-i18n="avail.title"></div><p class="avail__sub" data-i18n="avail.sub"></p></div>
+      </div>
+      <div class="avail__frame"><iframe id="cal" title="Availability — free / busy" loading="lazy" referrerpolicy="no-referrer" src="about:blank"></iframe></div>
+      <a class="avail__open" id="cal-open" href="#" target="_blank" rel="noopener" data-i18n="avail.open"></a>
+    </div>
   </div>
 </section>
 </main>
@@ -328,7 +338,9 @@
 <script>
 const I18N = {
  en:{
-  "nav.about":"About","nav.work":"Work","nav.projects":"Projects","nav.research":"Research","nav.hubs":"Hubs","nav.contact":"Contact",
+  "nav.services":"Services","nav.journey":"Journey","nav.about":"About","nav.work":"Work",
+  "svc.eyebrow":"Services","svc.for":"For","svc.get":"What you get","svc.proof":"Proof from real work","svc.cta":"Discuss this role","svc.how":"How an engagement runs",
+  "services.title":"Hire me as…","services.sub":"","avail.title":"Availability","avail.sub":"","avail.open":"Open in Google Calendar ↗","nav.projects":"Projects","nav.research":"Research","nav.hubs":"Hubs","nav.contact":"Contact",
   "hero.kicker":"Available for advisory & collaboration","hero.iam":"Hi, I'm","hero.justa":"I am just a","hero.lead":"","hero.cta1":"Let's Connect","hero.cta2":"Download CV",
   "hero.viewproj":"View Projects","hero.courses":"My Courses","hero.scroll":"Scroll to explore",
   "bento.proj":"Featured Projects","bento.courses":"My Courses","bento.coursesDesc":"AI & digital-skills courses, a ready-to-copy Prompt Library and hands-on tools.",
@@ -343,14 +355,16 @@ const I18N = {
   "res.eyebrow":"Research","res.title":"Research, Speaking & Honors","res.sub":"Peer-reviewed work, recognition, and the organizations I teach and advise.","res.pubs":"Publications",
   "res.badge":"Featured · Nature portfolio","res.more":"Peer-reviewed journals, international conferences, and national publications.",
   "hon.title":"Honors & Recognition","hon.Award":"Award","hon.Judge":"Judge","hon.Invited Speaker":"Invited Speaker","hon.Recognition":"Recognition",
-  "spk.title":"Trusted by leading organizations","spk.sub":"Invited speaker, trainer, and consultant for government agencies, universities, and enterprises.","spk.engagements":"Invited speaking & training","spk.topics":"Training topics","spk.lead":"Community leadership","spk.docs":"Invitations from organizations",
+  "spk.title":"Trusted by leading organizations","spk.sub":"Invited speaker, trainer, and consultant for government agencies, universities, and enterprises.","spk.engagements":"Invited speaking & training","spk.topics":"Training topics","spk.lead":"Community leadership",
   "gal.eyebrow":"Showcase","gal.title":"Work in pictures","gal.sub":"Real systems, field work, and deliverables — development, research, and SME consulting.","gal.all":"All",
   "team.eyebrow":"People","spk.team":"Training team & co-speakers",
   "ct.eyebrow":"Get in touch","ct.title":"","ct.sub":"","ct.cv":"Full CV (PDF)",
   "foot.note":"Technology · Research · Business"
  },
  th:{
-  "nav.about":"เกี่ยวกับ","nav.work":"การทำงาน","nav.projects":"ผลงาน","nav.research":"งานวิจัย","nav.hubs":"ฮับความรู้","nav.contact":"ติดต่อ",
+  "nav.services":"บริการ","nav.journey":"เส้นทาง","nav.about":"เกี่ยวกับ","nav.work":"การทำงาน",
+  "svc.eyebrow":"บริการ","svc.for":"เหมาะกับ","svc.get":"สิ่งที่คุณได้รับ","svc.proof":"ยืนยันด้วยผลงานจริง","svc.cta":"คุยเรื่องบทบาทนี้","svc.how":"ขั้นตอนการทำงานร่วมกัน",
+  "services.title":"ร่วมงานกับผมในบทบาท…","services.sub":"","avail.title":"ตารางว่าง","avail.sub":"","avail.open":"เปิดใน Google Calendar ↗","nav.projects":"ผลงาน","nav.research":"งานวิจัย","nav.hubs":"ฮับความรู้","nav.contact":"ติดต่อ",
   "hero.kicker":"เปิดรับงานที่ปรึกษาและความร่วมมือ","hero.iam":"สวัสดีครับ ผมคือ","hero.justa":"ผมเป็นเพียง","hero.lead":"","hero.cta1":"ติดต่อผม","hero.cta2":"ดาวน์โหลด CV",
   "hero.viewproj":"ดูผลงาน","hero.courses":"คอร์สของผม","hero.scroll":"เลื่อนเพื่อสำรวจ",
   "bento.proj":"ผลงานเด่น","bento.courses":"คอร์สของผม","bento.coursesDesc":"คอร์ส AI และทักษะดิจิทัล คลัง Prompt พร้อมคัดลอก และเครื่องมือฝึกปฏิบัติ",
@@ -365,7 +379,7 @@ const I18N = {
   "res.eyebrow":"งานวิจัย","res.title":"งานวิจัย วิทยากร และเกียรติประวัติ","res.sub":"ผลงานวิจัยที่ผ่านการประเมิน การได้รับการยกย่อง และองค์กรที่ผมสอนและให้คำปรึกษา","res.pubs":"ผลงานตีพิมพ์",
   "res.badge":"ผลงานเด่น · เครือ Nature","res.more":"บทความวารสาร การประชุมวิชาการนานาชาติ และผลงานระดับชาติ",
   "hon.title":"รางวัลและการยกย่อง","hon.Award":"รางวัล","hon.Judge":"กรรมการตัดสิน","hon.Invited Speaker":"วิทยากรรับเชิญ","hon.Recognition":"การยกย่อง",
-  "spk.title":"ได้รับความไว้วางใจจากองค์กรชั้นนำ","spk.sub":"วิทยากร ผู้ฝึกอบรม และที่ปรึกษาให้หน่วยงานภาครัฐ มหาวิทยาลัย และองค์กรเอกชน","spk.engagements":"งานวิทยากรและฝึกอบรม","spk.topics":"หัวข้อบรรยาย","spk.lead":"บทบาทผู้นำในชุมชน","spk.docs":"งานที่ได้รับหนังสือเชิญจากหน่วยงาน",
+  "spk.title":"ได้รับความไว้วางใจจากองค์กรชั้นนำ","spk.sub":"วิทยากร ผู้ฝึกอบรม และที่ปรึกษาให้หน่วยงานภาครัฐ มหาวิทยาลัย และองค์กรเอกชน","spk.engagements":"งานวิทยากรและฝึกอบรม","spk.topics":"หัวข้อบรรยาย","spk.lead":"บทบาทผู้นำในชุมชน",
   "gal.eyebrow":"แกลเลอรี","gal.title":"ผลงานจากภาพจริง","gal.sub":"ภาพระบบงานจริง งานภาคสนาม และผลงานส่งมอบ — พัฒนาระบบ งานวิจัย และที่ปรึกษา SME","gal.all":"ทั้งหมด",
   "team.eyebrow":"ทีมงาน","spk.team":"ทีมวิทยากรและผู้บรรยายร่วม",
   "ct.eyebrow":"ติดต่อ","ct.title":"","ct.sub":"","ct.cv":"CV ฉบับเต็ม (PDF)",
@@ -391,11 +405,11 @@ const DATA = { rotor:{en:[],th:[]}, facts:E2, expertise:E2, timeline:E2, topics:
 // all facts come from content/*.md -> build/build_data.py -> assets/data.js (window.CVDATA)
 if (window.CVDATA) {
   const cd = window.CVDATA;
-  ["timeline","projects","honors","pubs","clients","topics","members","gallery","documents","education","certifications","skills","publications","facts","expertise","stats","consulting","speaking","hubs","cert_count"].forEach(k => { if (cd[k] != null) DATA[k] = cd[k]; });
+  ["timeline","projects","honors","pubs","clients","topics","members","gallery","documents","education","certifications","skills","publications","facts","expertise","stats","consulting","speaking","hubs","cert_count","services"].forEach(k => { if (cd[k] != null) DATA[k] = cd[k]; });
   if (cd.featured_pub) DATA.featured_pub = cd.featured_pub;
   if (cd.site) {
-    DATA.rotor = cd.site.rotor || DATA.rotor;
-    const S = cd.site, M = {"hero.kicker":S.hero_kicker,"hero.iam":S.hero_iam,"hero.justa":S.hero_justa,"hero.lead":S.hero_lead,"hero.cta1":S.cta_talk,"hero.cta2":S.cta_cv,"about.title":S.about_title,"about.p1":S.about_p1,"about.p2":S.about_p2,"ct.title":S.contact_title,"ct.sub":S.contact_sub};
+    DATA.rotor = cd.site.rotor || DATA.rotor; DATA.site = cd.site;
+    const S = cd.site, M = {"hero.kicker":S.hero_kicker,"hero.iam":S.hero_iam,"hero.justa":S.hero_justa,"hero.lead":S.hero_lead,"hero.cta1":S.cta_talk,"hero.cta2":S.cta_cv,"about.title":S.about_title,"about.p1":S.about_p1,"about.p2":S.about_p2,"ct.title":S.contact_title,"ct.sub":S.contact_sub,"services.title":S.services_title,"services.sub":S.services_sub,"avail.title":S.availability_title,"avail.sub":S.availability_sub};
     ["en","th"].forEach(lg=>{ for(const k in M){ if(M[k] && M[k][lg]) I18N[lg][k]=M[k][lg]; } });
   }
 }
@@ -456,26 +470,56 @@ function render(){
   $("#member-cards").innerHTML = L("members").map(([ic,h,o])=>`<div class="card" data-aq-tilt="3"><div class="ic">${ic}</div><h3>${h}</h3><p>${o}</p></div>`).join("");
   const team=DATA.team||[]; document.getElementById("team").style.display = team.length ? "" : "none";
   $("#team-cards").innerHTML = team.map(t=>{const nm=(t.name&&t.name[lang])||t.name; return `<a class="teamcard card" data-aq-tilt="3" href="${t.link}"><img src="${t.photo}" alt="${esc(nm)}" loading="lazy"><div><div class="tn">${nm}</div><div class="tr">${t.role[lang]}</div></div><span class="arr">&#8594;</span></a>`;}).join("");
-  const docs = DATA.documents || [], dh = document.getElementById("docs-h");
-  $("#doclist").innerHTML = docs.map(d=>`<div class="docrow"><span class="dd">${d.date||""}</span><div><span class="do">${d.org||""}</span>${d.topic?" — <span class='dt'>"+d.topic+"</span>":""}</div></div>`).join("");
-  if (dh) dh.parentElement.style.display = docs.length ? "" : "none";
   if (DATA.education) $("#edu-list").innerHTML = L("education").map(([t,o,y])=>`<div class="eduitem"><div class="ed-y">${y}</div><div class="ed-t">${t}</div><div class="ed-o">${o}</div></div>`).join("");
   if (DATA.certifications) $("#cert-list").innerHTML = L("certifications").map(c=>`<span class="cc">${c}</span>`).join("");
   if (DATA.consulting) $("#consulting-list").innerHTML = L("consulting").map(([role,client,topic,period])=>`<div class="crow"><div class="crh"><span class="crr">${role}</span><span class="crp">${period||""}</span></div><div class="crc">${client}</div>${topic?`<div class="crt">${topic}</div>`:""}</div>`).join("");
-  if (DATA.speaking) $("#speaking-list").innerHTML = L("speaking").map(([date,org,topic])=>`<div class="docrow"><span class="dd">${date||"—"}</span><div><span class="do">${org}</span>${topic?` — <span class="dt">${topic}</span>`:""}</div></div>`).join("");
+  // one list for every engagement; where the invitation letter is on file it opens from the row
+  const docLabel = l => lang==="th" ? ({"Invitation letter":"หนังสือเชิญ"}[l] || l.replace(/^Speaker invitation/,"หนังสือเชิญวิทยากร").replace(/^Field-test invitation/,"หนังสือเชิญทดสอบภาคสนาม")) : (l || "Invitation letter");
+  if (DATA.speaking) $("#speaking-list").innerHTML = L("speaking").map(([date,org,topic,role,docs])=>`<div class="docrow"><span class="dd">${date||"—"}</span><div><span class="do">${org}</span>${topic?` — <span class="dt">${topic}</span>`:""}${(docs&&docs.length)?`<div class="docs">${docs.map(([l,u])=>`<a class="docpill" href="${esc(u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>${esc(docLabel(l))}</a>`).join("")}</div>`:""}</div></div>`).join("");
   setupGallery();
+  renderServices();
+  setupCalendar();
   observe();
+}
+// ---- services: hire me as… ----
+function renderServices(){
+  const sv=L("services"), sec=document.getElementById("services");
+  sec.style.display = sv.length ? "" : "none"; if(!sv.length) return;
+  const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+  $("#svc-grid").innerHTML = sv.map(([ic,role,forw,get,proof,tags],i)=>`<article class="svc aq-glass reveal${i===0?" is-glow":""}" data-aq-tilt="2">
+    <div class="svc__top"><span class="svc__ic">${ic||"✦"}</span><h3 class="svc__role">${esc(role)}</h3></div>
+    ${forw?`<p class="svc__for"><b>${T("svc.for")}</b> ${esc(forw)}</p>`:""}
+    ${(get||[]).length?`<div class="svc__lbl">${T("svc.get")}</div><ul class="svc__get">${get.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+    ${(proof||[]).length?`<div class="svc__lbl">${T("svc.proof")}</div><ul class="svc__proof">${proof.map(x=>`<li>${tick}<span>${esc(x)}</span></li>`).join("")}</ul>`:""}
+    <div class="svc__foot"><div class="svc__tags">${(tags||[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div><a class="svc__cta" href="#contact">${T("svc.cta")} <span aria-hidden="true">→</span></a></div>
+  </article>`).join("");
+  const steps=String((DATA.site&&DATA.site.services_steps&&DATA.site.services_steps[lang])||"").split("|").map(x=>x.trim()).filter(Boolean);
+  const how=document.querySelector(".svc-how"); how.style.display=steps.length?"":"none";
+  $("#svc-steps").innerHTML = steps.map((x,i)=>{const [h,...r]=x.split(/\s+[—–-]\s+/);return `<li><span class="n">${String(i+1).padStart(2,"0")}</span><b>${esc(h)}</b>${r.length?`<span>${esc(r.join(" — "))}</span>`:""}</li>`;}).join("");
+}
+// ---- availability: Google Calendar embed (calendar is shared as free/busy only) ----
+function setupCalendar(){
+  const base=(DATA.site&&DATA.site.calendar_url&&DATA.site.calendar_url[lang])||"", box=document.getElementById("avail");
+  box.style.display = base ? "" : "none"; if(!base) return;
+  const fr=$("#cal"), u=`${base}${base.includes("?")?"&":"?"}mode=WEEK&showTitle=0&showPrint=0&showCalendars=0&showTz=1&wkst=2&hl=${lang==="th"?"th":"en"}`;
+  const load=()=>{ if(fr.dataset.src!==u){ fr.dataset.src=u; fr.src=u; } };
+  if(fr.dataset.ready) load();
+  else if(!fr.dataset.wired){ fr.dataset.wired=1;   // only fetch Google's frame when the contact section is near
+    new IntersectionObserver((es,o)=>{ if(es.some(e=>e.isIntersecting)){ fr.dataset.ready=1; setupCalendar(); o.disconnect(); } },{rootMargin:"600px"}).observe(box); }
+  $("#cal-open").href=base;
 }
 // ---- gallery ----
 let galCat="__all", galPage=0, galTimer=null;
 const GAL_PER=9;
 function gcap(g){ return (g.caption && g.caption[lang]) || (g.title && g.title[lang]) || ""; }
-function galFiltered(){ const gal=DATA.gallery||[]; return galCat==="__all"?gal:gal.filter(g=>g.category===galCat); }
+// work photos only — certificates live on certificates.html (DATA.gallery still feeds the story's era evidence)
+function workGal(){ return (DATA.gallery||[]).filter(g=>!/certific/i.test(g.category||"")); }
+function galFiltered(){ const gal=workGal(); return galCat==="__all"?gal:gal.filter(g=>g.category===galCat); }
 function galPageCount(){ return Math.max(1, Math.ceil(galFiltered().length/GAL_PER)); }
 function setupGallery(){
-  const gal=DATA.gallery||[], sec=document.getElementById("gallery");
-  if(!gal.length){ sec.style.display="none"; return; }
-  sec.style.display="";
+  const gal=workGal(), box=[$("#ggrid"),$("#gfilters"),$("#gpager"),document.querySelector('[data-i18n="gal.title"]'),document.querySelector('[data-i18n="gal.sub"]')];
+  box.forEach(n=>n&&(n.style.display=gal.length?"":"none"));
+  if(!gal.length) return;
   if(galCat!=="__all" && !gal.some(g=>g.category===galCat)) galCat="__all";
   const cats=["__all"].concat([...new Set(gal.map(g=>g.category).filter(Boolean))]);
   const fw=$("#gfilters");
@@ -570,7 +614,7 @@ function closeLight(){ $("#lightbox").classList.remove("open"); galAuto(); }
 $("#lightClose").onclick=closeLight;
 $("#lightbox").onclick=e=>{if(e.target.id==="lightbox")closeLight();};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLight();});
-[["gallery",()=>clearInterval(galTimer),()=>galAuto()],["projects",()=>clearInterval(projTimer),()=>projResume()],["research",()=>clearInterval(pubTimer),()=>pubResume()]]
+[["ggrid",()=>clearInterval(galTimer),()=>galAuto()],["projects",()=>clearInterval(projTimer),()=>projResume()],["research",()=>clearInterval(pubTimer),()=>pubResume()]]
   .forEach(([id,stop,go])=>{const s=document.getElementById(id); s.addEventListener("mouseenter",stop); s.addEventListener("mouseleave",go);});
 $("#yr").textContent=new Date().getFullYear();
 apply(); if(!reduceMotion) setInterval(rotor,2600);

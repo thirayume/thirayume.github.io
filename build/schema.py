@@ -33,7 +33,8 @@ COLLECTIONS = {
       F("Period"), F("Note")]},
   "Speaking": {"folder": "speaking", "label": "Speaking", "summary": "{{date}} — {{organizer_en}}", "fields": [
       ORDER, INCLUDE, F("Date", label="Date (e.g. 10 Sep 2025)"), F("Event_EN"), F("Event_TH"), F("Organizer_EN"), F("Organizer_TH"),
-      F("Topic_EN", "text"), F("Topic_TH", "text"), F("Location"), F("Role"), F("Status")]},
+      F("Topic_EN", "text"), F("Topic_TH", "text"), F("Location"), F("Role"), F("Status"),
+      F("Docs", "links", "Invitation letters (label + file, e.g. assets/docs/invitations/x.pdf) — redact phone numbers first")]},
   "Speaking_Topics": {"folder": "speaking-topics", "label": "Speaking topics", "summary": "{{topic_en}}", "fields": [
       ORDER, INCLUDE, F("Topic_EN"), F("Topic_TH")]},
   "Government_Clients": {"folder": "gov-clients", "label": "Government clients", "summary": "{{name_en}}", "fields": [
@@ -58,8 +59,10 @@ COLLECTIONS = {
   "Gallery": {"folder": "gallery", "label": "Gallery", "summary": "{{category}} · {{title_en}}", "fields": [
       ORDER, INCLUDE, F("UseIn", "select:Web,CV,Both", "Use in"), F("Category"), F("File", "image", "Image"),
       F("Title_EN", "text"), F("Title_TH", "text"), F("Caption_EN", "text"), F("Caption_TH", "text")]},
-  "Documents": {"folder": "documents", "label": "Invitation letters (public list)", "summary": "{{date}} — {{organizer}}", "fields": [
-      ORDER, F("Type"), F("Date"), F("Organizer"), F("Topic / Role", key="topic_role")]},
+  "Services": {"folder": "services", "label": "Services (hire me as…)", "summary": "{{icon}} {{role_en}}", "fields": [
+      ORDER, INCLUDE, F("Icon", label="Icon (emoji)"), F("Role_EN"), F("Role_TH"), F("For_EN", "text", "Who it is for (EN)"), F("For_TH", "text", "Who it is for (TH)"),
+      F("Bullets_Deliver_EN", "list", "What you get (EN)"), F("Bullets_Deliver_TH", "list", "What you get (TH)"),
+      F("Bullets_Proof_EN", "list", "Proof — real work (EN)"), F("Bullets_Proof_TH", "list", "Proof — real work (TH)"), F("Tags", "list", "Tags")]},
   "Stats": {"folder": "stats", "label": "Hero stats", "summary": "{{number}} {{label_en}}", "fields": [
       ORDER, INCLUDE, F("Number"), F("Label_EN"), F("Label_TH")]},
   "Expertise": {"folder": "expertise", "label": "Expertise cards", "summary": "{{icon}} {{title_en}}", "fields": [
@@ -75,8 +78,9 @@ PROFILE_KEYS = ["name_en", "name_th", "headline_en", "headline_th", "summary_en"
                 "website", "linkedin", "orcid", "location_en", "location_th", "photo", "languages_en", "languages_th",
                 "github1", "github2"]
 SITE_KEYS = ["hero_kicker", "hero_iam", "hero_justa", "rotor", "hero_lead", "cta_talk", "cta_cv", "about_title", "about_p1",
-             "about_p2", "contact_title", "contact_sub", "fact_education", "fact_focus", "fact_status"]
-LONG_KEYS = {"summary_en", "summary_th", "hero_lead", "about_p1", "about_p2", "contact_sub"}
+             "about_p2", "contact_title", "contact_sub", "fact_education", "fact_focus", "fact_status",
+             "services_title", "services_sub", "services_steps", "availability_title", "availability_sub", "calendar_url"]
+LONG_KEYS = {"summary_en", "summary_th", "hero_lead", "about_p1", "about_p2", "contact_sub", "services_sub", "services_steps", "availability_sub"}
 
 # All-certificates library (not in the old Excel): content/cert-library/*.md
 CERT_LIBRARY = {"folder": "cert-library", "label": "All certificates (library)", "summary": "{{date}} · {{issuer}} · {{title}}", "fields": [

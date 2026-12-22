@@ -272,6 +272,22 @@ window.CERTLIB = [
   "image": "certs/full/1b60861682.jpg"
  },
  {
+  "date": "2024-08-10",
+  "issuer": "สมาคมกีฬาอีสปอร์ตแห่งประเทศไทย",
+  "title": "Esports Trainer Workshop ครั้งที่ 3",
+  "category": "Teaching & Education",
+  "thumb": "certs/thumb/a1cc1aee25.jpg",
+  "image": "certs/full/a1cc1aee25.jpg"
+ },
+ {
+  "date": "2024-08-07",
+  "issuer": "ETDA",
+  "title": "ETDA Digital Citizen Trainer รุ่นที่ 3",
+  "category": "Teaching & Education",
+  "thumb": "certs/thumb/baeec59dbb.jpg",
+  "image": "certs/full/baeec59dbb.jpg"
+ },
+ {
   "date": "2024-01-14",
   "issuer": "depa-KU",
   "title": "Advanced Coding for Better Life - Coding for Artificial Intelligence",

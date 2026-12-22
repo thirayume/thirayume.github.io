@@ -11,4 +11,11 @@ topic_th: AI สำหรับตรวจคัดกรองหนอนพ�
 location: Thailand
 role: Speaker/Trainer
 status: Confirmed
+docs:
+- label: 'Field-test invitation 2019'
+  url: assets/docs/invitations/2019-11-ddc-ai-helminth-field-test.pdf
+- label: 'Speaker invitation 2020'
+  url: assets/docs/invitations/2020-08-ddc-ai-helminth-workshop.pdf
+- label: 'Speaker invitation 2022'
+  url: assets/docs/invitations/2022-11-ddc-ai-helminth-workshop.pdf
 ---

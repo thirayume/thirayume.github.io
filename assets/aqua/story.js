@@ -28,7 +28,7 @@
       e2: "Teaching & Building", e2l: "A decade in universities: teaching, leading special projects, judging national skill competitions and presenting health-ICT work in Japan — while engineering for a Swiss partner.",
       e3: "Research & AI", e3l: "A Ph.D. in Translational Medicine became national-scale AI healthcare platforms with NECTEC and the Ministry of Public Health — and peer-reviewed research in Scientific Reports.",
       evidence: "Evidence", depth: "Depth",
-      ch: { hero: "Surface", story: "Diving in", journey: "Journey", about: "About", expertise: "Craft", work: "Work", projects: "Projects", hubs: "Hubs", research: "Research", gallery: "Gallery", team: "Team", contact: "Back to surface" },
+      ch: { hero: "Surface", story: "Diving in", services: "Hire me", projects: "Projects", journey: "Journey", about: "About", expertise: "Craft", work: "Work", research: "Research", hubs: "Hubs", team: "Team", contact: "Back to surface" },
     },
     th: {
       "story.tag": "ดำดิ่งสู่เรื่องราว", "journey.eyebrow": "เส้นทาง", "journey.title": "สามระดับความลึกของเส้นทางอาชีพ",
@@ -38,7 +38,7 @@
       e2: "ถ่ายทอดและสร้างสรรค์", e2l: "ทศวรรษในมหาวิทยาลัย: สอน นำโครงการพิเศษ เป็นกรรมการแข่งขันฝีมือแรงงานแห่งชาติ และนำเสนองาน ICT สุขภาพที่ญี่ปุ่น — ควบคู่กับงานวิศวกรรมให้พันธมิตรสวิส",
       e3: "งานวิจัยและ AI", e3l: "ปริญญาเอกเวชศาสตร์ปริวรรต ต่อยอดเป็นแพลตฟอร์ม AI สาธารณสุขระดับประเทศร่วมกับ NECTEC และกระทรวงสาธารณสุข — และผลงานวิจัยใน Scientific Reports",
       evidence: "หลักฐาน", depth: "ความลึก",
-      ch: { hero: "ผิวน้ำ", story: "ดำดิ่ง", journey: "เส้นทาง", about: "เกี่ยวกับ", expertise: "ความเชี่ยวชาญ", work: "การทำงาน", projects: "ผลงาน", hubs: "ฮับความรู้", research: "งานวิจัย", gallery: "แกลเลอรี", team: "ทีมงาน", contact: "กลับสู่ผิวน้ำ" },
+      ch: { hero: "ผิวน้ำ", story: "ดำดิ่ง", services: "ร่วมงาน", projects: "ผลงาน", journey: "เส้นทาง", about: "เกี่ยวกับ", expertise: "ความเชี่ยวชาญ", work: "การทำงาน", research: "งานวิจัย", hubs: "ฮับความรู้", team: "ทีมงาน", contact: "กลับสู่ผิวน้ำ" },
     },
   };
   const s = (k) => { const L = S[curLang()] || S.en; return L[k] != null ? L[k] : S.en[k]; };
@@ -169,7 +169,7 @@
   }
 
   // big outlined words behind section heads (madetodisrupt-style), parallax with scroll
-  const BIG = { expertise: "CRAFT", work: "WORK", projects: "BUILD", hubs: "HUBS", research: "RESEARCH", gallery: "GALLERY", team: "PEOPLE" };
+  const BIG = { services: "HIRE", projects: "BUILD", expertise: "CRAFT", work: "WORK", research: "RESEARCH", hubs: "HUBS", team: "PEOPLE" };
   function buildBigWords() {
     for (const id in BIG) {
       const h = $(`#${id} .sec-head`); if (!h || $(".bigword", h)) continue;
@@ -212,7 +212,7 @@
   }
 
   /* ------------------------------------------------------------ HUD: depth gauge + "now diving" pill + deepening water */
-  const CH = ["hero", "story", "journey", "about", "expertise", "work", "projects", "hubs", "research", "gallery", "team", "contact"];
+  const CH = ["hero", "story", "services", "projects", "journey", "about", "expertise", "work", "research", "hubs", "team", "contact"];
   D.body.insertAdjacentHTML("beforeend",
     `<div class="aq-deep" id="aq-deep" aria-hidden="true"></div>
      <div class="dive-hud" id="dive-hud" aria-hidden="true"><span class="dive-lab"></span><div class="dive-gauge"><i class="dive-dot"><span class="dive-m">0 m</span></i></div></div>

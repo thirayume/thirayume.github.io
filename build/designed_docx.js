@@ -102,7 +102,7 @@ function build(lang){
     if(c.topic[lang]) p2.push(new Paragraph({spacing:{after:10,line:240},children:[new TextRun({text:c.topic[lang],size:15,color:"36424F",font:FONT[lang]})]}));
   });
   p2.push(mainH(D.P2.spk[lang],lang));
-  DJ.speaking.forEach(s=>{const work=s.topic[lang]||s.event[lang];
+  DJ.speaking.filter(s=>/speak|train|present/i.test(s.role||"Speaker")).forEach(s=>{const work=s.topic[lang]||s.event[lang];
     p2.push(new Paragraph({numbering:{reference:"d",level:0},spacing:{after:24,line:244},children:[new TextRun({text:s.org[lang],bold:true,size:15,color:NAVY,font:FONT[lang]}),...(work?[new TextRun({text:" — "+work,size:15,color:"36424F",font:FONT[lang]})]:[])]}));});
   p2.push(mainH(D.P2.top[lang],lang));
   DJ.topics.forEach(t=>p2.push(new Paragraph({numbering:{reference:"d",level:0},spacing:{after:18,line:240},children:[new TextRun({text:t[lang],size:15,color:"36424F",font:FONT[lang]})]})));
