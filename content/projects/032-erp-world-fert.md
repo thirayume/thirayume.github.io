@@ -16,6 +16,7 @@ tags:
 - Docker
 - Winspeed
 - Truckscale
+access: private
 featured: true
 image: projects/worldfert.jpg
 ---

@@ -432,8 +432,16 @@ collections:
     label: Tags
     required: false
     widget: list
+  - name: access
+    label: Access (public = show links / private = not open to the public)
+    required: false
+    widget: select
+    options:
+    - public
+    - private
+    hint: public = show the links · private = production system, the card shows 'not open to the public' and no links
   - name: link
-    label: Links (label + URL)
+    label: Links (label + URL) — first = main button
     required: false
     widget: list
     fields:
@@ -444,7 +452,9 @@ collections:
     - name: url
       label: URL
       widget: string
-    hint: Live demo / site links. Leave the label empty for a single 'Live demo' link. Never link private GitHub repos.
+    hint: Live demo / site links — the first one is the main 'Try it' button. Leave the label empty for the default. Never link private GitHub
+      repos. For a system that is not open to the public set Access = private and keep its URLs ONLY in cv_build/private/private_fields.json →
+      projects_links (this repo is public).
   - name: featured
     label: Featured project
     required: false
@@ -452,10 +462,19 @@ collections:
     default: false
     hint: Featured items show first with a ★ badge
   - name: image
-    label: Screenshot (16:9)
+    label: Cover screenshot (16:9)
     required: false
     widget: image
     hint: 16:9 screenshot. No personal data, PINs or IDs in the picture.
+  - name: gallery
+    label: More screenshots (opened from the cover)
+    required: false
+    widget: list
+    field:
+      name: image
+      label: Image
+      widget: image
+    hint: Extra screenshots, shown in the lightbox after the cover image
   sortable_fields:
     fields:
     - order
@@ -705,7 +724,9 @@ collections:
     label: Link
     required: false
     widget: string
-    hint: Live demo / site links. Leave the label empty for a single 'Live demo' link. Never link private GitHub repos.
+    hint: Live demo / site links — the first one is the main 'Try it' button. Leave the label empty for the default. Never link private GitHub
+      repos. For a system that is not open to the public set Access = private and keep its URLs ONLY in cv_build/private/private_fields.json →
+      projects_links (this repo is public).
   - name: featured
     label: Featured publication
     required: false
@@ -1373,7 +1394,9 @@ collections:
     - name: url
       label: URL
       widget: string
-    hint: Live demo / site links. Leave the label empty for a single 'Live demo' link. Never link private GitHub repos.
+    hint: Live demo / site links — the first one is the main 'Try it' button. Leave the label empty for the default. Never link private GitHub
+      repos. For a system that is not open to the public set Access = private and keep its URLs ONLY in cv_build/private/private_fields.json →
+      projects_links (this repo is public).
   sortable_fields:
     fields:
     - order

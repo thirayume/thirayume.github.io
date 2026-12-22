@@ -32,6 +32,10 @@ def to_cell(field, v):
         if isinstance(v, str): return v
         sep = " | " if field["header"].startswith("Bullets") else ", "
         return sep.join(str(x) for x in v if str(x).strip())
+    if w == "images":
+        if not v: return ""
+        if isinstance(v, str): return v
+        return ", ".join(str(x).strip() for x in v if str(x).strip())
     if w == "links":
         if not v: return ""
         if isinstance(v, str): return v
@@ -57,6 +61,8 @@ def from_cell(field, v):
         if not s: return []
         sep = "|" if field["header"].startswith("Bullets") else ","
         return [x.strip() for x in s.split(sep) if x.strip()]
+    if w == "images":
+        return [x.strip() for x in s.split(",") if x.strip()] if s else []
     if w == "links":
         out = []
         for part in s.split(";"):

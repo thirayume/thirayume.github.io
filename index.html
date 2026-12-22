@@ -109,7 +109,7 @@
       <a class="bento__card aq-glass is-glow" data-aq-tilt href="/ai2026/">
         <h3><span data-i18n="bento.courses"></span><span class="go">↗</span></h3>
         <div class="bcourse"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 9h18M7 13.5l2.5 2-2.5 2M12 17.5h4"/></svg></span><p data-i18n="bento.coursesDesc"></p></div>
-        <div class="btracks"><span>MSME</span><span>Healthcare</span><span>Edu</span><span>Digital Citizen</span><span>Government</span></div>
+        <div class="btracks" id="bento-tracks"><span>MSME</span><span>Healthcare</span><span>Edu</span><span>Digital Citizen</span><span>Government</span></div>
         <span class="burl">thirayume.github.io/ai2026</span>
       </a>
       <a class="bento__card aq-glass" data-aq-tilt href="certificates.html">
@@ -333,7 +333,7 @@
 </section>
 </main>
 
-<div class="lightbox" id="lightbox"><button class="lx" id="lightClose" aria-label="Close">&times;</button><img id="lightImg" src="data:," alt=""><div class="lcap" id="lightCap"></div></div>
+<div class="lightbox" id="lightbox"><button class="lx" id="lightClose" aria-label="Close">&times;</button><button class="lnav lprev" id="lightPrev" aria-label="Previous">&#8249;</button><img id="lightImg" src="data:," alt=""><button class="lnav lnext" id="lightNext" aria-label="Next">&#8250;</button><div class="lcap" id="lightCap"></div></div>
 
 <footer>
   <div class="aq-wrap foot">
@@ -353,15 +353,15 @@ const I18N = {
   "services.title":"Hire me as…","services.sub":"","avail.title":"Availability","avail.sub":"","avail.open":"Open in Google Calendar ↗","nav.projects":"Projects","nav.research":"Research","nav.hubs":"Hubs","nav.contact":"Contact",
   "hero.kicker":"Available for advisory & collaboration","hero.iam":"Hi, I'm","hero.justa":"I am just a","hero.lead":"","hero.cta1":"Let's Connect","hero.cta2":"Download CV",
   "hero.viewproj":"View Projects","hero.courses":"My Courses","hero.scroll":"Scroll to explore",
-  "bento.proj":"Featured Projects","bento.courses":"My Courses","bento.coursesDesc":"17 AI courses in 5 tracks, a 99-prompt library and hands-on tools.",
+  "bento.proj":"Featured Projects","bento.courses":"My Courses","bento.coursesDesc":"{lms.c} AI courses in {lms.t} tracks, a 99+ prompt library and hands-on tools.",
   "bento.certs":"All Certificates","bento.certsLab":"certificates & awards — searchable","bento.exp":"Core Expertise",
   "about.eyebrow":"About","about.title":"","about.p1":"","about.p2":"",
   "edu.title":"Education & Certifications","edu.degrees":"Education","edu.certs":"Certifications & Licenses","edu.allcerts":"View all certificates →","cs.title":"A random sample from the collection","cs.shuffle":"Show other certificates","cs.more":"certificates — view all","cs.open":"Open full certificate",
   "exp.eyebrow":"What I do","exp.title":"Expertise","exp.sub":"From research models to production systems and the strategy that ties them together.","exp.stack":"Full tech stack",
   "career.eyebrow":"Journey","work.title":"Work & Advisory","career.title":"Experience","con.title":"Consulting & Advisory",
-  "proj.eyebrow":"Selected work","proj.title":"Projects & Systems","proj.sub":"Production systems across GeoAI, AI healthcare, cybersecurity, enterprise platforms and mobile — filter by tech stack.","proj.all":"All","proj.demo":"Live demo","proj.feat":"Featured",
+  "proj.eyebrow":"Selected work","proj.title":"Projects & Systems","proj.sub":"Production systems across GeoAI, AI healthcare, cybersecurity, enterprise platforms and mobile — filter by tech stack.","proj.all":"All","proj.try":"Try it live","proj.private":"Production system · not open to the public","proj.shots":"{n} screenshots","proj.demo":"Live demo","proj.feat":"Featured",
   "hubs.eyebrow":"Ecosystem","hubs.title":"Knowledge Hubs & Sub-Sites","hubs.sub":"Learning spaces I build and maintain — courses, a prompt library and hands-on tools, in one family of sites.",
-  "hubs.live":"Live","hubs.soon":"Coming soon","hubs.more":"More hubs coming soon","hubs.moreDesc":"New knowledge spaces will appear here as they launch.","hubs.open":"Open hub",
+  "hubs.live":"Live","hubs.soon":"Coming soon","hubs.more":"More hubs coming soon","hubs.moreDesc":"New knowledge spaces will appear here as they launch.","hubs.open":"Open hub","hubs.stats":"{c} courses · {t} tracks · {o} open now",
   "rm.cites":"Citations","rm.h":"h-index","rm.i10":"i10-index","rm.works":"Indexed works","rm.byyear":"Citations per year","rm.src":"Live from","rm.upd":"updated","rm.citedby":"Cited by",
   "res.eyebrow":"Research","res.title":"Research, Speaking & Honors","res.sub":"Peer-reviewed work, recognition, and the organizations I teach and advise.","res.pubs":"Publications",
   "res.badge":"Featured · Nature portfolio","res.more":"Peer-reviewed journals, international conferences, and national publications.",
@@ -378,15 +378,15 @@ const I18N = {
   "services.title":"ร่วมงานกับผมในบทบาท…","services.sub":"","avail.title":"ตารางว่าง","avail.sub":"","avail.open":"เปิดใน Google Calendar ↗","nav.projects":"ผลงาน","nav.research":"งานวิจัย","nav.hubs":"ฮับความรู้","nav.contact":"ติดต่อ",
   "hero.kicker":"เปิดรับงานที่ปรึกษาและความร่วมมือ","hero.iam":"สวัสดีครับ ผมคือ","hero.justa":"ผมเป็นเพียง","hero.lead":"","hero.cta1":"ติดต่อผม","hero.cta2":"ดาวน์โหลด CV",
   "hero.viewproj":"ดูผลงาน","hero.courses":"คอร์สของผม","hero.scroll":"เลื่อนเพื่อสำรวจ",
-  "bento.proj":"ผลงานเด่น","bento.courses":"คอร์สของผม","bento.coursesDesc":"คอร์ส AI 17 คอร์ส 5 กลุ่ม คลัง Prompt 99 รายการ และเครื่องมือฝึกปฏิบัติ",
+  "bento.proj":"ผลงานเด่น","bento.courses":"คอร์สของผม","bento.coursesDesc":"คอร์ส AI {lms.c} คอร์ส {lms.t} กลุ่ม คลัง Prompt 99+ รายการ และเครื่องมือฝึกปฏิบัติ",
   "bento.certs":"เกียรติบัตรทั้งหมด","bento.certsLab":"ใบรับรองและรางวัล — ค้นหาได้","bento.exp":"ความเชี่ยวชาญหลัก",
   "about.eyebrow":"เกี่ยวกับ","about.title":"","about.p1":"","about.p2":"",
   "edu.title":"การศึกษาและใบรับรอง","edu.degrees":"การศึกษา","edu.certs":"ใบรับรองและใบอนุญาต","edu.allcerts":"ดูเกียรติบัตรทั้งหมด →","cs.title":"สุ่มตัวอย่างจากคลังเกียรติบัตร","cs.shuffle":"สุ่มชุดใหม่","cs.more":"ใบ — ดูทั้งหมด","cs.open":"เปิดดูฉบับเต็ม",
   "exp.eyebrow":"สิ่งที่ผมทำ","exp.title":"ความเชี่ยวชาญ","exp.sub":"ตั้งแต่โมเดลงานวิจัย สู่ระบบใช้งานจริง และกลยุทธ์ที่เชื่อมทุกอย่างเข้าด้วยกัน","exp.stack":"เทคโนโลยีที่ใช้ทั้งหมด",
   "career.eyebrow":"เส้นทาง","work.title":"ประสบการณ์และงานที่ปรึกษา","career.title":"ประสบการณ์","con.title":"งานที่ปรึกษาและให้คำแนะนำ",
-  "proj.eyebrow":"ผลงานคัดสรร","proj.title":"ผลงานและระบบ","proj.sub":"ระบบที่ใช้งานจริงด้าน GeoAI, AI สาธารณสุข, ความมั่นคงปลอดภัยไซเบอร์, ระบบองค์กร และโมบาย — เลือกดูตาม Tech Stack","proj.all":"ทั้งหมด","proj.demo":"ดูเดโม","proj.feat":"ผลงานเด่น",
+  "proj.eyebrow":"ผลงานคัดสรร","proj.title":"ผลงานและระบบ","proj.sub":"ระบบที่ใช้งานจริงด้าน GeoAI, AI สาธารณสุข, ความมั่นคงปลอดภัยไซเบอร์, ระบบองค์กร และโมบาย — เลือกดูตาม Tech Stack","proj.all":"ทั้งหมด","proj.try":"ทดลองใช้ระบบ","proj.private":"ระบบใช้งานจริง · ยังไม่เปิดให้บุคคลทั่วไป","proj.shots":"{n} ภาพ","proj.demo":"ดูเดโม","proj.feat":"ผลงานเด่น",
   "hubs.eyebrow":"ระบบนิเวศความรู้","hubs.title":"ฮับความรู้และเว็บไซต์ย่อย","hubs.sub":"พื้นที่การเรียนรู้ที่ผมสร้างและดูแล — คอร์ส คลัง Prompt และเครื่องมือฝึกปฏิบัติ ในเว็บไซต์ตระกูลเดียวกัน",
-  "hubs.live":"เปิดใช้งาน","hubs.soon":"เร็วๆ นี้","hubs.more":"ฮับใหม่กำลังมา","hubs.moreDesc":"พื้นที่ความรู้ใหม่จะปรากฏที่นี่เมื่อเปิดตัว","hubs.open":"เข้าสู่ฮับ",
+  "hubs.live":"เปิดใช้งาน","hubs.soon":"เร็วๆ นี้","hubs.more":"ฮับใหม่กำลังมา","hubs.moreDesc":"พื้นที่ความรู้ใหม่จะปรากฏที่นี่เมื่อเปิดตัว","hubs.open":"เข้าสู่ฮับ","hubs.stats":"{c} คอร์ส · {t} กลุ่ม · เปิดเรียนแล้ว {o} คอร์ส",
   "rm.cites":"การอ้างอิง","rm.h":"h-index","rm.i10":"i10-index","rm.works":"ผลงานที่ถูกจัดทำดัชนี","rm.byyear":"การอ้างอิงรายปี","rm.src":"ข้อมูลสดจาก","rm.upd":"อัปเดต","rm.citedby":"อ้างอิง",
   "res.eyebrow":"งานวิจัย","res.title":"งานวิจัย วิทยากร และเกียรติประวัติ","res.sub":"ผลงานวิจัยที่ผ่านการประเมิน การได้รับการยกย่อง และองค์กรที่ผมสอนและให้คำปรึกษา","res.pubs":"ผลงานตีพิมพ์",
   "res.badge":"ผลงานเด่น · เครือ Nature","res.more":"บทความวารสาร การประชุมวิชาการนานาชาติ และผลงานระดับชาติ",
@@ -437,7 +437,7 @@ function splitSkills(s){const out=[];let buf="",d=0;for(const ch of (s||"")){if(
 function apply(){
   document.documentElement.lang = lang;
   $("#lang").textContent = lang==="en" ? "ไทย" : "EN";
-  document.querySelectorAll("[data-i18n]").forEach(n=>{const v=I18N[lang][n.dataset.i18n];if(v!=null)n.innerHTML=v;});
+  document.querySelectorAll("[data-i18n]").forEach(n=>{const v=I18N[lang][n.dataset.i18n];if(v!=null)n.innerHTML=lmsTok(v);});
   $("#cvbtn").href = `cv/Thirayu_Meererksom_Resume_Designed_${lang.toUpperCase()}.pdf`;
   $("#cvbtn2").href = `cv/Thirayu_Meererksom_CV_${lang.toUpperCase()}.pdf`;
   ri = 0; rotor();
@@ -451,16 +451,32 @@ function renderBento(){
   if (DATA.cert_count) $("#bento-certn").textContent = DATA.cert_count;
   $("#bento-certs").innerHTML = (DATA.cert_recent||[]).map(c=>`<img src="assets/${esc(c[0])}" alt="" decoding="async" title="${esc(c[1])} · ${esc(c[2])}">`).join("");
 }
+// ---- live numbers from the LMS catalog (/ai2026/courses/catalog.json); falls back to the last known counts ----
+const LMS = {c:17, t:5, o:14, tracks:null};
+function lmsTok(v){ return String(v).replace(/\{lms\.(c|t|o)\}/g,(m,k)=>LMS[k]); }
+fetch("/ai2026/courses/catalog.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(cat=>{
+  if(!cat||!cat.courses) return;
+  LMS.c=cat.courses.length; LMS.t=cat.tracks.length; LMS.o=cat.courses.filter(c=>c.status!=="soon").length;
+  LMS.tracks=cat.tracks.map(t=>[t.k,t.name.replace(/^AI for /,""),cat.courses.filter(c=>c.track===t.k).length]);
+  document.querySelectorAll('[data-i18n="bento.coursesDesc"]').forEach(n=>n.innerHTML=lmsTok(I18N[lang]["bento.coursesDesc"]));
+  const bt=$("#bento-tracks"); if(bt) bt.innerHTML=LMS.tracks.map(([,n])=>`<span>${esc(n)}</span>`).join("");
+  renderHubs();
+}).catch(()=>{});
+// a hub link label may be bilingual: "ไทย | English"
+const hubLabel = l => { const p=String(l||"").split(/\s+\|\s+/); return p.length>1 ? (lang==="th"?p[0]:p[1]) : p[0]; };
 function renderHubs(){
   const hubs = L("hubs");
   const cards = hubs.map(([ic,name,desc,url,status,links],i)=>{
     const live = status !== "soon", ls = (links||[]);
-    const btns = ls.length ? ls.map(([l,u],j)=>`<a class="aq-btn aq-btn--sm${j===0&&live?" aq-btn--primary":""}" href="${esc(u)}">${esc(l||u)}${j===0&&live?" ↗":""}</a>`).join("")
+    // the LMS hub also shows its course groups (live from the catalog) and headline numbers
+    const lms = url==="/ai2026/" && LMS.tracks ? `<div class="hub__stats">${esc(T("hubs.stats").replace("{c}",LMS.c).replace("{t}",LMS.t).replace("{o}",LMS.o))}</div>
+      <div class="hub__tracks">${LMS.tracks.map(([k,n,c])=>`<a href="/ai2026/tracks/${esc(k)}/">${esc(n)} <b>${c}</b></a>`).join("")}</div>` : "";
+    const btns = ls.length ? ls.map(([l,u],j)=>`<a class="aq-btn aq-btn--sm${j===0&&live?" aq-btn--primary":""}" href="${esc(u)}">${esc(hubLabel(l)||u)}${j===0&&live?" ↗":""}</a>`).join("")
                            : (live && url ? `<a class="aq-btn aq-btn--sm aq-btn--primary" href="${esc(url)}">${T("hubs.open")} ↗</a>` : "");
     return `<article class="hub aq-glass${i===0&&live?" is-glow":""}" data-aq-tilt="2">
       <div class="hub__top"><div class="hub__ic">${ic||"✦"}</div><div><div class="hub__name">${esc(name)}</div>${url?`<div class="hub__url">thirayume.github.io${esc(url)}</div>`:""}</div>
       <span class="hub__status${live?"":" soon"}">${T(live?"hubs.live":"hubs.soon")}</span></div>
-      <p class="hub__desc">${esc(desc)}</p><div class="hub__links">${btns}</div></article>`;
+      <p class="hub__desc">${esc(desc)}</p>${lms}<div class="hub__links">${btns}</div></article>`;
   }).join("");
   $("#hub-list").innerHTML = cards + `<div class="hub hub--soon"><div class="hub__ic">＋</div><div class="hub__name" style="font-size:20px">${T("hubs.more")}</div><p>${T("hubs.moreDesc")}</p></div>`;
 }
@@ -552,7 +568,13 @@ function renderGrid(){
 }
 function galGo(p){ const pages=galPageCount(); galPage=((p%pages)+pages)%pages; renderGrid(); }
 function galAuto(){ clearInterval(galTimer); if(galPageCount()>1 && !reduceMotion) galTimer=setInterval(()=>galGo(galPage+1), 5000); }
-function openLight(i){ const g=(DATA.gallery||[])[i]; if(!g)return; clearInterval(galTimer); $("#lightImg").src=g.file; $("#lightImg").alt=gcap(g); $("#lightCap").textContent=gcap(g); $("#lightbox").classList.add("open"); }
+// lightbox over a list of {src, cap}; ‹ › and ←/→ step through it (gallery section and project screenshots)
+let lightList=[], lightIdx=0;
+function showLight(list,i){ lightList=list; lightIdx=i; const g=list[i]; if(!g)return;
+  $("#lightImg").src=g.src; $("#lightImg").alt=g.cap; $("#lightCap").textContent=g.cap+(list.length>1?`  (${i+1}/${list.length})`:"");
+  $("#lightbox").classList.toggle("multi",list.length>1); $("#lightbox").classList.add("open"); }
+function stepLight(d){ if(lightList.length>1) showLight(lightList,(lightIdx+d+lightList.length)%lightList.length); }
+function openLight(i){ const gs=DATA.gallery||[]; if(!gs[i])return; clearInterval(galTimer); showLight(gs.map(g=>({src:g.file,cap:gcap(g)})),i); }
 // ---- shared pager (gallery + projects + publications) ----
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const PROJ_PER=9, PUB_PER=5, FEATDOI="s41598-026-43387";
@@ -580,18 +602,23 @@ function setupProjects(){
   fw.querySelectorAll("button").forEach(b=>b.onclick=()=>{ projCat=b.dataset.cat; projPage=0; setupProjects(); });
   renderProjects();
 }
-function projCard([cat,h,p,tags,links,feat,img,stacks]){
-  links=links||[];
-  const lk=links.length?`<div class="plinks">${links.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l||T("proj.demo"))} &#8599;</a>`).join("")}</div>`:"";
+const ICON_PLAY='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+const ICON_LOCK='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function projCard([cat,h,p,tags,links,feat,img,stacks,gallery,access],idx){
+  links=links||[]; const shots=[img].concat(gallery||[]).filter(Boolean);
+  // first link = main "Try it live" button; any others are small chips. Private systems show a note instead of links.
+  const lk=access==="private"?`<div class="plinks"><span class="pprivate">${ICON_LOCK}${T("proj.private")}</span></div>`
+    :links.length?`<div class="plinks">${links.map(([l,u],j)=>`<a class="${j===0?"ptry":""}" href="${esc(u)}" target="_blank" rel="noopener">${j===0?ICON_PLAY:""}${esc(l||(j===0?T("proj.try"):T("proj.demo")))}${j===0?"":" &#8599;"}</a>`).join("")}</div>`:"";
   const tg=`<div class="tags">${(tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`;
   const meta=`<div class="pmeta">${(stacks||[]).slice(0,2).map(k=>`<span class="aq-tag">${esc(stackLabel(k))}</span>`).join("")}${feat?`<span class="featb">★ ${T("proj.feat")}</span>`:""}</div>`;
-  return `<div class="card${feat?' feat':''}" data-aq-tilt="3">${img?`<img class="pimg" loading="lazy" decoding="async" src="${esc(img)}" alt="${esc(h)}" data-full="${esc(img)}">`:""}${meta}<h3>${h}</h3><p>${p}</p>${lk}${tg}</div>`;
+  const pic=shots.length?`<div class="pshot"><img class="pimg" loading="lazy" decoding="async" src="${esc(shots[0])}" alt="${esc(h)}" data-shots="${esc(JSON.stringify(shots))}">${shots.length>1?`<span class="pcount">${T("proj.shots").replace("{n}",shots.length)}</span>`:""}</div>`:"";
+  return `<div class="card${feat?' feat':''}" data-aq-tilt="3">${pic}${meta}<h3>${h}</h3><p>${p}</p>${lk}${tg}</div>`;
 }
 function renderProjects(){
   const items=projItems(), pages=Math.max(1,Math.ceil(items.length/PROJ_PER));
   if(projPage>=pages)projPage=0;
   $("#project-cards").innerHTML=items.slice(projPage*PROJ_PER,projPage*PROJ_PER+PROJ_PER).map(projCard).join("");
-  $("#project-cards").querySelectorAll("img[data-full]").forEach(im=>im.onclick=()=>{ clearInterval(projTimer); $("#lightImg").src=im.dataset.full; $("#lightImg").alt=im.alt; $("#lightCap").textContent=im.alt; $("#lightbox").classList.add("open"); });
+  $("#project-cards").querySelectorAll("img[data-shots]").forEach(im=>im.onclick=()=>{ clearInterval(projTimer); showLight(JSON.parse(im.dataset.shots).map(src=>({src,cap:im.alt})),0); });
   pagerControls($("#project-pager"),projPage,pages,projGo); projResume();
   window.AQ && AQ.bindTilt($("#project-cards"));
 }
@@ -649,7 +676,8 @@ $("#lang").onclick=()=>{lang=lang==="en"?"th":"en";localStorage.setItem("lang",l
 function closeLight(){ $("#lightbox").classList.remove("open"); galAuto(); }
 $("#lightClose").onclick=closeLight;
 $("#lightbox").onclick=e=>{if(e.target.id==="lightbox")closeLight();};
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLight();});
+document.addEventListener("keydown",e=>{ if(!$("#lightbox").classList.contains("open"))return; if(e.key==="Escape")closeLight(); else if(e.key==="ArrowLeft")stepLight(-1); else if(e.key==="ArrowRight")stepLight(1); });
+$("#lightPrev").onclick=e=>{e.stopPropagation();stepLight(-1);}; $("#lightNext").onclick=e=>{e.stopPropagation();stepLight(1);};
 [["ggrid",()=>clearInterval(galTimer),()=>galAuto()],["projects",()=>clearInterval(projTimer),()=>projResume()],["research",()=>clearInterval(pubTimer),()=>pubResume()]]
   .forEach(([id,stop,go])=>{const s=document.getElementById(id); s.addEventListener("mouseenter",stop); s.addEventListener("mouseleave",go);});
 $("#yr").textContent=new Date().getFullYear();

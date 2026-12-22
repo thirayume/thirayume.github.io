@@ -14,7 +14,10 @@ IDENT = {"projects": "name", "cert-library": "title", "publications": "citation"
 HINTS = {"include": "ปิดเพื่อซ่อนรายการนี้ (Hide when off)",
          "order": "เลขน้อยแสดงก่อน ใช้ทศนิยมได้ เช่น 0.5",
          "bullets_en": "One bullet per item", "bullets_th": "หนึ่งบรรทัดต่อหนึ่งข้อ",
-         "link": "Live demo / site links. Leave the label empty for a single 'Live demo' link. Never link private GitHub repos.",
+         "link": "Live demo / site links — the first one is the main 'Try it' button. Leave the label empty for the default. Never link private GitHub repos. "
+                 "For a system that is not open to the public set Access = private and keep its URLs ONLY in cv_build/private/private_fields.json → projects_links (this repo is public).",
+         "access": "public = show the links · private = production system, the card shows 'not open to the public' and no links",
+         "gallery": "Extra screenshots, shown in the lightbox after the cover image",
          "image": "16:9 screenshot. No personal data, PINs or IDs in the picture.",
          "featured": "Featured items show first with a ★ badge",
          "thumb": "Optional — generated automatically from the full image when empty"}
@@ -33,6 +36,8 @@ def field(f, folder):
     elif w == "links":
         d.update(widget="list", fields=[{"name": "label", "label": "Label", "widget": "string", "required": False},
                                         {"name": "url", "label": "URL", "widget": "string"}])
+    elif w == "images":
+        d.update(widget="list", field={"name": "image", "label": "Image", "widget": "image"})
     elif w == "image":
         d["widget"] = "image"
         if (folder, f["key"]) in FIELD_MEDIA:

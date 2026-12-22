@@ -13,6 +13,7 @@ tags:
 - OGC API / STAC
 - Geo-LLM
 - Docker / Kubernetes
+access: public
 link:
 - label: ''
   url: https://urbanheat-greenspace.vercel.app/

@@ -8,7 +8,7 @@ One table drives everything:
   * build/make_cms_config.py -> admin/config.yml
 
 Each field: (excel_header, key, widget, label)
-  widget: string | text | number | bool | list (list of strings) | links | image | select:<a>,<b>
+  widget: string | text | number | bool | list (list of strings) | links | image | images (list of images) | select:<a>,<b>
 Private columns of the old Excel (Projects.Client, Documents.File/Notes/Confirm) are NOT in this schema:
 they stay in the local, non-public file  cv_build/private/private_fields.json.
 """
@@ -45,8 +45,9 @@ COLLECTIONS = {
   "Projects": {"folder": "projects", "label": "Projects", "summary": "{{category}} · {{name}}", "fields": [
       F("Category", "select:GeoAI & Spatial Data,AI & Healthcare,Cybersecurity,Enterprise & FinTech,Global / PEZZ,Mobile & Web,Research & Systems,Community"),
       ORDER, INCLUDE, F("Name"), F("Desc_EN", "text"), F("Desc_TH", "text"), F("Tags", "list", "Tags"),
-      F("Link", "links", "Links (label + URL)"), F("Featured", "bool", "Featured project"),
-      F("Image", "image", "Screenshot (16:9)")]},
+      F("Access", "select:public,private", "Access (public = show links / private = not open to the public)"),
+      F("Link", "links", "Links (label + URL) — first = main button"), F("Featured", "bool", "Featured project"),
+      F("Image", "image", "Cover screenshot (16:9)"), F("Gallery", "images", "More screenshots (opened from the cover)")]},
   "Honors": {"folder": "honors", "label": "Honors & awards", "summary": "{{year}} · {{title_en}}", "fields": [
       ORDER, INCLUDE, F("Year"), F("Type", "select:Award,Judge,Invited Speaker,Recognition"), F("Title_EN"), F("Title_TH"),
       F("Org_EN"), F("Org_TH"), F("Ref", label="Reference / certificate")]},

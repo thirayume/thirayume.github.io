@@ -229,7 +229,9 @@ window.CVDATA = {
      "python",
      "ai",
      "geo"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Global / PEZZ",
@@ -248,7 +250,9 @@ window.CVDATA = {
     [
      "dotnet",
      "cloud"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Global / PEZZ",
@@ -269,7 +273,9 @@ window.CVDATA = {
      "dotnet",
      "llm",
      "cloud"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -295,7 +301,9 @@ window.CVDATA = {
      "dotnet",
      "cloud",
      "erp"
-    ]
+    ],
+    [],
+    "private"
    ],
    [
     "GeoAI & Spatial Data",
@@ -324,7 +332,9 @@ window.CVDATA = {
      "python",
      "llm",
      "cloud"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Cybersecurity",
@@ -344,7 +354,9 @@ window.CVDATA = {
      "react",
      "xr",
      "sec"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -360,7 +372,9 @@ window.CVDATA = {
     "assets/projects/cd-erpnext-uat.jpg",
     [
      "erp"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -381,7 +395,9 @@ window.CVDATA = {
      "ai",
      "cloud",
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Global / PEZZ",
@@ -396,7 +412,9 @@ window.CVDATA = {
     "",
     [
      "mobile"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -411,7 +429,9 @@ window.CVDATA = {
     "",
     [
      "ai"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Global / PEZZ",
@@ -432,7 +452,9 @@ window.CVDATA = {
      "python",
      "ai",
      "cloud"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -446,7 +468,9 @@ window.CVDATA = {
     "",
     [
      "ai"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -460,7 +484,9 @@ window.CVDATA = {
     "",
     [
      "ai"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -476,7 +502,9 @@ window.CVDATA = {
     [
      "geo",
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -494,7 +522,9 @@ window.CVDATA = {
     "assets/projects/grocery-storefront.jpg",
     [
      "erp"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -525,7 +555,9 @@ window.CVDATA = {
     [
      "erp",
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -541,7 +573,9 @@ window.CVDATA = {
     [
      "llm",
      "mobile"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -555,7 +589,9 @@ window.CVDATA = {
     "",
     [
      "mobile"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -571,7 +607,9 @@ window.CVDATA = {
     [
      "dotnet",
      "php"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -591,7 +629,9 @@ window.CVDATA = {
      "dotnet",
      "react",
      "cloud"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -606,7 +646,9 @@ window.CVDATA = {
     "",
     [
      "php"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -622,7 +664,9 @@ window.CVDATA = {
     [
      "python",
      "llm"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Mobile & Web",
@@ -638,7 +682,9 @@ window.CVDATA = {
     [
      "mobile",
      "dotnet"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Mobile & Web",
@@ -654,7 +700,9 @@ window.CVDATA = {
     [
      "mobile",
      "geo"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Mobile & Web",
@@ -668,7 +716,9 @@ window.CVDATA = {
     "",
     [
      "dotnet"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -686,7 +736,9 @@ window.CVDATA = {
      "react",
      "mobile",
      "php"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -702,7 +754,9 @@ window.CVDATA = {
     [
      "react",
      "sec"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -718,7 +772,9 @@ window.CVDATA = {
     [
      "php",
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -734,7 +790,9 @@ window.CVDATA = {
     [
      "php",
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -751,7 +809,9 @@ window.CVDATA = {
     [
      "python",
      "erp"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -769,7 +829,9 @@ window.CVDATA = {
      "php",
      "python",
      "mobile"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -783,7 +845,9 @@ window.CVDATA = {
     "",
     [
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -799,7 +863,9 @@ window.CVDATA = {
     [
      "php",
      "mobile"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Research & Systems",
@@ -813,7 +879,9 @@ window.CVDATA = {
     "",
     [
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Research & Systems",
@@ -827,7 +895,9 @@ window.CVDATA = {
     "",
     [
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Research & Systems",
@@ -843,7 +913,9 @@ window.CVDATA = {
     [
      "php",
      "mobile"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Community",
@@ -857,7 +929,9 @@ window.CVDATA = {
     "",
     [
      "cloud"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -872,7 +946,9 @@ window.CVDATA = {
     "",
     [
      "php"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -890,7 +966,9 @@ window.CVDATA = {
      "dotnet",
      "react",
      "mobile"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Mobile & Web",
@@ -912,7 +990,9 @@ window.CVDATA = {
     [
      "react",
      "xr"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -930,7 +1010,9 @@ window.CVDATA = {
     [
      "react",
      "mobile"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -948,7 +1030,9 @@ window.CVDATA = {
     [
      "react",
      "mobile"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -964,7 +1048,9 @@ window.CVDATA = {
     "",
     [
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -980,7 +1066,9 @@ window.CVDATA = {
     "",
     [
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -996,7 +1084,9 @@ window.CVDATA = {
     "",
     [
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1013,7 +1103,9 @@ window.CVDATA = {
     "",
     [
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1029,7 +1121,9 @@ window.CVDATA = {
     "",
     [
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -1045,7 +1139,9 @@ window.CVDATA = {
     "",
     [
      "xr"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "GeoAI & Spatial Data",
@@ -1063,7 +1159,9 @@ window.CVDATA = {
     [
      "python",
      "geo"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1081,7 +1179,9 @@ window.CVDATA = {
     [
      "python",
      "ai"
-    ]
+    ],
+    [],
+    "public"
    ]
   ],
   "th": [
@@ -1109,7 +1209,9 @@ window.CVDATA = {
      "python",
      "ai",
      "geo"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Global / PEZZ",
@@ -1128,7 +1230,9 @@ window.CVDATA = {
     [
      "dotnet",
      "cloud"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Global / PEZZ",
@@ -1149,7 +1253,9 @@ window.CVDATA = {
      "dotnet",
      "llm",
      "cloud"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1175,7 +1281,9 @@ window.CVDATA = {
      "dotnet",
      "cloud",
      "erp"
-    ]
+    ],
+    [],
+    "private"
    ],
    [
     "GeoAI & Spatial Data",
@@ -1204,7 +1312,9 @@ window.CVDATA = {
      "python",
      "llm",
      "cloud"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Cybersecurity",
@@ -1224,7 +1334,9 @@ window.CVDATA = {
      "react",
      "xr",
      "sec"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1240,7 +1352,9 @@ window.CVDATA = {
     "assets/projects/cd-erpnext-uat.jpg",
     [
      "erp"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1261,7 +1375,9 @@ window.CVDATA = {
      "ai",
      "cloud",
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Global / PEZZ",
@@ -1276,7 +1392,9 @@ window.CVDATA = {
     "",
     [
      "mobile"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -1291,7 +1409,9 @@ window.CVDATA = {
     "",
     [
      "ai"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Global / PEZZ",
@@ -1312,7 +1432,9 @@ window.CVDATA = {
      "python",
      "ai",
      "cloud"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -1326,7 +1448,9 @@ window.CVDATA = {
     "",
     [
      "ai"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -1340,7 +1464,9 @@ window.CVDATA = {
     "",
     [
      "ai"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -1356,7 +1482,9 @@ window.CVDATA = {
     [
      "geo",
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1374,7 +1502,9 @@ window.CVDATA = {
     "assets/projects/grocery-storefront.jpg",
     [
      "erp"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1405,7 +1535,9 @@ window.CVDATA = {
     [
      "erp",
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -1421,7 +1553,9 @@ window.CVDATA = {
     [
      "llm",
      "mobile"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -1435,7 +1569,9 @@ window.CVDATA = {
     "",
     [
      "mobile"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1451,7 +1587,9 @@ window.CVDATA = {
     [
      "dotnet",
      "php"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1471,7 +1609,9 @@ window.CVDATA = {
      "dotnet",
      "react",
      "cloud"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1486,7 +1626,9 @@ window.CVDATA = {
     "",
     [
      "php"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1502,7 +1644,9 @@ window.CVDATA = {
     [
      "python",
      "llm"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Mobile & Web",
@@ -1518,7 +1662,9 @@ window.CVDATA = {
     [
      "mobile",
      "dotnet"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Mobile & Web",
@@ -1534,7 +1680,9 @@ window.CVDATA = {
     [
      "mobile",
      "geo"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Mobile & Web",
@@ -1548,7 +1696,9 @@ window.CVDATA = {
     "",
     [
      "dotnet"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1566,7 +1716,9 @@ window.CVDATA = {
      "react",
      "mobile",
      "php"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1582,7 +1734,9 @@ window.CVDATA = {
     [
      "react",
      "sec"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1598,7 +1752,9 @@ window.CVDATA = {
     [
      "php",
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1614,7 +1770,9 @@ window.CVDATA = {
     [
      "php",
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1631,7 +1789,9 @@ window.CVDATA = {
     [
      "python",
      "erp"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -1649,7 +1809,9 @@ window.CVDATA = {
      "php",
      "python",
      "mobile"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -1663,7 +1825,9 @@ window.CVDATA = {
     "",
     [
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -1679,7 +1843,9 @@ window.CVDATA = {
     [
      "php",
      "mobile"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Research & Systems",
@@ -1693,7 +1859,9 @@ window.CVDATA = {
     "",
     [
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Research & Systems",
@@ -1707,7 +1875,9 @@ window.CVDATA = {
     "",
     [
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Research & Systems",
@@ -1723,7 +1893,9 @@ window.CVDATA = {
     [
      "php",
      "mobile"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Community",
@@ -1737,7 +1909,9 @@ window.CVDATA = {
     "",
     [
      "cloud"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1752,7 +1926,9 @@ window.CVDATA = {
     "",
     [
      "php"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1770,7 +1946,9 @@ window.CVDATA = {
      "dotnet",
      "react",
      "mobile"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Mobile & Web",
@@ -1792,7 +1970,9 @@ window.CVDATA = {
     [
      "react",
      "xr"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -1810,7 +1990,9 @@ window.CVDATA = {
     [
      "react",
      "mobile"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -1828,7 +2010,9 @@ window.CVDATA = {
     [
      "react",
      "mobile"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -1844,7 +2028,9 @@ window.CVDATA = {
     "",
     [
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -1860,7 +2046,9 @@ window.CVDATA = {
     "",
     [
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1876,7 +2064,9 @@ window.CVDATA = {
     "",
     [
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1893,7 +2083,9 @@ window.CVDATA = {
     "",
     [
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1909,7 +2101,9 @@ window.CVDATA = {
     "",
     [
      "react"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "AI & Healthcare",
@@ -1925,7 +2119,9 @@ window.CVDATA = {
     "",
     [
      "xr"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "GeoAI & Spatial Data",
@@ -1943,7 +2139,9 @@ window.CVDATA = {
     [
      "python",
      "geo"
-    ]
+    ],
+    [],
+    "public"
    ],
    [
     "Enterprise & FinTech",
@@ -1961,7 +2159,9 @@ window.CVDATA = {
     [
      "python",
      "ai"
-    ]
+    ],
+    [],
+    "public"
    ]
   ]
  },
@@ -4906,22 +5106,26 @@ window.CVDATA = {
   "en": [
    [
     "🎓",
-    "My Courses",
-    "AI & digital-skills courses for teachers, entrepreneurs and health workers — with a ready-to-copy Prompt Library and hands-on tools.",
+    "My Courses · AI LMS",
+    "Online AI courses and workshops in five tracks — MSME, Healthcare, Education, Digital Citizen and Government. Learn lesson by lesson with progress tracking, copy-ready Thai prompts linked to every lesson, and hands-on tools.",
     "/ai2026/",
     "live",
     [
      [
-      "Courses",
+      "หน้าหลัก LMS | LMS home",
       "/ai2026/"
+     ],
+     [
+      "คอร์สทั้งหมด | All courses",
+      "/ai2026/courses/"
      ],
      [
       "Prompt Library",
       "/ai2026/prompts.html"
      ],
      [
-      "Tools",
-      "/ai2026/tools.html"
+      "คอร์สของฉัน | My learning",
+      "/ai2026/my/"
      ]
     ]
    ]
@@ -4929,22 +5133,26 @@ window.CVDATA = {
   "th": [
    [
     "🎓",
-    "คอร์สของผม",
-    "คอร์สเรียน AI และทักษะดิจิทัลสำหรับครู ผู้ประกอบการ และบุคลากรสาธารณสุข พร้อมคลัง Prompt ที่คัดลอกใช้ได้ทันทีและเครื่องมือฝึกปฏิบัติ",
+    "คอร์สของผม · ระบบเรียน AI",
+    "คอร์สเรียน AI ออนไลน์และ Workshop 5 กลุ่ม — ธุรกิจ (MSME) สาธารณสุข การศึกษา ประชาชน และภาครัฐ เรียนทีละบทพร้อมติดตามความคืบหน้า มีคลัง Prompt ภาษาไทยที่ผูกกับบทเรียน และเครื่องมือฝึกปฏิบัติ",
     "/ai2026/",
     "live",
     [
      [
-      "Courses",
+      "หน้าหลัก LMS | LMS home",
       "/ai2026/"
+     ],
+     [
+      "คอร์สทั้งหมด | All courses",
+      "/ai2026/courses/"
      ],
      [
       "Prompt Library",
       "/ai2026/prompts.html"
      ],
      [
-      "Tools",
-      "/ai2026/tools.html"
+      "คอร์สของฉัน | My learning",
+      "/ai2026/my/"
      ]
     ]
    ]

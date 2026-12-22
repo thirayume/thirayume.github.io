@@ -95,7 +95,11 @@ data = {
   "gov":         [bil(r,"Name") for r in pick("Government_Clients")],
   "publications":[{"type": clean(r.get("Type")), "citation": clean(r.get("Citation")), "year": clean(r.get("Year")), "link": clean(r.get("Link")), "featured": clean(r.get("Featured"))} for r in pick("Publications")],
   "projects":    [{"category": clean(r.get("Category")), "name": clean(r.get("Name")), "desc": bil(r,"Desc"), "tags": clean(r.get("Tags")), "client": PRIVATE.get("projects_client", {}).get(clean(r.get("Name")), ""),
-                   "links": links(r.get("Link")), "featured": clean(r.get("Featured")).upper() == "Y", "image": clean(r.get("Image"))} for r in pick("Projects")],
+                   "access": clean(r.get("Access")) or "public",
+                   # private systems never publish their URLs (they live in private_fields.json → projects_links)
+                   "links": [] if clean(r.get("Access")) == "private" else links(r.get("Link")),
+                   "featured": clean(r.get("Featured")).upper() == "Y", "image": clean(r.get("Image")),
+                   "gallery": [x.strip() for x in clean(r.get("Gallery")).split(",") if x.strip()]} for r in pick("Projects")],
   "honors":      ([{"year": clean(r.get("Year")), "type": clean(r.get("Type")), "title": bil(r,"Title"), "org": bil(r,"Org")} for r in pick("Honors")]
                   if "Honors" in wb.sheetnames else []),
   "skills":      [{"group": bil(r,"Group"), "items": clean(r.get("Items"))} for r in pick("Skills")],
@@ -186,7 +190,8 @@ pf = {
   "stacks": STACK_LABELS,
   "timeline": {lang: [[e["period"], e["title"][lang], e["org"][lang], " ".join(e["bullets"][lang])] for e in data["experience"]] for lang in ("en","th")},
   "projects": {lang: [[p["category"], p["name"], p["desc"][lang], [t.strip() for t in p["tags"].split(",") if t.strip()],
-                       p["links"], p["featured"], ("assets/" + p["image"]) if p["image"] else "", p["stacks"]] for p in data["projects"]] for lang in ("en","th")},
+                       p["links"], p["featured"], ("assets/" + p["image"]) if p["image"] else "", p["stacks"],
+                       ["assets/" + g for g in p["gallery"]], p["access"]] for p in data["projects"]] for lang in ("en","th")},
   "honors": {lang: [[h["year"], h["type"], h["title"][lang], h["org"][lang]] for h in data["honors"]] for lang in ("en","th")},
   "pubs": [ (p["citation"] + "|" + p["year"]) for p in data["publications"] if p["type"] == "Journal" ][:5]
           or [ (p["citation"] + "|" + p["year"]) for p in data["publications"] ][:5],
