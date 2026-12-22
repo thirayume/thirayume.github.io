@@ -7,7 +7,7 @@ summary_en: Ph.D. researcher and full-stack technology leader with {{years}}+ ye
 summary_th: นักวิจัยระดับปริญญาเอกและผู้นำด้านเทคโนโลยีแบบ Full-Stack ประสบการณ์กว่า {{years}} ปี เชื่อมเทคโนโลยีขั้นสูง (AI และสถาปัตยกรรมซอฟต์แวร์) เข้ากับกลยุทธ์ธุรกิจ (MBA) มีผลงานพัฒนาแพลตฟอร์ม AI สาธารณสุขระดับประเทศให้ภาครัฐ และโซลูชันระดับองค์กรให้ลูกค้าต่างประเทศ มีผลงานตีพิมพ์ในวารสารนานาชาติ Scientific Reports (เครือ Nature)
 phone: +66 95-605-7324
 email: thirayu.m@gmail.com
-email2: thirayu.m@kasira.biz
+email2: ''
 website: https://thirayume.github.io
 linkedin: https://www.linkedin.com/in/thirayume
 orcid: 0000-0001-6414-3607
@@ -15,7 +15,7 @@ location_en: Nakhon Ratchasima, Thailand
 location_th: นครราชสีมา ประเทศไทย
 photo: assets/headshot.jpg
 languages_en: Thai — Native  ·  English — Professional (CEFR B1)
-languages_th: ไทย — ภาษาแม่  ·  อังกฤษ — เชิงวิชาชีพ (CEFR B1)
-github1: https://github.com/thirayume
+languages_th: ไทย — ภาษาหลัก  ·  อังกฤษ — สื่อสารได้ดี (CEFR B1)
+github1: https://thirayume.github.io/
 github2: https://github.com/amyou2005
 ---
