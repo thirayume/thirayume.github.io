@@ -37,7 +37,7 @@
   if (AQ.tier !== "full") root.classList.add("aq-lite");
   root.classList.add("aq-tier-" + AQ.tier);
 
-  /* ---- theme (shared key "theme" across / and /ai2026/) ---- */
+  /* ---- theme (shared key "theme" across / and /MyCourse/) ---- */
   AQ.getTheme = function () { return root.dataset.theme || localStorage.getItem("theme") || "dark"; };
   AQ.setTheme = function (t) {
     root.dataset.theme = t; localStorage.setItem("theme", t);

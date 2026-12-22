@@ -1,5 +1,5 @@
 /* AQUA SPLASH — light ambient background: underwater caustics + drifting glass particles.   v1.0.0
-   Raw WebGL, one fullscreen triangle, ~1 draw call. Used by /ai2026/ and portfolio sub-pages.
+   Raw WebGL, one fullscreen triangle, ~1 draw call. Used by /MyCourse/ and portfolio sub-pages.
    Mirrored to ai2026/assets/aqua/ by build/sync_aqua_theme.py — edit the portfolio copy only.
    Behaviour: DPR capped, paused when the tab is hidden, single still frame for reduced motion,
    static CSS fallback when WebGL is unavailable. */

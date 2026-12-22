@@ -85,7 +85,7 @@
       <p class="aq-lead" data-i18n="hero.lead"></p>
       <div class="hero__cta">
         <a class="aq-btn aq-btn--primary" href="#projects"><span data-i18n="hero.viewproj"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="aq-btn" href="/ai2026/"><span data-i18n="hero.courses"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="aq-btn" href="/MyCourse/"><span data-i18n="hero.courses"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         <a class="aq-btn" id="cvbtn" href="cv/Thirayu_Meererksom_Resume_Designed_EN.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="hero.cta2"></span></a>
       </div>
       <div class="hero__meta">
@@ -106,11 +106,11 @@
         <h3><span data-i18n="bento.proj"></span><span class="go">↗</span></h3>
         <div class="bthumbs" id="bento-proj"></div>
       </a>
-      <a class="bento__card aq-glass is-glow" data-aq-tilt href="/ai2026/">
+      <a class="bento__card aq-glass is-glow" data-aq-tilt href="/MyCourse/">
         <h3><span data-i18n="bento.courses"></span><span class="go">↗</span></h3>
         <div class="bcourse"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 9h18M7 13.5l2.5 2-2.5 2M12 17.5h4"/></svg></span><p data-i18n="bento.coursesDesc"></p></div>
         <div class="btracks" id="bento-tracks"><span>MSME</span><span>Healthcare</span><span>Edu</span><span>Digital Citizen</span><span>Government</span></div>
-        <span class="burl">thirayume.github.io/ai2026</span>
+        <span class="burl">thirayume.github.io/MyCourse</span>
       </a>
       <a class="bento__card aq-glass" data-aq-tilt href="certificates.html">
         <h3><span data-i18n="bento.certs"></span><span class="go">↗</span></h3>
@@ -338,7 +338,7 @@
 <footer>
   <div class="aq-wrap foot">
     <div>© <span id="yr"></span> Thirayu Meererksom — ถิรายุ มีฤกษ์สม</div>
-    <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="/ai2026/" data-i18n="hero.courses"></a><a href="certificates.html" data-i18n="bento.certs"></a><span data-i18n="foot.note"></span></div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="/MyCourse/" data-i18n="hero.courses"></a><a href="certificates.html" data-i18n="bento.certs"></a><span data-i18n="foot.note"></span></div>
   </div>
 </footer>
 
@@ -451,10 +451,10 @@ function renderBento(){
   if (DATA.cert_count) $("#bento-certn").textContent = DATA.cert_count;
   $("#bento-certs").innerHTML = (DATA.cert_recent||[]).map(c=>`<img src="assets/${esc(c[0])}" alt="" decoding="async" title="${esc(c[1])} · ${esc(c[2])}">`).join("");
 }
-// ---- live numbers from the LMS catalog (/ai2026/courses/catalog.json); falls back to the last known counts ----
+// ---- live numbers from the LMS catalog (/MyCourse/courses/catalog.json); falls back to the last known counts ----
 const LMS = {c:17, t:5, o:14, p:99, tracks:null};
 function lmsTok(v){ return String(v).replace(/\{lms\.(c|t|o|p)\}/g,(m,k)=>LMS[k]); }
-Promise.all(["catalog","stats"].map(f=>fetch(`/ai2026/courses/${f}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null))).then(([cat,st])=>{
+Promise.all(["catalog","stats"].map(f=>fetch(`/MyCourse/courses/${f}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null))).then(([cat,st])=>{
   if(st&&st.prompts) LMS.p=st.prompts;
   if(!cat||!cat.courses) return;
   LMS.c=cat.courses.length; LMS.t=cat.tracks.length; LMS.o=cat.courses.filter(c=>c.status!=="soon").length;
@@ -470,8 +470,8 @@ function renderHubs(){
   const cards = hubs.map(([ic,name,desc,url,status,links],i)=>{
     const live = status !== "soon", ls = (links||[]);
     // the LMS hub also shows its course groups (live from the catalog) and headline numbers
-    const lms = url==="/ai2026/" && LMS.tracks ? `<div class="hub__stats">${esc(T("hubs.stats").replace("{c}",LMS.c).replace("{t}",LMS.t).replace("{o}",LMS.o).replace("{p}",LMS.p))}</div>
-      <div class="hub__tracks">${LMS.tracks.map(([k,n,c])=>`<a href="/ai2026/tracks/${esc(k)}/">${esc(n)} <b>${c}</b></a>`).join("")}</div>` : "";
+    const lms = url==="/MyCourse/" && LMS.tracks ? `<div class="hub__stats">${esc(T("hubs.stats").replace("{c}",LMS.c).replace("{t}",LMS.t).replace("{o}",LMS.o).replace("{p}",LMS.p))}</div>
+      <div class="hub__tracks">${LMS.tracks.map(([k,n,c])=>`<a href="/MyCourse/tracks/${esc(k)}/">${esc(n)} <b>${c}</b></a>`).join("")}</div>` : "";
     const btns = ls.length ? ls.map(([l,u],j)=>`<a class="aq-btn aq-btn--sm${j===0&&live?" aq-btn--primary":""}" href="${esc(u)}">${esc(hubLabel(l)||u)}${j===0&&live?" ↗":""}</a>`).join("")
                            : (live && url ? `<a class="aq-btn aq-btn--sm aq-btn--primary" href="${esc(url)}">${T("hubs.open")} ↗</a>` : "");
     return `<article class="hub aq-glass${i===0&&live?" is-glow":""}" data-aq-tilt="2">

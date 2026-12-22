@@ -1,6 +1,6 @@
-# DESIGN.md — AQUA SPLASH (thirayume.github.io + /ai2026)
+# DESIGN.md — AQUA SPLASH (thirayume.github.io + /MyCourse)
 
-Liquid-glass, underwater design system shared by the portfolio and My Courses (`/ai2026`).
+Liquid-glass, underwater design system shared by the portfolio and My Courses (`/MyCourse`).
 References: `cv_build/design/*.jpeg` (Main, ai2026, animations, ecosystem, light).
 
 **Source of truth:** `assets/aqua/aqua-theme.css`, `aqua-ui.js`, `ambient.js` in this repo.

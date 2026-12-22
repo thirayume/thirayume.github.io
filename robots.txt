@@ -1,7 +1,7 @@
 User-agent: *
 Disallow: /admin/
-Disallow: /ai2026/learn/
-Disallow: /ai2026/my/
+Disallow: /MyCourse/learn/
+Disallow: /MyCourse/my/
 
 Sitemap: https://thirayume.github.io/sitemap.xml
-Sitemap: https://thirayume.github.io/ai2026/sitemap.xml
+Sitemap: https://thirayume.github.io/MyCourse/sitemap.xml

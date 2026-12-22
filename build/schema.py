@@ -69,7 +69,7 @@ COLLECTIONS = {
   "Expertise": {"folder": "expertise", "label": "Expertise cards", "summary": "{{icon}} {{title_en}}", "fields": [
       ORDER, INCLUDE, F("Icon"), F("Title_EN"), F("Title_TH"), F("Desc_EN", "text"), F("Desc_TH", "text"), F("Tags")]},
   "Hubs": {"folder": "hubs", "label": "Knowledge hubs & sub-sites", "summary": "{{status}} · {{name_en}}", "fields": [
-      ORDER, INCLUDE, F("Name_EN"), F("Name_TH"), F("URL", label="URL (e.g. /ai2026/)"), F("Desc_EN", "text"), F("Desc_TH", "text"),
+      ORDER, INCLUDE, F("Name_EN"), F("Name_TH"), F("URL", label="URL (e.g. /MyCourse/)"), F("Desc_EN", "text"), F("Desc_TH", "text"),
       F("Status", "select:live,soon", "Status (live / soon)"), F("Icon", label="Icon (emoji)"),
       F("Link", "links", "Sub-links (label + URL)")]},
 }

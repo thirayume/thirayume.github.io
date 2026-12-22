@@ -5108,24 +5108,24 @@ window.CVDATA = {
     "🎓",
     "My Courses · AI LMS",
     "Online AI courses and workshops in five tracks — MSME, Healthcare, Education, Digital Citizen and Government. Learn lesson by lesson with progress tracking, copy-ready Thai prompts linked to every lesson, and hands-on tools.",
-    "/ai2026/",
+    "/MyCourse/",
     "live",
     [
      [
       "หน้าหลัก LMS | LMS home",
-      "/ai2026/"
+      "/MyCourse/"
      ],
      [
       "คอร์สทั้งหมด | All courses",
-      "/ai2026/courses/"
+      "/MyCourse/courses/"
      ],
      [
       "Prompt Library",
-      "/ai2026/prompts.html"
+      "/MyCourse/prompts.html"
      ],
      [
       "คอร์สของฉัน | My learning",
-      "/ai2026/my/"
+      "/MyCourse/my/"
      ]
     ]
    ]
@@ -5135,24 +5135,24 @@ window.CVDATA = {
     "🎓",
     "คอร์สของผม · ระบบเรียน AI",
     "คอร์สเรียน AI ออนไลน์และ Workshop 5 กลุ่ม — ธุรกิจ (MSME) สาธารณสุข การศึกษา ประชาชน และภาครัฐ เรียนทีละบทพร้อมติดตามความคืบหน้า มีคลัง Prompt ภาษาไทยที่ผูกกับบทเรียน และเครื่องมือฝึกปฏิบัติ",
-    "/ai2026/",
+    "/MyCourse/",
     "live",
     [
      [
       "หน้าหลัก LMS | LMS home",
-      "/ai2026/"
+      "/MyCourse/"
      ],
      [
       "คอร์สทั้งหมด | All courses",
-      "/ai2026/courses/"
+      "/MyCourse/courses/"
      ],
      [
       "Prompt Library",
-      "/ai2026/prompts.html"
+      "/MyCourse/prompts.html"
      ],
      [
       "คอร์สของฉัน | My learning",
-      "/ai2026/my/"
+      "/MyCourse/my/"
      ]
     ]
    ]

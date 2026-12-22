@@ -1360,7 +1360,7 @@ collections:
     required: false
     widget: string
   - name: url
-    label: URL (e.g. /ai2026/)
+    label: URL (e.g. /MyCourse/)
     required: false
     widget: string
   - name: desc_en
