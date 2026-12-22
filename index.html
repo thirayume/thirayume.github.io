@@ -379,6 +379,15 @@ const DATA = { rotor:{en:[],th:[]}, facts:E2, expertise:E2, timeline:E2, topics:
    {photo:"assets/team/siripan.png",name:"Siripan Rajcharoensook",role:{en:"AI Trainer · Lecturer · Educational Leader",th:"วิทยากร AI · อาจารย์ · ผู้นำด้านการศึกษา"},link:"team/siripan.html"}
  ]};
 
+// "{{years}}" in content = full years since the first job (May 2008, GAS2008); "{{years:2009}}" = since another start.
+// Resolved here, live, so the figure moves on by itself every May without a rebuild.
+(function resolveYears(){
+  const now = new Date(), since = (y, m) => now.getFullYear() - y - ((now.getMonth() + 1) < m ? 1 : 0);
+  const re = /\{\{years(?::(\d{4})(?:-(\d{1,2}))?)?\}\}/g;
+  const fix = v => typeof v === "string" ? v.replace(re, (_, y, m) => String(y ? since(+y, +(m || 1)) : since(2008, 5)))
+    : Array.isArray(v) ? v.map(fix) : (v && typeof v === "object") ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fix(x)])) : v;
+  if (window.CVDATA) window.CVDATA = fix(window.CVDATA);
+})();
 // all facts come from content/*.md -> build/build_data.py -> assets/data.js (window.CVDATA)
 if (window.CVDATA) {
   const cd = window.CVDATA;

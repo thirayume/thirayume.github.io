@@ -24,8 +24,8 @@ about_title:
   en: Bridging code, research & business.
   th: เชื่อมโค้ด งานวิจัย และธุรกิจ
 about_p1:
-  en: 'I''m Thirayu Meererksom — a technologist with a rare triple background: advanced technology (AI & full-stack), medical research (Ph.D. in Translational Medicine), and business strategy (MBA). Over 15+ years I''ve shipped national-scale AI healthcare platforms, enterprise systems, and mobile products.'
-  th: 'ผม ถิรายุ มีฤกษ์สม — นักเทคโนโลยีที่มีพื้นฐานครบทั้งสามด้าน: เทคโนโลยีขั้นสูง (AI และ Full-Stack) งานวิจัยทางการแพทย์ (ปริญญาเอกเวชศาสตร์ปริวรรต) และกลยุทธ์ธุรกิจ (MBA) ตลอดกว่า 15 ปี ผมพัฒนาแพลตฟอร์ม AI สาธารณสุขระดับประเทศ ระบบองค์กร และแอปพลิเคชันมือถือ'
+  en: 'I''m Thirayu Meererksom — a technologist with a rare triple background: advanced technology (AI & full-stack), medical research (Ph.D. in Translational Medicine), and business strategy (MBA). Over {{years}} years I''ve shipped national-scale AI healthcare platforms, enterprise systems, and mobile products.'
+  th: 'ผม ถิรายุ มีฤกษ์สม — นักเทคโนโลยีที่มีพื้นฐานครบทั้งสามด้าน: เทคโนโลยีขั้นสูง (AI และ Full-Stack) งานวิจัยทางการแพทย์ (ปริญญาเอกเวชศาสตร์ปริวรรต) และกลยุทธ์ธุรกิจ (MBA) ตลอดกว่า {{years}} ปี ผมพัฒนาแพลตฟอร์ม AI สาธารณสุขระดับประเทศ ระบบองค์กร และแอปพลิเคชันมือถือ'
 about_p2:
   en: I've partnered with a Swiss healthcare firm for over a decade, advised SMEs as a certified coach, and trained thousands across Thai government agencies and universities — translating deep technical work into real-world impact.
   th: ผมเป็นพันธมิตรกับบริษัทสุขภาพในสวิตเซอร์แลนด์มากว่าทศวรรษ ให้คำปรึกษา SME ในฐานะโค้ชที่ได้รับการรับรอง และเป็นวิทยากรให้หน่วยงานรัฐและมหาวิทยาลัยทั่วประเทศ

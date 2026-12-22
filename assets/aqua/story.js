@@ -154,7 +154,7 @@
       if (buf) parts.length ? (parts[parts.length - 1] += buf) : parts.push(buf);
     } else parts = txt.split(/(?<=\s)/);
     wordCount = parts.length;
-    const hi = /(AI|Ph\.D\.|MBA|15\+|national-scale|ปริญญาเอก|ระดับประเทศ|Full-Stack)/;
+    const hi = /(AI|Ph\.D\.|MBA|\b\d{2}\+?(?=\s|$)|national-scale|ปริญญาเอก|ระดับประเทศ|Full-Stack)/;
     p.innerHTML = parts.map((w, i) => `<span class="w${hi.test(w) ? " hi" : ""}" style="--i:${i}">${esc(w)}</span>`).join("");
     $("#story-tag").textContent = s("story.tag");
     p.parentElement.style.setProperty("--n", wordCount);

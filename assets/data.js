@@ -17,7 +17,7 @@ window.CVDATA = {
     "2009–Present",
     "Senior Technical Partner (Remote)",
     "PEZZ AG, Switzerland",
-    "Sole technical partner for 15+ years; modernized legacy systems to cloud SaaS and iOS/Android with ~99.9% uptime across Europe."
+    "Sole technical partner for {{years:2009}}+ years; modernized legacy systems to cloud SaaS and iOS/Android with ~99.9% uptime across Europe."
    ],
    [
     "2011–2019",
@@ -67,7 +67,7 @@ window.CVDATA = {
     "2009–Present",
     "พันธมิตรด้านเทคนิคอาวุโส (ทางไกล)",
     "PEZZ AG ประเทศสวิตเซอร์แลนด์",
-    "พันธมิตรเทคนิคหลักกว่า 15 ปี ปรับระบบเดิมสู่คลาวด์ SaaS และ iOS/Android คงความเสถียรราว 99.9% ทั่วยุโรป"
+    "พันธมิตรเทคนิคหลักกว่า {{years:2009}} ปี ปรับระบบเดิมสู่คลาวด์ SaaS และ iOS/Android คงความเสถียรราว 99.9% ทั่วยุโรป"
    ],
    [
     "2011–2019",
@@ -3497,8 +3497,8 @@ window.CVDATA = {
    "th": "เชื่อมโค้ด งานวิจัย และธุรกิจ"
   },
   "about_p1": {
-   "en": "I'm Thirayu Meererksom — a technologist with a rare triple background: advanced technology (AI & full-stack), medical research (Ph.D. in Translational Medicine), and business strategy (MBA). Over 15+ years I've shipped national-scale AI healthcare platforms, enterprise systems, and mobile products.",
-   "th": "ผม ถิรายุ มีฤกษ์สม — นักเทคโนโลยีที่มีพื้นฐานครบทั้งสามด้าน: เทคโนโลยีขั้นสูง (AI และ Full-Stack) งานวิจัยทางการแพทย์ (ปริญญาเอกเวชศาสตร์ปริวรรต) และกลยุทธ์ธุรกิจ (MBA) ตลอดกว่า 15 ปี ผมพัฒนาแพลตฟอร์ม AI สาธารณสุขระดับประเทศ ระบบองค์กร และแอปพลิเคชันมือถือ"
+   "en": "I'm Thirayu Meererksom — a technologist with a rare triple background: advanced technology (AI & full-stack), medical research (Ph.D. in Translational Medicine), and business strategy (MBA). Over {{years}} years I've shipped national-scale AI healthcare platforms, enterprise systems, and mobile products.",
+   "th": "ผม ถิรายุ มีฤกษ์สม — นักเทคโนโลยีที่มีพื้นฐานครบทั้งสามด้าน: เทคโนโลยีขั้นสูง (AI และ Full-Stack) งานวิจัยทางการแพทย์ (ปริญญาเอกเวชศาสตร์ปริวรรต) และกลยุทธ์ธุรกิจ (MBA) ตลอดกว่า {{years}} ปี ผมพัฒนาแพลตฟอร์ม AI สาธารณสุขระดับประเทศ ระบบองค์กร และแอปพลิเคชันมือถือ"
   },
   "about_p2": {
    "en": "I've partnered with a Swiss healthcare firm for over a decade, advised SMEs as a certified coach, and trained thousands across Thai government agencies and universities — translating deep technical work into real-world impact.",
@@ -3528,7 +3528,7 @@ window.CVDATA = {
  "stats": {
   "en": [
    [
-    "15+",
+    "{{years}}+",
     "Years in technology"
    ],
    [
@@ -3546,7 +3546,7 @@ window.CVDATA = {
   ],
   "th": [
    [
-    "15+",
+    "{{years}}+",
     "ปีในสายเทคโนโลยี"
    ],
    [
@@ -4120,8 +4120,8 @@ window.CVDATA = {
    "th": "ผู้นำด้านเทคโนโลยี · นักวิจัยปัญญาประดิษฐ์ · ที่ปรึกษาการเปลี่ยนผ่านดิจิทัล"
   },
   "summary": {
-   "en": "Ph.D. researcher and full-stack technology leader with 15+ years bridging advanced technology (AI & software architecture) and business strategy (MBA). Proven record delivering national-scale AI healthcare platforms for Thai government agencies and enterprise solutions for global clients in Switzerland and the USA. Peer-reviewed author published in Scientific Reports (Nature portfolio).",
-   "th": "นักวิจัยระดับปริญญาเอกและผู้นำด้านเทคโนโลยีแบบ Full-Stack ประสบการณ์กว่า 15 ปี เชื่อมเทคโนโลยีขั้นสูง (AI และสถาปัตยกรรมซอฟต์แวร์) เข้ากับกลยุทธ์ธุรกิจ (MBA) มีผลงานพัฒนาแพลตฟอร์ม AI สาธารณสุขระดับประเทศให้ภาครัฐ และโซลูชันระดับองค์กรให้ลูกค้าต่างประเทศ มีผลงานตีพิมพ์ในวารสารนานาชาติ Scientific Reports (เครือ Nature)"
+   "en": "Ph.D. researcher and full-stack technology leader with {{years}}+ years bridging advanced technology (AI & software architecture) and business strategy (MBA). Proven record delivering national-scale AI healthcare platforms for Thai government agencies and enterprise solutions for global clients in Switzerland and the USA. Peer-reviewed author published in Scientific Reports (Nature portfolio).",
+   "th": "นักวิจัยระดับปริญญาเอกและผู้นำด้านเทคโนโลยีแบบ Full-Stack ประสบการณ์กว่า {{years}} ปี เชื่อมเทคโนโลยีขั้นสูง (AI และสถาปัตยกรรมซอฟต์แวร์) เข้ากับกลยุทธ์ธุรกิจ (MBA) มีผลงานพัฒนาแพลตฟอร์ม AI สาธารณสุขระดับประเทศให้ภาครัฐ และโซลูชันระดับองค์กรให้ลูกค้าต่างประเทศ มีผลงานตีพิมพ์ในวารสารนานาชาติ Scientific Reports (เครือ Nature)"
   },
   "phone": "+66 95-605-7324",
   "email": "thirayu.m@gmail.com",

@@ -16,6 +16,23 @@ def datekey(s):
     dm = re.search(r'\b(\d{1,2})\b', s); day = int(dm.group(1)) if dm else 0
     return (year, mon, day)
 
+# "{{years}}" = full years of experience since the first job (May 2008, the GAS2008 project);
+# "{{years:2009}}" / "{{years:2009-05}}" = full years since another start. The website keeps the tokens and
+# resolves them live in the browser (index.html), so the number moves on by itself every year; the CV
+# generators get them resolved here, at build time.
+import datetime
+CAREER_START = (2008, 5)
+_YEARS = re.compile(r"\{\{years(?::(\d{4})(?:-(\d{1,2}))?)?\}\}")
+def years_since(y, m, today=None):
+    t = today or datetime.date.today()
+    return t.year - y - (1 if t.month < m else 0)
+def resolve_years(v):
+    if isinstance(v, str):
+        return _YEARS.sub(lambda mo: str(years_since(int(mo.group(1)), int(mo.group(2) or 1)) if mo.group(1) else years_since(*CAREER_START)), v)
+    if isinstance(v, list): return [resolve_years(x) for x in v]
+    if isinstance(v, dict): return {k: resolve_years(x) for k, x in v.items()}
+    return v
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 PORT = os.path.join(ROOT, "assets")
@@ -107,7 +124,7 @@ FACT_LABELS = {"education":{"en":"Education","th":"การศึกษา"},"b
 def sget(k,lang): return site.get(k,{}).get(lang,"")
 
 with open(os.path.join(HERE, "data.json"), "w", encoding="utf-8") as f:
-    json.dump(data, f, ensure_ascii=False, indent=1)
+    json.dump(resolve_years(data), f, ensure_ascii=False, indent=1)
 
 # ---- portfolio data.js (shape expected by portfolio/index.html DATA overrides) ----
 def thumbpath(f):

@@ -3,8 +3,8 @@ name_en: Thirayu Meererksom
 name_th: ถิรายุ มีฤกษ์สม
 headline_en: Technology Leader · AI Researcher · Digital Transformation Consultant
 headline_th: ผู้นำด้านเทคโนโลยี · นักวิจัยปัญญาประดิษฐ์ · ที่ปรึกษาการเปลี่ยนผ่านดิจิทัล
-summary_en: Ph.D. researcher and full-stack technology leader with 15+ years bridging advanced technology (AI & software architecture) and business strategy (MBA). Proven record delivering national-scale AI healthcare platforms for Thai government agencies and enterprise solutions for global clients in Switzerland and the USA. Peer-reviewed author published in Scientific Reports (Nature portfolio).
-summary_th: นักวิจัยระดับปริญญาเอกและผู้นำด้านเทคโนโลยีแบบ Full-Stack ประสบการณ์กว่า 15 ปี เชื่อมเทคโนโลยีขั้นสูง (AI และสถาปัตยกรรมซอฟต์แวร์) เข้ากับกลยุทธ์ธุรกิจ (MBA) มีผลงานพัฒนาแพลตฟอร์ม AI สาธารณสุขระดับประเทศให้ภาครัฐ และโซลูชันระดับองค์กรให้ลูกค้าต่างประเทศ มีผลงานตีพิมพ์ในวารสารนานาชาติ Scientific Reports (เครือ Nature)
+summary_en: Ph.D. researcher and full-stack technology leader with {{years}}+ years bridging advanced technology (AI & software architecture) and business strategy (MBA). Proven record delivering national-scale AI healthcare platforms for Thai government agencies and enterprise solutions for global clients in Switzerland and the USA. Peer-reviewed author published in Scientific Reports (Nature portfolio).
+summary_th: นักวิจัยระดับปริญญาเอกและผู้นำด้านเทคโนโลยีแบบ Full-Stack ประสบการณ์กว่า {{years}} ปี เชื่อมเทคโนโลยีขั้นสูง (AI และสถาปัตยกรรมซอฟต์แวร์) เข้ากับกลยุทธ์ธุรกิจ (MBA) มีผลงานพัฒนาแพลตฟอร์ม AI สาธารณสุขระดับประเทศให้ภาครัฐ และโซลูชันระดับองค์กรให้ลูกค้าต่างประเทศ มีผลงานตีพิมพ์ในวารสารนานาชาติ Scientific Reports (เครือ Nature)
 phone: +66 95-605-7324
 email: thirayu.m@gmail.com
 email2: thirayu.m@kasira.biz

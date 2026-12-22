@@ -45,3 +45,10 @@ Outputs: `assets/data.js`, `assets/certs.js`, `cv/*.pdf`, `build/out/*.docx`, `b
 
 New certificates for the **All Certificates** page: upload the image in /admin → *All certificates (library)*,
 or on the local PC drop the file into `cv_build/assets/certificates/` and run `python cv_build/build_cert_library.py`.
+
+## Dynamic "years of experience"
+Write `{{years}}` in any content field instead of a fixed number — it means full years since the first job
+(May 2008, the GAS2008 project). `{{years:2009}}` or `{{years:2009-05}}` counts from another start.
+The website resolves the tokens live in the browser (index.html), so the figure moves on by itself every May;
+`build_data.py` resolves them into `build/data.json` for the CV/résumé generators (re-render PDFs to refresh).
+Examples: stats number `'{{years}}+'` → 18+ · "Over {{years}} years" · "กว่า {{years}} ปี".
