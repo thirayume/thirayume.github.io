@@ -28,6 +28,7 @@ main > section{position:relative;z-index:3;padding:clamp(80px,10vw,128px) 0}
   filter:drop-shadow(0 8px 30px rgba(133,206,209,.18))}
 html[data-theme="light"] .hero h1{background:linear-gradient(100deg,#06131A 0%,#0E3440 55%,#1C7479 100%);-webkit-background-clip:text;background-clip:text;filter:none}
 .hero__name{margin-top:16px;font-size:clamp(19px,2vw,27px);font-weight:400;color:var(--soft);letter-spacing:-.01em}
+.hero__name .th,.hero__name b{white-space:nowrap}
 .hero__name b{color:var(--ink);font-weight:500}
 .hero__name .th{color:var(--accent)}
 .hero__rotor{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:clamp(15px,1.3vw,17px);color:var(--mut)}

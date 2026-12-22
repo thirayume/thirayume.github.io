@@ -1,56 +1,77 @@
-# DESIGN.md — thirayume.github.io (Portfolio + My Courses)
+# DESIGN.md — AQUA SPLASH (thirayume.github.io + /ai2026)
 
-Tokens written down from the live site (Dec 2026). Both the portfolio (`index.html`) and My Courses (`/ai2026/index.html`) use these names; use the variables, never raw values. The planned "Aqua Splash" redesign (`cv_build/design/*.jpeg`) replaces this file after the Markdown migration.
+Liquid-glass, underwater design system shared by the portfolio and My Courses (`/ai2026`).
+References: `cv_build/design/*.jpeg` (Main, ai2026, animations, ecosystem, light).
+
+**Source of truth:** `assets/aqua/aqua-theme.css`, `aqua-ui.js`, `ambient.js` in this repo.
+`cv_build/sync_aqua_theme.py` copies them to `ai2026/assets/aqua/` (`--check` exits 1 when stale). Edit here only.
+Always use the variables, never raw values.
 
 ## Feeling
-Calm, technical and trustworthy: a researcher-engineer's site. Dark navy by default, with one blue for actions and one teal for highlights.
+Calm and luminous, like deep water: obsidian-teal depth, aqua light, frosted glass with a thin specular edge.
+Motion is slow and physical (springs, ripples, drift), never bouncy.
 
 ## Color
 
 | Token | Dark (default) | Light | Role |
 |---|---|---|---|
-| `--bg` | `#0b1626` | `#f5f8fc` | Page background |
-| `--bg2` | `#0f2038` | `#eef3fa` | Alternate section background |
-| `--card` | `#13243f` | `#ffffff` | Cards, chips, buttons (secondary) |
-| `--ink` | `#eaf1fb` | `#142035` | Headings, body text |
-| `--soft` | `#9fb3cf` | `#41506a` | Secondary text, descriptions |
-| `--mut` | `#6f86a6` | `#74859f` | Meta text (dates, clients); use only at ≥ 13px |
-| `--line` | `rgba(255,255,255,.09)` | `rgba(15,35,70,.10)` | Borders, dividers |
-| `--accent` | `#3b8fe0` | `#3b8fe0` | Primary: buttons, links, eyebrow, active filter |
-| `--accent2` | `#5fd0c8` | `#5fd0c8` | Highlight: focus ring, "Featured", demo links, free badge |
+| `--bg` / `--bg2` | `#06131A` / `#0C222D` | `#F2FAFB` / `#E4F4F6` | Page / alternate surfaces |
+| `--glass` | `rgba(12,34,45,.52)` | `rgba(255,255,255,.58)` | Frosted cards (with `backdrop-filter`) |
+| `--glass-strong` | `rgba(12,34,45,.78)` | `rgba(255,255,255,.82)` | Menus, lite tier (no blur) |
+| `--ink` | `#E8F7F8` | `#06131A` | Headings, body |
+| `--soft` / `--mut` | `#A7C6CB` / `#6F939B` | `#2E4A53` / `#5A7780` | Secondary / meta text |
+| `--accent` | `#85CED1` | `#1C7479` | Text-safe accent (links, eyebrows) |
+| `--aq-aqua` | `#85CED1` | same | Fills: primary button, active chip, dots |
+| `--aq-cyan` | `#B8F2F5` | same | Luminous highlight, specular edge |
+| `--line` / `--line-strong` | aqua 16% / 34% | teal 22% / 42% | Borders |
 
-- One primary (`--accent`) and one accent (`--accent2`); no other hues. Status colors are not needed yet.
-- Text contrast: `--ink` and `--soft` on `--bg` pass 4.5:1 in both themes. `--mut` is for meta text only.
+- Text on aqua fills is always `--on-accent` (`#06131A`).
+- Light mode swaps the accent to deep teal `#1C7479` for AA contrast.
+- Theme lives in `localStorage.theme` (`dark`|`light`, default dark) and is shared by both sites. Language uses `localStorage.lang`: the portfolio defaults to `en`, ai2026 to `th`.
 
 ## Typography
-- Families: `--sans` = Inter + Noto Sans Thai (body); `--disp` = Sora + Noto Sans Thai (headings, numbers). In Thai mode Noto Sans Thai leads.
-- Scale (px): 52 hero · 36–40 section title (`h2.sec`) · 20 card title (featured) · 18 card title · 16–17 body/lead · 14.5 card text · 13 meta/eyebrow · 12 tags.
-- Weights: 400 body, 600 buttons/labels, 700 titles, 800 hero/display.
-- Eyebrow: 13px, 700, uppercase, letter-spacing .22em, `--accent`.
-- Line length: lead paragraphs max ~680px.
+- One family: **Prompt** 300–700 (Latin + Thai). `--sans` = `--disp`.
+- Display tracking `-0.03em` (`--track-disp`); Thai eyebrows and tags drop the wide tracking.
+- Fluid sizes: `--fs-hero` clamp(52px, 7.4vw, 124px) · `--fs-h2` clamp(28px, 3.6vw, 46px) · `--fs-lead` clamp(15.5px, 1.35vw, 18.5px).
+- Hero H1 uses gradient text and `nowrap`. Body text never uses gradients.
 
-## Spacing & layout
-- Base unit 4px; common gaps 8 / 12 / 16 / 20 / 24 / 36px.
-- Content width `--maxw` = 1120px, side padding 24px.
-- Sections: ~96px vertical padding; alternate `--bg` / `--bg2`.
-- Grids: `cards3` (3 → 1 column under 900px), `cards2`.
+## Glass
+- `.aq-glass`: `--glass` + blur(16px) saturate(140%) + shadow. The 1px specular border is a `::before` gradient (`--spec-a → --spec-b → --spec-c`) masked to a ring.
+- `.is-glow` adds the aqua halo (active/featured).
+- `[data-aq-tilt]` gives a ±4° pointer tilt plus a cursor sheen (`aqua-ui.js`). Off on touch devices and with reduced motion.
 
-## Shape & depth
-- Radius: `--r` = 18px (cards), 10–12px (images, small boxes), 999px (pills: buttons, chips, tags, filters).
-- One shadow: primary button glow `0 8px 24px -8px var(--accent)`. Cards use borders, not shadows; hover = lift 4px + accent-tinted border.
+## Depth layers (portfolio hero)
+| Layer | Content | Parallax |
+|---|---|---|
+| L0 | caustics (half-res render target, also the transmission background) | 0.2× |
+| L1 | glass ribbons hugging the portrait | 0.5× |
+| L2 | cut-out portrait, counter-tilt + rim light | 1.0× |
+| L3 | droplets / bokeh (`#aq-front`) | 1.35× |
+| L4 | bento glass cards, ±4° tilt + sheen | DOM |
 
-## Components
-- **Buttons:** `.btn` pill on `--card` with `--line` border (secondary); `.btn.primary` blue gradient, white text; `.btn.sm` for compact. Focus: 2px `--accent2` outline, 3px offset.
-- **Nav:** text links in `--soft`; "My Courses" is the only outlined pill (`.navcta`). Under 900px it collapses to the burger menu.
-- **Filters:** pill buttons (`.gfilters`), active = `--accent` fill.
-- **Cards:** `.card` with optional 16:9 screenshot (click opens lightbox), category tag, title, text, links (`.plinks`, `--accent2`), tags. Featured projects: teal-tinted border + "★ Featured".
-- **Lists:** `.docrow` / `.honor` = date column + text, divided by `--line`.
-- **Lightbox:** dark overlay, close is a `<button>` with `aria-label`, image `alt` = caption.
+- 3D (`hero3d.js`, three.js r188 vendored, importmap) lazy-loads after text and portrait. The camera follows a Catmull-Rom spline Hero → About → Projects → Hubs → Contact; the sculpture always stays on the right.
+- Sub-pages and ai2026 use `ambient.js`: one raw-WebGL fullscreen pass (caustics + bubbles), no three.js.
 
-## Imagery & icons
-- Real screenshots only (cropped to the app, no browser chrome, no personal data). Confidential projects get no image.
-- Icons: emoji in expertise/membership cards (legacy); My Courses uses text badges. Do not add a second icon set.
-- Social preview: 1200×630, navy background, white title, teal pill (see `/ai2026/assets/og-courses.png`).
+## Quality tiers (`AQ.tier`)
+- **full**: transmission/dispersion glass, 64 droplets, front layer, DPR ≤ 2 (adaptive).
+- **lite** (touch, < 820px, ≤ 4 cores, < 4 GB): no transmission, 30 droplets, no blur on glass, scroll-only parallax.
+- **static** (`prefers-reduced-motion`): CSS poster (`.aq-bg-static`), single still frame, no tilt or reveal.
+- All animation pauses when the tab is hidden. Sound is off by default (`localStorage["aq-sound"]`) and no AudioContext is created before a gesture.
+
+## Components (aqua-theme.css)
+`.aq-topbar` (floating frosted bar; nav collapses to `.aq-burger` ≤ 1100px) · `.aq-back` · `.aq-brand` + `.aq-dot` · `.aq-switcher` (sub-site menu) · `.aq-iconbtn` · `.aq-btn` / `--primary` / `--sm` · `.aq-pill` · `.aq-chip` (`aria-pressed`) · `.aq-tag` · `.aq-search` + `.aq-kbd` · `.aq-eyebrow` · `.aq-h2` · `.aq-lead` · `.aq-reveal`.
+
+- `html.aq-embed` opts a page out of the margin/padding/link reset. The Day 0 course uses it because its own stylesheet relies on browser defaults.
+- ai2026 chrome comes from `ai2026/assets/site.js`: the top bar (← Portfolio · Courses · Prompt Library · Tools · switcher · theme · TH/EN) and footer. Links resolve from the script's own URL, so the pages work under any sub-path.
+
+## Imagery
+- Real screenshots only; confidential projects get no image. The hero portrait is a transparent WebP cut-out (`portrait.webp`, `portrait-sm.webp` ≤ 820px).
+- OG images are 1200×630, rendered from `cv_build/og_template.html` (modes `main`, `courses`) by `render_brand_assets.py og`.
 
 ## Don'ts
-Purple-blue gradients, glassmorphism, gradient text, emoji as primary icons in new components, more than one accent color.
+- Fake data or mockup copy (model names, copy counters, version badges).
+- Purple or other hues outside the aqua family (semantic red/amber only inside Day 0 games).
+- Gradient body text.
+- Glass on glass more than two levels deep.
+- Animation that ignores reduced motion.
+- Sound on by default.
