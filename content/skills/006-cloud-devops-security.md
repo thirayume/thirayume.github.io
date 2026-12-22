@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 7
 include: true
 group_en: Cloud, DevOps & Security
 group_th: คลาวด์ DevOps และความปลอดภัย

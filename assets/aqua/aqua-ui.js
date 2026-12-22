@@ -9,10 +9,29 @@
   var AQ = window.AQ = window.AQ || {};
 
   /* ---- quality tier: full | lite | static ---- */
+  // GPU name (WebGL debug info) — older Intel UHD/HD/Iris iGPUs and software renderers can't hold 60fps with the
+  // full-screen glass + backdrop blur, so they start in "lite". Chrome on dual-GPU laptops usually runs on the iGPU.
+  AQ.gpu = (function () {
+    try {
+      var c = document.createElement("canvas"), g = c.getContext("webgl");
+      if (!g) return "";
+      var d = g.getExtension("WEBGL_debug_renderer_info"), r = String(d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER) || "");
+      var l = g.getExtension("WEBGL_lose_context"); l && l.loseContext();
+      return r;
+    } catch (e) { return ""; }
+  })();
+  var WEAK_GPU = /SwiftShader|llvmpipe|Basic Render|Microsoft Basic|Intel.{0,24}?(UHD|HD Graphics|Iris)|Mali|Adreno|PowerVR/i;
   AQ.tier = (function () {
     if (mqReduce.matches) return "static";
+    // manual override: ?fx=full|lite|static (remembered), ?fx=auto clears it
+    var q = (location.search.match(/[?&]fx=(full|lite|static|auto)\b/) || [])[1];
+    try { if (q === "auto") localStorage.removeItem("aq-fx"); else if (q) localStorage.setItem("aq-fx", q); } catch (e) {}
+    var forced = null; try { forced = localStorage.getItem("aq-fx"); } catch (e) {}
+    if (forced) return forced;
+    // the 3D scene stepped itself down on an earlier visit (slow frames) — start light for a few days
+    try { if (+localStorage.getItem("aq-fx-slow") > Date.now() - 3 * 864e5) return "lite"; } catch (e) {}
     var mem = navigator.deviceMemory || 8, cores = navigator.hardwareConcurrency || 8;
-    if (coarse || window.innerWidth < 820 || mem < 4 || cores <= 4) return "lite";
+    if (coarse || window.innerWidth < 820 || mem < 4 || cores <= 4 || WEAK_GPU.test(AQ.gpu)) return "lite";
     return "full";
   })();
   if (AQ.tier !== "full") root.classList.add("aq-lite");

@@ -54,7 +54,12 @@ Motion is slow and physical (springs, ripples, drift), never bouncy.
 
 ## Quality tiers (`AQ.tier`)
 - **full**: transmission/dispersion glass (transmission pass at ½ resolution), 40 droplets, DPR ≤ 1.5, adaptive DPR steps down only (never back up — no buffer thrash).
-- **lite** (touch, < 820px, ≤ 4 cores, < 4 GB): no transmission, 30 droplets, no blur on glass, scroll-only parallax.
+- **lite** (touch, < 820px, ≤ 4 cores, < 4 GB, or a weak GPU — Intel UHD/HD/Iris, software renderers, mobile GPUs, read from
+  `WEBGL_debug_renderer_info` in `aqua-ui.js`): no transmission, no blur on glass, 30fps, and while the page is being scrolled
+  the 3D layer redraws at ~20fps so the compositor keeps scrolling smooth (Chrome on dual-GPU laptops runs on the iGPU).
+- **runtime step-down**: in full tier, if frames stay slower than ~40fps the scene first drops to DPR 1, then switches to the
+  lite look (materials swapped, blur off) and remembers that for 3 days (`localStorage["aq-fx-slow"]`).
+- Test override: `?fx=full`, `?fx=lite`, `?fx=static` (remembered), `?fx=auto` to clear. `AQ3D.fps` / `AQ3D.degraded` in the console.
 - **static** (`prefers-reduced-motion`): CSS poster (`.aq-bg-static`), single still frame, no tilt or reveal.
 - All animation pauses when the tab is hidden. Sound is off by default (`localStorage["aq-sound"]`) and no AudioContext is created before a gesture.
 

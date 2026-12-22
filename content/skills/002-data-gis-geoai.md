@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 3
 include: true
 group_en: Data, GIS & GeoAI
 group_th: ข้อมูล GIS และ GeoAI

@@ -1,5 +1,5 @@
 ---
-order: 9
+order: 10
 include: true
 group_en: Delivery & Strategy
 group_th: การบริหารงานและกลยุทธ์

@@ -94,6 +94,7 @@
           <a href="https://www.linkedin.com/in/thirayume" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">in</a>
           <a href="https://orcid.org/0000-0001-6414-3607" target="_blank" rel="noopener" title="ORCID" aria-label="ORCID">iD</a>
           <a href="https://github.com/thirayume" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">GH</a>
+          <a href="https://lin.ee/O83WAG3" target="_blank" rel="noopener" title="LINE Official Account" aria-label="LINE Official Account"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.2-9 7.2 0 3.6 3.2 6.6 7.5 7.1l-.4 2.4c-.1.5.4.8.8.6 2.7-1.6 6.9-4.3 8.5-6.6.9-1.1 1.6-2.2 1.6-3.5 0-4-4-7.2-9-7.2Z"/><path d="M7.6 9.2v3.4h1.8M11 9.2v3.4M13 12.6V9.2l2.4 3.4V9.2M19 9.2h-1.8v3.4H19M17.2 10.9H19" stroke-width="1.2" stroke-linecap="round"/></svg></a>
           <a href="mailto:thirayu.m@gmail.com" title="Email" aria-label="Email">✉</a>
         </div>
       </div>
@@ -308,6 +309,7 @@
       <p class="aq-lead" data-i18n="ct.sub"></p>
       <div class="row">
         <a class="aq-btn aq-btn--primary" href="mailto:thirayu.m@gmail.com">✉ thirayu.m@gmail.com</a>
+        <a class="aq-btn" href="https://lin.ee/O83WAG3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.2-9 7.2 0 3.6 3.2 6.6 7.5 7.1l-.4 2.4c-.1.5.4.8.8.6 2.7-1.6 6.9-4.3 8.5-6.6.9-1.1 1.6-2.2 1.6-3.5 0-4-4-7.2-9-7.2Z"/><path d="M7.6 9.2v3.4h1.8M11 9.2v3.4M13 12.6V9.2l2.4 3.4V9.2M19 9.2h-1.8v3.4H19M17.2 10.9H19" stroke-width="1.2" stroke-linecap="round"/></svg> LINE OA</a>
         <a class="aq-btn" href="https://www.linkedin.com/in/thirayume" target="_blank" rel="noopener">in LinkedIn</a>
         <a class="aq-btn" id="cvbtn2" href="cv/Thirayu_Meererksom_CV_EN.pdf" target="_blank" rel="noopener">⬇ <span data-i18n="ct.cv"></span></a>
       </div>
@@ -316,7 +318,7 @@
       <div class="avail__head">
         <div><div class="aq-eyebrow" data-i18n="avail.title"></div><p class="avail__sub" data-i18n="avail.sub"></p></div>
       </div>
-      <div class="avail__frame"><iframe id="cal" title="Availability — free / busy" loading="lazy" referrerpolicy="no-referrer" src="about:blank"></iframe></div>
+      <div class="avail__frame"><iframe id="cal" title="Availability — free / busy" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="about:blank"></iframe></div>
       <a class="avail__open" id="cal-open" href="#" target="_blank" rel="noopener" data-i18n="avail.open"></a>
     </div>
   </div>
@@ -434,7 +436,7 @@ function apply(){
 }
 function renderBento(){
   const feat = L("projects").filter(p=>p[5]).slice(0,2);
-  $("#bento-proj").innerHTML = feat.map(p=>`<span class="bthumb">${p[6]?`<img src="${esc(p[6])}" alt="" loading="lazy">`:`<i class="glyph"></i>`}<span>${esc(p[1])}</span></span>`).join("");
+  $("#bento-proj").innerHTML = feat.map(p=>`<span class="bthumb">${p[6]?`<img src="${esc(p[6])}" alt="" loading="lazy" decoding="async">`:`<i class="glyph"></i>`}<span>${esc(p[1])}</span></span>`).join("");
   $("#bento-chips").innerHTML = L("expertise").slice(0,6).map(e=>`<span title="${esc(e[1])}">${esc(String(e[1]).split(/\s+(?:&|และ)\s+/)[0])}</span>`).join("");
   if (DATA.cert_count) $("#bento-certn").textContent = DATA.cert_count;
 }
@@ -469,7 +471,7 @@ function render(){
   $("#topics").innerHTML = L("topics").map(t=>`<li>${t}</li>`).join("");
   $("#member-cards").innerHTML = L("members").map(([ic,h,o])=>`<div class="card" data-aq-tilt="3"><div class="ic">${ic}</div><h3>${h}</h3><p>${o}</p></div>`).join("");
   const team=DATA.team||[]; document.getElementById("team").style.display = team.length ? "" : "none";
-  $("#team-cards").innerHTML = team.map(t=>{const nm=(t.name&&t.name[lang])||t.name; return `<a class="teamcard card" data-aq-tilt="3" href="${t.link}"><img src="${t.photo}" alt="${esc(nm)}" loading="lazy"><div><div class="tn">${nm}</div><div class="tr">${t.role[lang]}</div></div><span class="arr">&#8594;</span></a>`;}).join("");
+  $("#team-cards").innerHTML = team.map(t=>{const nm=(t.name&&t.name[lang])||t.name; return `<a class="teamcard card" data-aq-tilt="3" href="${t.link}"><img src="${t.photo}" alt="${esc(nm)}" loading="lazy" decoding="async"><div><div class="tn">${nm}</div><div class="tr">${t.role[lang]}</div></div><span class="arr">&#8594;</span></a>`;}).join("");
   if (DATA.education) $("#edu-list").innerHTML = L("education").map(([t,o,y])=>`<div class="eduitem"><div class="ed-y">${y}</div><div class="ed-t">${t}</div><div class="ed-o">${o}</div></div>`).join("");
   if (DATA.certifications) $("#cert-list").innerHTML = L("certifications").map(c=>`<span class="cc">${c}</span>`).join("");
   if (DATA.consulting) $("#consulting-list").innerHTML = L("consulting").map(([role,client,topic,period])=>`<div class="crow"><div class="crh"><span class="crr">${role}</span><span class="crp">${period||""}</span></div><div class="crc">${client}</div>${topic?`<div class="crt">${topic}</div>`:""}</div>`).join("");
@@ -532,7 +534,7 @@ function renderGrid(){
   if(galPage>=pages) galPage=0;
   const slice=items.slice(galPage*GAL_PER, galPage*GAL_PER+GAL_PER);
   $("#ggrid").innerHTML=slice.map(g=>{ const cap=gcap(g), idx=gal.indexOf(g);
-    return `<div class="gcard" data-i="${idx}" tabindex="0"><span class="badge2">${g.category||""}</span><img loading="lazy" src="${g.thumb||g.file}" alt="${esc(cap)}">${cap?`<div class="cap">${cap}</div>`:""}</div>`; }).join("");
+    return `<div class="gcard" data-i="${idx}" tabindex="0"><span class="badge2">${g.category||""}</span><img loading="lazy" decoding="async" src="${g.thumb||g.file}" alt="${esc(cap)}">${cap?`<div class="cap">${cap}</div>`:""}</div>`; }).join("");
   $("#ggrid").querySelectorAll(".gcard").forEach(c=>{ c.onclick=()=>openLight(+c.dataset.i); c.onkeydown=e=>{ if(e.key==="Enter") openLight(+c.dataset.i); }; });
   pagerControls($("#gpager"),galPage,pages,galGo);
   galAuto();
@@ -570,7 +572,7 @@ function projCard([cat,h,p,tags,links,feat,img]){
   const lk=links.length?`<div class="plinks">${links.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l||T("proj.demo"))} &#8599;</a>`).join("")}</div>`:"";
   const tg=`<div class="tags">${(tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`;
   const meta=`<div class="pmeta"><span class="aq-tag">${esc(cat)}</span>${feat?`<span class="featb">★ ${T("proj.feat")}</span>`:""}</div>`;
-  return `<div class="card${feat?' feat':''}${mini?' mini':''}" data-aq-tilt="3">${img?`<img class="pimg" loading="lazy" src="${esc(img)}" alt="${esc(h)}" data-full="${esc(img)}">`:""}${meta}<h3>${h}</h3><p>${p}</p>${lk}${tg}</div>`;
+  return `<div class="card${feat?' feat':''}${mini?' mini':''}" data-aq-tilt="3">${img?`<img class="pimg" loading="lazy" decoding="async" src="${esc(img)}" alt="${esc(h)}" data-full="${esc(img)}">`:""}${meta}<h3>${h}</h3><p>${p}</p>${lk}${tg}</div>`;
 }
 function renderProjects(){
   const items=projItems(), pages=Math.max(1,Math.ceil(items.length/PROJ_PER));

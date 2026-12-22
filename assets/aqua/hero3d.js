@@ -110,8 +110,8 @@ function glassMaterial(params, kind) {
   m.customProgramCacheKey = () => "aq-" + kind + (params.transmission ? "-t" : "-o");
   return m;
 }
-function glassParams(extra) {
-  return FULL
+function glassParams(extra, full = FULL) {
+  return full
     ? Object.assign({ color: 0xffffff, metalness: 0, roughness: .05, transmission: 1, thickness: 1.1, ior: 1.33, dispersion: 4.5,
         attenuationColor: new THREE.Color("#85CED1"), attenuationDistance: 5.5, specularIntensity: 1, clearcoat: 1, clearcoatRoughness: .05,
         iridescence: .18, iridescenceIOR: 1.3, envMapIntensity: 1.3 }, extra)
@@ -377,10 +377,27 @@ function applyTheme() {
 /* FRONT LAYER: droplets/bokeh are pure CSS now (.hero__drops) — a second WebGL context cost ~4ms/frame */
 const front = null;
 
+/* runtime step-down to the lite look, for GPUs that pass detection but can't keep up */
+function degrade() {
+  if (degraded) return; degraded = true;
+  const swap = (mesh, mat) => { const old = mesh.material; mesh.material = mat; if (old !== mat && !swapped.has(old)) { swapped.add(old); old.dispose(); } };
+  const swapped = new Set();
+  const liteRibbon = glassMaterial(glassParams({}, false), "ribbon");
+  swap(blob, glassMaterial(glassParams(undefined, false), "blob"));
+  swap(drops, glassMaterial({ color: new THREE.Color("#dff7f8"), metalness: .05, roughness: .04, transparent: true, opacity: .7, envMapIntensity: 1.8, clearcoat: 1 }, "drop"));
+  scene.traverse((o) => { if (o.material === ribbonMat) swap(o, liteRibbon); });
+  minDt = 1000 / 30;
+  document.documentElement.classList.add("aq-lite"); AQ.tier = "lite";
+  try { localStorage.setItem("aq-fx-slow", String(Date.now())); } catch (e) {}
+  console.info("[aqua] slow frames — switched to the lite look");
+}
+
 /* ================================================================== LOOP */
 const tilt = { x: 0, y: 0, vx: 0, vy: 0 };
 let t0 = performance.now(), last = t0, running = true, raf = 0, slowFrames = 0, frameAvg = 16, intro = 0, readyShown = false;
-const minDt = FULL ? 0 : 1000 / 30;
+let minDt = FULL ? 0 : 1000 / 30, warm = 0, degraded = !FULL;
+let scrollUntil = 0, scrollHold = 1000 / 20;
+addEventListener("scroll", () => { scrollUntil = performance.now() + 160; }, { passive: true });
 const m4 = new THREE.Matrix4(), cv = new THREE.Vector3();
 
 const lastVars = {};
@@ -390,13 +407,22 @@ function frame(now) {
   raf = requestAnimationFrame(frame);
   const rawDt = now - last;
   if (rawDt < minDt) return;
+  // lite: while the page is being scrolled, the full-screen canvas redraw competes with the compositor on weak GPUs —
+  // redraw it far less often then, and let the camera glide to the new position once scrolling settles
+  const scrolling = now < scrollUntil;
+  if (scrolling && degraded && rawDt < scrollHold) return;
   last = now;
   const dt = Math.min(rawDt, 50) / 1000, t = (now - t0) / 1000;
-  frameAvg = lerp(frameAvg, rawDt, .05);
+  if (!scrolling || !degraded) frameAvg = lerp(frameAvg, rawDt, .05);
 
-  // adaptive resolution: step DPR down (never back up — flapping reallocates buffers and stutters)
-  if (frameAvg > 22 && dpr > 1) { if (++slowFrames > 120) { dpr = Math.max(1, dpr - .25); renderer.setPixelRatio(dpr); measure(); slowFrames = 0; frameAvg = 16; } }
-  else slowFrames = 0;
+  // adaptive quality (never steps back up — flapping reallocates buffers and stutters):
+  // 1) DPR down to 1, 2) if frames are still slow, drop to the lite look (no transmission, no backdrop blur, 30fps)
+  if (++warm > 150 && frameAvg > 24 && (dpr > 1 || !degraded)) {
+    if (++slowFrames > 90) {
+      if (dpr > 1) { dpr = 1; renderer.setPixelRatio(dpr); measure(); } else degrade();
+      slowFrames = 0; frameAvg = 16;
+    }
+  } else slowFrames = 0;
 
   ptr.lerp(ptrN, .08);
   shared.uTime.value = t; shared.uShockT.value += dt;
@@ -471,4 +497,4 @@ applyTheme();
 splineAt(window.scrollY); Object.assign(camNow, camTarget);
 raf = requestAnimationFrame(frame);
 if (!frontCv || !front) frontCv && frontCv.remove();
-window.AQ3D = { renderer, scene, camera, get dpr() { return dpr; }, get fps() { return Math.round(1000 / frameAvg); } };
+window.AQ3D = { renderer, scene, camera, degrade, start, stop, set scrollHold(v) { scrollHold = v; }, setDpr(v) { dpr = v; renderer.setPixelRatio(v); measure(); }, get dpr() { return dpr; }, get fps() { return Math.round(1000 / frameAvg); }, get degraded() { return degraded; } };

@@ -526,3 +526,5 @@ html[lang="th"] .svc__lbl{letter-spacing:.04em;font-size:12.5px}
 html:not([data-theme="light"]) .avail__frame iframe{filter:invert(.9) hue-rotate(180deg) saturate(.85)}
 html:not([data-theme="light"]) .avail__frame{background:#161a1c}
 .avail__open{align-self:flex-end;font-size:13px;color:var(--accent)}
+
+html.aq-lite .dive-pill{-webkit-backdrop-filter:none;backdrop-filter:none}

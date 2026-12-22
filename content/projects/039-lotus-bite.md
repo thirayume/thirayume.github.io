@@ -11,5 +11,5 @@ link:
 - label: ''
   url: https://lotus-bite.vercel.app/
 featured: false
-image: ''
+image: projects/lotus-bite.jpg
 ---

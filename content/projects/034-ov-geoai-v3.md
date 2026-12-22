@@ -16,5 +16,5 @@ link:
 - label: ''
   url: https://ov-geoai-v3.streamlit.app/
 featured: true
-image: ''
+image: projects/ov-geoai.jpg
 ---

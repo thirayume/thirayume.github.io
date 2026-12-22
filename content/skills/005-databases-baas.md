@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 6
 include: true
 group_en: Databases & BaaS
 group_th: ฐานข้อมูลและ BaaS

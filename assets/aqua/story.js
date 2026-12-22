@@ -121,7 +121,7 @@
       const yrs = typeof E.yrs === "function" ? E.yrs() : E.yrs;
       const ev = EVIDENCE[E.n].map((f, j) => {
         const gi = galIndex(f), cap = galCap(gi), g = (DATA.gallery || [])[gi];
-        return g ? `<button class="era__ev ev${j}" type="button" data-gi="${gi}" title="${esc(cap)}"><img src="${esc(g.thumb || g.file)}" alt="${esc(cap)}" loading="lazy"><span>${esc(cap)}</span></button>` : "";
+        return g ? `<button class="era__ev ev${j}" type="button" data-gi="${gi}" title="${esc(cap)}"><img src="${esc(g.thumb || g.file)}" alt="${esc(cap)}" loading="lazy" decoding="async"><span>${esc(cap)}</span></button>` : "";
       }).join("");
       return `<article class="era" data-era="${E.n}" data-scene="pass">
         <div class="era__pin"><div class="era__panel">

@@ -87,7 +87,7 @@ function page1(lang) {
 </div>`;
 }
 
-const SKILL_MAX = 6;
+const SKILL_MAX = 5;
 
 function page2(lang) {
   const cons = DJ.consulting.map(c => `

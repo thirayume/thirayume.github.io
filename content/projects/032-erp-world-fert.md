@@ -17,5 +17,5 @@ tags:
 - Winspeed
 - Truckscale
 featured: false
-image: ''
+image: projects/worldfert.jpg
 ---

@@ -123,7 +123,7 @@ window.CVDATA = {
      ]
     ],
     true,
-    ""
+    "assets/projects/urbanheat.jpg"
    ],
    [
     "AI & Healthcare",
@@ -144,7 +144,7 @@ window.CVDATA = {
      ]
     ],
     true,
-    ""
+    "assets/projects/ov-geoai.jpg"
    ],
    [
     "Cybersecurity",
@@ -192,7 +192,7 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "assets/projects/worldfert.jpg"
    ],
    [
     "Enterprise & FinTech",
@@ -622,7 +622,7 @@ window.CVDATA = {
      ]
     ],
     false,
-    ""
+    "assets/projects/lotus-bite.jpg"
    ],
    [
     "Prototypes & Open Source",
@@ -781,7 +781,7 @@ window.CVDATA = {
      ]
     ],
     true,
-    ""
+    "assets/projects/urbanheat.jpg"
    ],
    [
     "AI & Healthcare",
@@ -802,7 +802,7 @@ window.CVDATA = {
      ]
     ],
     true,
-    ""
+    "assets/projects/ov-geoai.jpg"
    ],
    [
     "Cybersecurity",
@@ -850,7 +850,7 @@ window.CVDATA = {
     ],
     [],
     false,
-    ""
+    "assets/projects/worldfert.jpg"
    ],
    [
     "Enterprise & FinTech",
@@ -1280,7 +1280,7 @@ window.CVDATA = {
      ]
     ],
     false,
-    ""
+    "assets/projects/lotus-bite.jpg"
    ],
    [
     "Prototypes & Open Source",
@@ -3354,6 +3354,10 @@ window.CVDATA = {
     "LLM apps & prompt engineering, AI agents & workflow automation (n8n), Custom GPTs / Gemini Gems, chatbots (Dialogflow, LINE), Computer Vision (YOLO, PyTorch, TensorFlow), Deep Learning, NLP"
    ],
    [
+    "Local AI & On-Prem LLMs",
+    "llama.cpp / llama-server, Ollama, Open WebUI, OpenCode, OpenBot, NVIDIA DGX Spark, Apple Silicon (macOS), Docker deployments, private RAG & coding agents — data stays in-house"
+   ],
+   [
     "Data, GIS & GeoAI",
     "Python data stack (Jupyter), time-series forecasting (SARIMA), epidemiological modelling, BI dashboards (Power BI, Looker Studio), PostGIS, MapLibre GL, Leaflet, OGC API / STAC, Streamlit, climate data (CMIP6)"
    ],
@@ -3363,7 +3367,7 @@ window.CVDATA = {
    ],
    [
     "Backend & APIs",
-    ".NET (C#, VB.NET), Node.js / Express, Python (FastAPI, Flask), PHP (Laravel), Java; REST, WebSockets (Socket.IO), LINE LIFF / Messaging API, payments, passkeys"
+    ".NET (C#, VB.NET), Node.js / Express, Rust, Python (FastAPI, Flask), PHP (Laravel), Java; REST, WebSockets (Socket.IO), LINE LIFF / Messaging API, payments, passkeys"
    ],
    [
     "Databases & BaaS",
@@ -3392,6 +3396,10 @@ window.CVDATA = {
     "LLM apps & prompt engineering, AI agents & workflow automation (n8n), Custom GPTs / Gemini Gems, chatbots (Dialogflow, LINE), Computer Vision (YOLO, PyTorch, TensorFlow), Deep Learning, NLP"
    ],
    [
+    "Local AI และ LLM ในองค์กร (On-Premise)",
+    "llama.cpp / llama-server, Ollama, Open WebUI, OpenCode, OpenBot, NVIDIA DGX Spark, Apple Silicon (macOS), Docker deployments, private RAG & coding agents — data stays in-house"
+   ],
+   [
     "ข้อมูล GIS และ GeoAI",
     "Python data stack (Jupyter), time-series forecasting (SARIMA), epidemiological modelling, BI dashboards (Power BI, Looker Studio), PostGIS, MapLibre GL, Leaflet, OGC API / STAC, Streamlit, climate data (CMIP6)"
    ],
@@ -3401,7 +3409,7 @@ window.CVDATA = {
    ],
    [
     "Backend และ API",
-    ".NET (C#, VB.NET), Node.js / Express, Python (FastAPI, Flask), PHP (Laravel), Java; REST, WebSockets (Socket.IO), LINE LIFF / Messaging API, payments, passkeys"
+    ".NET (C#, VB.NET), Node.js / Express, Rust, Python (FastAPI, Flask), PHP (Laravel), Java; REST, WebSockets (Socket.IO), LINE LIFF / Messaging API, payments, passkeys"
    ],
    [
     "ฐานข้อมูลและ BaaS",
@@ -4338,6 +4346,7 @@ window.CVDATA = {
     [
      "AI opportunity assessment and a proof of concept on your data",
      "Computer-vision, LLM and chatbot solutions built to run in production",
+     "Private, on-premise LLMs (llama.cpp, Ollama, Open WebUI) on DGX Spark, macOS or Docker — your data never leaves the building",
      "Data, dashboard and GIS / GeoAI platforms",
      "Security review and hands-on cyber exercises"
     ],
@@ -4349,6 +4358,7 @@ window.CVDATA = {
     [
      "Computer Vision",
      "LLM",
+     "Local AI",
      "GeoAI",
      "Cybersecurity"
     ]
@@ -4428,6 +4438,7 @@ window.CVDATA = {
     [
      "ประเมินโอกาสการใช้ AI และทำต้นแบบบนข้อมูลจริงของคุณ",
      "โซลูชัน Computer Vision, LLM และแชตบอต ที่พร้อมใช้งานจริง",
+     "LLM ส่วนตัวแบบ On-Premise (llama.cpp, Ollama, Open WebUI) บน DGX Spark, macOS หรือ Docker — ข้อมูลไม่ออกนอกองค์กร",
      "แพลตฟอร์มข้อมูล แดชบอร์ด และ GIS / GeoAI",
      "ทบทวนความปลอดภัยและฝึกซ้อมไซเบอร์ภาคปฏิบัติ"
     ],
@@ -4439,6 +4450,7 @@ window.CVDATA = {
     [
      "Computer Vision",
      "LLM",
+     "Local AI",
      "GeoAI",
      "Cybersecurity"
     ]

@@ -17,5 +17,5 @@ link:
 - label: ''
   url: https://urbanheat-greenspace.vercel.app/
 featured: true
-image: ''
+image: projects/urbanheat.jpg
 ---

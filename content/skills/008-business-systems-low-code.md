@@ -1,5 +1,5 @@
 ---
-order: 8
+order: 9
 include: true
 group_en: Business Systems & Low-code
 group_th: ระบบธุรกิจและ Low-code

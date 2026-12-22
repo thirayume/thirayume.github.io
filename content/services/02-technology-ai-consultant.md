@@ -9,11 +9,13 @@ for_th: ทีมที่ต้องการให้ AI ข้อมูล �
 bullets_deliver_en:
 - AI opportunity assessment and a proof of concept on your data
 - Computer-vision, LLM and chatbot solutions built to run in production
+- Private, on-premise LLMs (llama.cpp, Ollama, Open WebUI) on DGX Spark, macOS or Docker — your data never leaves the building
 - Data, dashboard and GIS / GeoAI platforms
 - Security review and hands-on cyber exercises
 bullets_deliver_th:
 - ประเมินโอกาสการใช้ AI และทำต้นแบบบนข้อมูลจริงของคุณ
 - โซลูชัน Computer Vision, LLM และแชตบอต ที่พร้อมใช้งานจริง
+- LLM ส่วนตัวแบบ On-Premise (llama.cpp, Ollama, Open WebUI) บน DGX Spark, macOS หรือ Docker — ข้อมูลไม่ออกนอกองค์กร
 - แพลตฟอร์มข้อมูล แดชบอร์ด และ GIS / GeoAI
 - ทบทวนความปลอดภัยและฝึกซ้อมไซเบอร์ภาคปฏิบัติ
 bullets_proof_en:
@@ -27,6 +29,7 @@ bullets_proof_th:
 tags:
 - Computer Vision
 - LLM
+- Local AI
 - GeoAI
 - Cybersecurity
 ---

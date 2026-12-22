@@ -59,7 +59,7 @@ Every push to `content/**` (an /admin save is a push) runs `.github/workflows/bu
 re-renders `cv/*.pdf` from the templates. The same workflow also runs on the 1st of every month (08:00 Bangkok) so
 time-based text such as `{{years}}` in the PDFs moves on without a content edit. GitHub pauses scheduled workflows after
 60 days without repository activity — re-enable it under *Actions* if that happens, or run it by hand (*Run workflow*).
-The 2-page designed résumé shows a compact stack (first items of each group, no parenthetical detail) and only the
+The 2-page designed résumé shows a compact stack (first 5 items of each group, no parenthetical detail) and only the
 speaker / trainer / presenter rows; the full CV keeps everything. `render_pdfs.py` warns if a résumé spills past 2 pages.
 
 ## Invitation letters on the speaking list
