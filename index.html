@@ -613,7 +613,7 @@ function renderMetrics(){
   const cell=(n,k)=>`<div class="rm"><div class="rm-n">${n==null?"—":Number(n).toLocaleString(lang==="th"?"th-TH":"en-US")}</div><div class="rm-k">${T(k)}</div></div>`;
   $("#rm-cells").innerHTML=cell(m.citations,"rm.cites")+cell(m.h_index,"rm.h")+cell(m.i10_index,"rm.i10")+cell(m.works,"rm.works");
   const by=(m.by_year||[]).slice(-9), mx=Math.max(1,...by.map(b=>b[1]));
-  $("#rm-bars").innerHTML=by.map(([y,c])=>`<div class="rb" title="${y}: ${c}"><i style="height:${Math.max(3,Math.round(c/mx*100))}%"></i><span>${String(y).slice(2)}</span></div>`).join("");
+  $("#rm-bars").innerHTML=by.map(([y,c])=>`<div class="rb" title="${y}: ${c}"><i style="height:${Math.max(3,Math.round(c/mx*100))}%"></i><span>${y}</span></div>`).join("");
   const d=new Date((rmLive&&rmLive.updated)||R.updated); const ds=isNaN(d)?"":d.toLocaleDateString(lang==="th"?"th-TH":"en-GB",{day:"numeric",month:"short",year:"numeric"});
   $("#rm-src").innerHTML=`${T("rm.src")} <a href="${esc(R.openalex||"https://openalex.org")}" target="_blank" rel="noopener">OpenAlex</a> · <a href="https://orcid.org/${esc(R.orcid)}" target="_blank" rel="noopener">ORCID</a>${ds?` · ${T("rm.upd")} ${ds}`:""}`;
   if(!rmWired){ rmWired=true;
