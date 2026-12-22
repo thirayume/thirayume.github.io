@@ -3,6 +3,7 @@
    public repos; GitHub Actions then rebuild the sites. Private data + learners live in Neon and are only returned
    to admins by Row-Level Security — this page cannot see anything the database would not give an admin anyway. */
 import N from "../assets/aqua/thy-neon.js";
+import festiveView from "./festive.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = v => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -15,6 +16,7 @@ let db = null, publicProjects = null, catalog = null;
 const TABS = [
   ["overview", "ภาพรวม"],
   ["site", "เนื้อหาเว็บไซต์ (Port)"],
+  ["festive", "เทศกาล"],
   ["courses", "เนื้อหาคอร์ส (MyCourse)"],
   ["private", "ข้อมูลส่วนตัว"],
   ["learners", "ผู้เรียนและสิทธิ์คอร์ส"],
@@ -273,5 +275,7 @@ VIEWS.learners = async () => {
         && ok(await db.from("lms_enrollments").delete().eq("user_id", tr.dataset.u).eq("course_slug", tr.dataset.c), "ลบแล้ว")) tr.remove();
   };
 };
+
+VIEWS.festive = () => festiveView({ db, main, esc, ok, toast });
 
 boot();
