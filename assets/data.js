@@ -420,13 +420,14 @@ window.CVDATA = {
     [
      "Python",
      "Computer Vision",
+     "YOLO",
      "Segment Anything",
      "DICOM",
      "Docker"
     ],
     [],
     true,
-    "",
+    "assets/projects/boneage.jpg",
     [
      "python",
      "ai",
@@ -574,12 +575,14 @@ window.CVDATA = {
    ],
    [
     "Enterprise & FinTech",
-    "Secure Financial CRM & Dashboard",
-    "Mortgage/auto/credit tracking with bank-grade CI/CD (NDA).",
+    "Loan Collections Tracking — Credit Card, Auto & Mortgage (NDA)",
+    "Collections tracking for credit-card, auto-loan and mortgage-loan debtors, built with ASP.NET Core (C#) and React on Azure SQL with Managed Identity — no database passwords stored in the application. Runs inside the client network (VPN only).",
     [
      "ASP.NET Core",
+     "C#",
      "React",
-     "Azure"
+     "Azure SQL",
+     "Managed Identity"
     ],
     [],
     false,
@@ -1297,13 +1300,14 @@ window.CVDATA = {
     [
      "Python",
      "Computer Vision",
+     "YOLO",
      "Segment Anything",
      "DICOM",
      "Docker"
     ],
     [],
     true,
-    "",
+    "assets/projects/boneage.jpg",
     [
      "python",
      "ai",
@@ -1451,12 +1455,14 @@ window.CVDATA = {
    ],
    [
     "Enterprise & FinTech",
-    "Secure Financial CRM & Dashboard",
-    "ติดตามสินเชื่อบ้าน/รถ/บัตรเครดิต CI/CD ระดับธนาคาร (NDA)",
+    "Loan Collections Tracking — Credit Card, Auto & Mortgage (NDA)",
+    "ระบบติดตามลูกหนี้บัตรเครดิต สินเชื่อรถยนต์ และสินเชื่อบ้าน พัฒนาด้วย ASP.NET Core (C#) ร่วมกับ React บนฐานข้อมูล Azure SQL แบบ Managed Identity — ไม่ต้องเก็บรหัสผ่านฐานข้อมูลไว้ในแอป ใช้งานภายในเครือข่ายของลูกค้า (ผ่าน VPN เท่านั้น)",
     [
      "ASP.NET Core",
+     "C#",
      "React",
-     "Azure"
+     "Azure SQL",
+     "Managed Identity"
     ],
     [],
     false,

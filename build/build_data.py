@@ -159,14 +159,14 @@ STACKS = [
   ("llm",    "LLM & Local AI",              "LLM และ Local AI",                {"Local LLM","MedGemma","llama.cpp","Geo-LLM","Dialogflow","n8n"}),
   ("react",  "React / TypeScript",          "React / TypeScript",              {"React","Next.js","TypeScript","Vite","Tailwind CSS","MERN","Express","Socket.IO","Supabase","Web App","Web"}),
   ("php",    "Angular / Laravel",           "Angular / Laravel",               {"Angular","Laravel"}),
-  ("dotnet", ".NET / C# / SQL Server",      ".NET / C# / SQL Server",          {".NET","ASP.NET Core","VB.NET","C#","WCF",".NET Core","SQL Server","MSSQL"}),
+  ("dotnet", ".NET / C# / SQL Server",      ".NET / C# / SQL Server",          {".NET","ASP.NET Core","VB.NET","C#","WCF",".NET Core","SQL Server","MSSQL","Azure SQL"}),
   ("python", "Python / FastAPI / Streamlit","Python / FastAPI / Streamlit",    {"Python","FastAPI","Streamlit","Jupyter","MT5"}),
   ("erp",    "ERP & Low-code",              "ERP และ Low-code",                {"ERPNext","Frappe Framework","Odoo","Winspeed","Truckscale","POS","ERP","AppSheet","Google Apps Script","Google Sheets","Dashboard"}),
   ("geo",    "GIS, Drone & Spatial",        "GIS โดรน และข้อมูลเชิงพื้นที่",      {"GIS","MapLibre GL","PostGIS","OGC API / STAC","Leaflet","CMIP6","MAVSDK","OpenSfM","Photogrammetry"}),
   ("mobile", "Mobile & LINE",               "โมบายและ LINE",                   {"Android","iOS","React Native","Ionic","Mobile","LINE LIFF","LINE API","LINE Login","LINE"}),
   ("xr",     "3D / AR / Game",              "3D / AR / เกม",                    {"Three.js","Unity WebGL","A-Frame","AR.js"}),
   ("sec",    "Cybersecurity",               "ความมั่นคงปลอดภัยไซเบอร์",          {"CTF / A&D / KotH","Passkey"}),
-  ("cloud",  "Cloud, DevOps & Edge",        "คลาวด์ DevOps และ Edge",           {"Docker","Docker / Kubernetes","Azure","Cloud SaaS","Raspberry Pi","GitHub"}),
+  ("cloud",  "Cloud, DevOps & Edge",        "คลาวด์ DevOps และ Edge",           {"Docker","Docker / Kubernetes","Azure","Cloud SaaS","Raspberry Pi","GitHub","Managed Identity"}),
 ]
 def stacks_of(tags):
     ts = [t.strip() for t in tags.split(",") if t.strip()]

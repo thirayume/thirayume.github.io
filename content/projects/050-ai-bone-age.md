@@ -8,10 +8,11 @@ desc_th: 'ประเมินอายุกระดูกอัตโนม�
 tags:
 - Python
 - Computer Vision
+- YOLO
 - Segment Anything
 - DICOM
 - Docker
 link: []
 featured: true
-image: ''
+image: projects/boneage.jpg
 ---
