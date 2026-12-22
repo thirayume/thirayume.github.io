@@ -4,6 +4,7 @@
 |---|---|
 | `calendar.js` | Dates, rules and wording. Pure functions, always Bangkok time (UTC+7) |
 | `art.js` | SVG sprites, portrait costumes, greeting-card pictures |
+| `wear-neon.webp` / `wear-silk.webp` | Thai outfits cut from the owner's photos, fitted to `portrait.webp`: neon for Songkran and Loy Krathong, silk for formal days. Refit them if the portrait changes |
 | `festive.js` / `festive.css` | The effects, greeting card, countdown, royal pop-up, preview mode |
 | `../../admin/festive.js` | Admin tab: preview, approve, suspend, edit text, revision notes |
 
@@ -16,6 +17,8 @@ Visitors re-read it every minute. If it cannot be read: last known control, else
 - Editing the text of a royal day clears its approval.
 - On a royal day no playful effect runs, even while the royal day is unapproved. Only `calm` days may accompany it.
 - Royal pop-ups carry no generated likeness, emblem, animation or sales text.
+
+The Children's Day boy (`boyArt`) is a drawing, not a photo of the owner.
 
 ## Every year
 1. Before December, check the next year in `MOVING` (`calendar.js`) against the official calendar, then add the year to `CONFIRMED`.

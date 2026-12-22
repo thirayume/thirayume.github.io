@@ -14,7 +14,7 @@ html[data-theme="light"] .fx-tint{opacity:calc(.24*var(--fxt,1))}
 /* costume: same box as the portrait image */
 .fx-wear{position:absolute;inset:0;pointer-events:none;animation:fxin .9s cubic-bezier(.2,1.3,.4,1) both}
 .fx-wear svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.28))}
-.fx-wear svg.w-thai{overflow:hidden;filter:none;-webkit-mask:linear-gradient(#000 78%,transparent 99%),url(../aqua/portrait.webp) 0 0/100% 100% no-repeat;mask:linear-gradient(#000 78%,transparent 99%),url(../aqua/portrait.webp) 0 0/100% 100% no-repeat;-webkit-mask-composite:source-in;mask-composite:intersect}
+.hero__portrait .fx-wear img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;filter:none;-webkit-mask:none;mask:none}
 @keyframes fxin{from{opacity:0;transform:translateY(-26px)}}
 .fx-wear.is-swap svg{animation:fxswap 16s infinite}.fx-wear.is-swap svg+svg{animation-delay:-8s}
 @keyframes fxswap{0%,46%{opacity:1}50%,96%{opacity:0}100%{opacity:1}}

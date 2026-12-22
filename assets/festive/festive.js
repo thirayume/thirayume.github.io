@@ -5,7 +5,7 @@
    last known control is used; with none, playful days show and royal days stay hidden.
    Preview: only inside a same-origin frame (the admin hub), driven by postMessage. */
 import { bkk, at, plan, present, occurrence, onDate, byId } from "./calendar.js";
-import { svg, SPRITES, DEFS, wearSvg, cardArt, DRAGON } from "./art.js";
+import { svg, SPRITES, DEFS, wearSvg, WEAR_IMG, cardArt, boyArt, DRAGON } from "./art.js";
 
 // Public endpoints, same as assets/aqua/thy-neon.js (no credentials).
 const HOST = "ep-muddy-surf-biv000oj", REGION = "c-5.ap-southeast-1.aws.neon.tech/neondb";
@@ -163,7 +163,7 @@ function show(p, ov) {
   if (ev.swag && hero) { const g = deck(el("fx-swag", swagSvg(ev.swag, v.pal)), hero); g.setAttribute("aria-hidden", "true"); hero.prepend(g); }   // first child: the page styles .hero > .aq-wrap:last-child
   if (ev.wear && portrait) {
     const w = deck(el("fx-wear" + (ev.swap ? " is-swap" : "")), portrait); w.setAttribute("aria-hidden", "true");
-    w.innerHTML = ev.wear.map(t => `<svg class="w-${esc(t.split(":")[0])}" viewBox="0 0 900 1304" xmlns="http://www.w3.org/2000/svg">${DEFS}${wearSvg(t)}</svg>`).join("");
+    w.innerHTML = ev.wear.map(t => WEAR_IMG[t] ? `<img src="${new URL(WEAR_IMG[t], import.meta.url)}" alt="">` : `<svg class="w-${esc(t.split(":")[0])}" viewBox="0 0 900 1304" xmlns="http://www.w3.org/2000/svg">${DEFS}${wearSvg(t)}</svg>`).join("");
   }
   if (v.photo && /^(https:\/\/|assets\/|\.?\/?assets\/)/.test(v.photo) && hero) { const f = deck(el("fx-photo", '<img alt=""><span></span>'), $("#portrait") || hero); f.firstChild.src = v.photo; f.lastChild.textContent = v.th; }
 
@@ -204,7 +204,7 @@ function show(p, ov) {
   const paint = () => {
     const th = TH(), title = th ? v.th : v.en, act = ev.act && ev.act[th ? 0 : 1], also = p.also.map(o => th ? o.ev.th : o.ev.en).slice(0, 2);
     card.className = "fx-card" + (open ? " is-open" : ""); card.setAttribute("aria-label", title);
-    card.innerHTML = open ? `${cardArt(ev.art, v.pal, v.seal, ev.calm)}<button type="button" class="fx-x" data-fx="min" aria-label="${th ? "ย่อ" : "Minimise"}">–</button><div class="fx-body"><b>${esc(title)}</b>${ev.count ? `<div class="fx-count" role="timer">${count()}</div>` : ""}<p>${esc(th ? v.msgTh : v.msgEn)}</p>${also.length ? `<small>${th ? "วันนี้ยังเป็น" : "Also today:"} ${esc(also.join(" · "))}</small>` : ""}<div class="fx-btns">${act && !hidden && !REDUCED ? `<button type="button" class="fx-go" data-fx="act">${esc(act)}</button>` : ""}<button type="button" data-fx="off">${hidden ? (th ? "เปิดเอฟเฟกต์" : "Effects on") : (th ? "ปิดเอฟเฟกต์" : "Effects off")}</button></div></div>`
+    card.innerHTML = open ? `${ev.boy ? boyArt() : cardArt(ev.art, v.pal, v.seal, ev.calm)}<button type="button" class="fx-x" data-fx="min" aria-label="${th ? "ย่อ" : "Minimise"}">–</button><div class="fx-body"><b>${esc(title)}</b>${ev.count ? `<div class="fx-count" role="timer">${count()}</div>` : ""}<p>${esc(th ? v.msgTh : v.msgEn)}</p>${also.length ? `<small>${th ? "วันนี้ยังเป็น" : "Also today:"} ${esc(also.join(" · "))}</small>` : ""}<div class="fx-btns">${act && !hidden && !REDUCED ? `<button type="button" class="fx-go" data-fx="act">${esc(act)}</button>` : ""}<button type="button" data-fx="off">${hidden ? (th ? "เปิดเอฟเฟกต์" : "Effects on") : (th ? "ปิดเอฟเฟกต์" : "Effects off")}</button></div></div>`
       : `<button type="button" class="fx-chip" data-fx="open">${svg(ev.art[0] === "seal" ? "lantern" : ev.art[0])}<span>${esc(title)}${ev.count ? ` <i class="fx-count">${count()}</i>` : ""}</span></button>`;
   };
   const setOff = h => { hidden = h; deco.forEach(n => n.classList.toggle("is-off", h)); };

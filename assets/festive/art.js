@@ -106,12 +106,9 @@ export const WEAR = {
   heartglasses: () => { const h = (x, s) => `<g transform="translate(${x} 158) scale(${s})">${P(HEART, "rgba(255,95,145,.42)", 'stroke="#ff3f7d" stroke-width="8"')}${E(30, 30, 6, 10, "rgba(255,255,255,.6)", 'transform="rotate(35 30 30)"')}</g>`; return h(286, 1.3) + h(426, 1.3) + L("M410 206q8-10 24-2", "#ff3f7d", 10); },
   stetho: () => L("M318 470c-20 130 20 230 90 260M540 460c30 130 0 236-132 270 0 40 40 62 90 50", "#6d8ba3", 15) + L("M318 470c-20 130 20 230 90 260M540 460c30 130 0 236-132 270 0 40 40 62 90 50", "rgba(255,255,255,.2)", 4) + C(498, 786, 40, "#c9d3dc", FACE) + C(498, 786, 26, "#eef3f7") + `<g transform="translate(480 768) scale(.36)">${P(HEART, "#e0485a")}</g>`,
   malai: () => { const pts = []; for (let i = 0; i <= 26; i++) { const t = i / 26, a = Math.PI * t; pts.push([438 - Math.cos(a) * 168, 420 + Math.sin(a) * 350]); } return pts.map(([x, y], i) => i % 6 === 3 ? C(x, y, 23, "#d8405a", FACE) : C(x, y, 20, "#fdfefb", 'stroke="rgba(90,120,90,.35)" stroke-width="2"') + C(x, y, 7, "#eef3d9")).join("") + put("malai", 380, 750, 116); },
-  /* cream Thai silk shirt with a stand collar and a gold-edged sash; clipped to the portrait's own silhouette in CSS */
-  thai: () => `<defs><pattern id="wtp" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M23 6l9 17-9 17-9-17Z" fill="none" stroke="#c99a3a" stroke-width="2.4" opacity=".55"/><circle cx="23" cy="23" r="2.6" fill="#c99a3a" opacity=".7"/></pattern><linearGradient id="wts" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".24" stop-color="#000" stop-opacity=".04"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".36"/></linearGradient><linearGradient id="wsash" x1="0" x2="1"><stop offset="0" stop-color="#8d2338"/><stop offset=".5" stop-color="#c23a54"/><stop offset="1" stop-color="#7a1b2e"/></linearGradient></defs>
-    <g class="fx-clip">${P("M300 402C330 470 380 512 432 520c56-8 100-56 122-130l30 14C760 470 900 480 900 700v604H0V700c0-220 150-230 300-298Z", "#f5ead0")}${P("M300 402C330 470 380 512 432 520c56-8 100-56 122-130l30 14C760 470 900 480 900 700v604H0V700c0-220 150-230 300-298Z", "url(#wtp)")}${P("M0 390h900v914H0Z", "url(#wts)", 'style="mix-blend-mode:multiply"')}
-    ${P("M296 394c30 74 84 118 138 124 54-10 98-58 120-132l28 22c-22 90-86 146-148 154-64-6-130-58-164-146Z", "#ecd9ae", FACE)}${L("M290 420c34 80 92 124 144 132 56-8 112-60 136-138", "#c99a3a", 5)}${L("M434 560V1304", "rgba(120,80,20,.35)", 4)}${[640, 760, 880, 1000, 1120].map(y => C(434, y, 12, "#d9a441", FACE) + C(431, y - 3, 4, "#fff3c4")).join("")}
-    ${L("M236 640C200 800 196 980 204 1304M664 640c40 160 44 340 36 664", "rgba(90,60,20,.22)", 8)}${P("M640 404c40 14 90 34 122 50C690 720 480 1010 190 1304H30C330 1010 560 700 640 404Z", "url(#wsash)")}${L("M642 408C560 704 332 1012 34 1304M760 456C690 722 482 1010 194 1304", "#e6b84a", 11)}${L("M676 420C600 700 384 1010 92 1304M724 440C652 712 440 1010 146 1304", "#e6b84a", 3)}</g>`,
 };
+/** Costumes cut from the owner's own outfit photos, fitted to portrait.webp: neon = everyday Thai style, silk = formal. */
+export const WEAR_IMG = { neon: "wear-neon.webp", silk: "wear-silk.webp" };
 /** Resolve one wear token: "santa", "pin:jasmine", "hold:book", "scarf:#c81e2b" */
 export function wearSvg(token) {
   const [k, v] = token.split(":");
@@ -132,3 +129,23 @@ export function cardArt(names, pal, seal, calm) {
 }
 /** Dragon passing by for Lunar New Year */
 export const DRAGON = `<svg viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg">${Array.from({ length: 13 }, (_, i) => { const x = 24 + i * 25, y = 64 + Math.sin(i * .95) * 26; return P(`M${x - 6} ${y - 18}l8-13 8 13Z`, "#f0b93a") + C(x, y, 11 + i * .7, i % 2 ? "#d92b2b" : "#e8452f") + C(x, y, 5, "#f6cf5a"); }).join("")}${P("M336 40c22-20 56-14 66 8l16 10-14 10c-10 22-46 26-66 8Z", "#d92b2b")}${L("M352 34c-4-16-16-20-26-20M366 30c2-14 14-22 24-20M404 62q16 6 14 24M402 70q6 14-4 26", "#f0b93a", 5)}${C(384, 46, 7, "#fff")}${C(386, 46, 3.4, "#111")}${P("M372 74l6 9 6-9 6 9 6-9Z", "#fff")}</svg>`;
+/** Children's Day: a drawing (not a photo) of the owner as a thin boy with a school haircut, dreaming of an F-16 and space. */
+export function boyArt() {
+  const SK = "#e3ac7f", SD = "#c98d60", HR = "#1c1716", LN = 'stroke="#c98d60" stroke-width="1.5"';
+  const boy = L("M128 196 99 160 93 122", SK, 9) + C(93, 118, 6.5, SK) + P("M136 184c-8 2-15 6-20 12l-9-11 10 26 13-6Z", "#f4f7fb")
+    + L("M166 196l13 24-3 24", SK, 9) + C(176, 247, 6.5, SK)
+    + L("M141 262v32M159 262v32", SK, 9) + P("M136 282h11v13h-11ZM153 282h11v13h-11Z", "#fff") + P("M131 300c0-8 8-9 17-7v9h-17ZM153 293c9-2 17-1 17 7v2h-17Z", "#2a2220")
+    + P("M132 238h36l3 32h-18l-3-16-3 16h-18Z", "#a87b45") + P("M130 184c6-6 34-6 40 0l-1 54h-38Z", "#fbfdff") + R(131, 235, 38, 6, 2, "#3a2a1e") + R(147, 234, 7, 8, 1, "#d9b04a")
+    + P("M166 184c8 2 13 8 17 18l-12 7-5-10Z", "#eef2f7") + P("M143 172h14v10l-7 8-7-8Z", SD) + P("M140 181l10 11-7 7-8-14ZM160 181l-10 11 7 7 8-14Z", "#fff", 'stroke="#cfd9e4" stroke-width="1"') + L("M150 194v40", "#d5dee8", 1.4) + C(150, 206, 1.4, "#b9c6d4") + C(150, 219, 1.4, "#b9c6d4") + R(157, 200, 9, 10, 1, "none", 'stroke="#d5dee8" stroke-width="1.2"')
+    + E(125, 146, 5, 8, SK, LN) + E(175, 146, 5, 8, SK, LN) + P("M126 134c0-26 48-26 48 0 1 24-7 43-24 43s-25-19-24-43Z", SK)
+    + P("M125 141c-5-32 8-43 25-43s30 11 25 43c-2-9-3-14-6-19-12 3-27 3-38 0-3 5-4 10-6 19Z", HR) + L("M137 104c8-3 18-3 25 0", "#4a3c36", 2)
+    + L("M135 135q5-4 10-1M155 134q5-3 10 1", HR, 2.4) + E(140.5, 143, 3, 4, "#201815") + E(159.5, 143, 3, 4, "#201815") + C(141.6, 141.6, 1.1, "#fff") + C(160.6, 141.6, 1.1, "#fff") + L("M150 147q3 5-1 6", SD, 1.8) + P("M139 159q11 11 22 0-2 10-11 10t-11-10Z", "#8a3b34") + P("M141 160.500q9 4 18 0l-1 3q-8 3-16 0Z", "#fff") + E(134, 155, 4, 2.600, "rgba(232,110,90,.35)") + E(166, 155, 4, 2.600, "rgba(232,110,90,.35)");
+  const stars = [[24, 30], [70, 18], [112, 44], [52, 74], [18, 112], [288, 150], [206, 20], [300, 24], [40, 160], [186, 60]].map(([x, y], i) => C(x, y, 1 + i % 3 * .6, "#fff", 'opacity=".85"')).join("");
+  return `<svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drawing: a boy dreaming of an F-16 and space"><defs><linearGradient id="fxboy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a63"/><stop offset=".55" stop-color="#5a5fb0"/><stop offset="1" stop-color="#f2a56a"/></linearGradient></defs>${DEFS}
+    ${R(0, 0, 320, 300, 0, "url(#fxboy)")}${stars}${E(70, 306, 170, 44, "#2f6d57")}${E(260, 312, 150, 44, "#3c8468")}
+    ${L("M14 96q40-6 66 8", "rgba(255,255,255,.55)", 3)}${put("jet", 56, 66, 74, -14)}
+    ${C(186, 122, 4, "#fff", 'opacity=".9"')}${C(197, 108, 7, "#fff", 'opacity=".9"')}<g opacity=".95">${C(222, 66, 30, "#fff")}${C(252, 48, 34, "#fff")}${C(284, 66, 28, "#fff")}${C(252, 84, 34, "#fff")}${C(228, 88, 22, "#fff")}${C(282, 90, 22, "#fff")}</g>
+    ${put("planet", 262, 30, 30)}${put("rocket", 206, 62, 34, 12)}
+    <g transform="translate(252 68)">${R(-15, 14, 30, 24, 8, "#eef2f7", 'stroke="#b9c6d4" stroke-width="1.500"')}${R(-7, 21, 14, 9, 2, "#4aa3df")}${C(0, 0, 21, "#f4f7fb", 'stroke="#b9c6d4" stroke-width="1.500"')}${C(0, 1, 15.500, "#28407a")}${E(0, 3, 10, 11, SK)}${P("M-10 1c-2-12 4-14 10-14s12 2 10 14c-2-5-3-5-4-6-5 1-8 1-12 0-1 1-2 1-4 6Z", HR)}${C(-3.500, 3, 1.300, "#201815")}${C(3.500, 3, 1.300, "#201815")}${L("M-3.500 8q3.500 3 7 0", "#8a3b34", 1.500)}${L("M-11-6q4-7 10-8", "rgba(255,255,255,.7)", 2.500)}</g>
+    ${E(150, 303, 34, 5, "rgba(0,0,0,.25)")}${boy}</svg>`;
+}
