@@ -6,10 +6,9 @@
  *        torus-knot glass sculpture (transmission + dispersion + aqua attenuation + fresnel rim),
  *        curl-noise micro-droplets, procedural PMREM studio environment, cursor-tracking specular light,
  *        spring-damped pointer tilt, click shockwave + droplet scatter, scroll-linked camera spline
- *        Hero -> About -> Projects -> Hubs -> Contact
- *  front canvas #aq-front (inside the hero, above the portrait, full tier only)
- *    L3  foreground droplets + bokeh, 1.35x scroll parallax
- *  Tiers (window.AQ.tier): full = everything · lite = no transmission/front layer, lower DPR, 30fps · static = not loaded
+ *        Hero -> Story -> Journey -> About -> Projects -> Hubs -> Contact
+ *  L3 foreground droplets/bokeh are CSS (.hero__drops) — a single WebGL context keeps frame times flat
+ *  Tiers (window.AQ.tier): full = everything · lite = no transmission, lower DPR, 30fps · static = not loaded
  */
 import * as THREE from "three";
 
@@ -18,7 +17,7 @@ const TIER = AQ.tier || "lite";
 const FULL = TIER === "full";
 const COARSE = matchMedia("(pointer: coarse)").matches;
 const $ = (s) => document.querySelector(s);
-const backCv = $("#aq-back"), frontCv = $("#aq-front"), hero = $("#hero"), portrait = $("#portrait");
+const backCv = $("#aq-back"), frontCv = null, hero = $("#hero"), portrait = $("#portrait");
 
 function webgl2Ok() { try { return !!document.createElement("canvas").getContext("webgl2"); } catch (e) { return false; } }
 if (!backCv || TIER === "static" || !webgl2Ok()) {
@@ -159,7 +158,9 @@ const renderer = new THREE.WebGLRenderer({ canvas: backCv, antialias: FULL, alph
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
-const DPR_MAX = FULL ? 2 : 1.25;
+// perf: the transmission pass (scene re-rendered behind the glass) runs at half resolution
+if ("transmissionResolutionScale" in renderer) renderer.transmissionResolutionScale = FULL ? .5 : 1;
+const DPR_MAX = FULL ? 1.5 : 1.25;
 let dpr = Math.min(window.devicePixelRatio || 1, DPR_MAX);
 renderer.setPixelRatio(dpr);
 
@@ -226,17 +227,17 @@ const fill = new THREE.DirectionalLight(0xb8f2f5, .6); fill.position.set(-3, 4, 
 /* sculpture: liquid-glass torus knot (outer = pointer spring tilt, inner = idle spin) */
 const tiltG = new THREE.Group(), spinG = new THREE.Group();
 tiltG.add(spinG); scene.add(tiltG);
-const blob = new THREE.Mesh(new THREE.TorusKnotGeometry(1, .36, FULL ? 280 : 150, FULL ? 44 : 22, 2, 3), glassMaterial(glassParams(), "blob"));
+const blob = new THREE.Mesh(new THREE.TorusKnotGeometry(1, .36, FULL ? 220 : 140, FULL ? 34 : 20, 2, 3), glassMaterial(glassParams(), "blob"));
 spinG.add(blob);
 const SCULPT_SCALE = .5;
 tiltG.scale.setScalar(.001);
 
 /* curl-noise micro-droplets around the sculpture */
-const DROPS = FULL ? 64 : 30;
+const DROPS = FULL ? 40 : 24;
 const dropMat = glassMaterial(FULL
   ? { color: 0xffffff, metalness: 0, roughness: .02, transmission: 1, thickness: .5, ior: 1.33, attenuationColor: new THREE.Color("#B8F2F5"), attenuationDistance: 1.5, envMapIntensity: 1.5, clearcoat: 1 }
   : { color: new THREE.Color("#dff7f8"), metalness: .05, roughness: .04, transparent: true, opacity: .7, envMapIntensity: 1.8, clearcoat: 1 }, "drop");
-const drops = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, FULL ? 3 : 1), dropMat, DROPS);
+const drops = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, FULL ? 2 : 1), dropMat, DROPS);
 drops.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
 drops.frustumCulled = false;
 scene.add(drops);
@@ -260,11 +261,18 @@ const RIB_DEPTH = 12;     // camera-space depth of the ribbon layer
 let W = innerWidth, H = innerHeight, ppuRib = 1, portraitDoc = null, heroKey = { sx: .55, sy: .45 };
 const keys = [];          // camera spline keys (scroll-linked)
 function tanHalf() { return Math.tan(THREE.MathUtils.degToRad(FOV / 2)); }
+let sizedFor = "";
 function measure() {
   W = innerWidth; H = innerHeight;
-  renderer.setSize(W, H, false);
-  camera.aspect = W / H; camera.updateProjectionMatrix();
-  bgRT.setSize(Math.max(2, Math.round(W * dpr * BG_SCALE)), Math.max(2, Math.round(H * dpr * BG_SCALE)));
+  // perf: resizing reallocates GPU buffers (a visible hitch) — only do it when the viewport or DPR really changed,
+  // not every time the page height changes (lazy images, pagers)
+  const sig = W + "x" + H + "@" + dpr;
+  if (sig !== sizedFor) {
+    sizedFor = sig;
+    renderer.setSize(W, H, false);
+    camera.aspect = W / H; camera.updateProjectionMatrix();
+    bgRT.setSize(Math.max(2, Math.round(W * dpr * BG_SCALE)), Math.max(2, Math.round(H * dpr * BG_SCALE)));
+  }
   bgU.uAspect.value = camera.aspect;
   ppuRib = H / (2 * RIB_DEPTH * tanHalf());
   const sy = window.scrollY;
@@ -275,10 +283,12 @@ function measure() {
     const px = Math.min(W - 120, r.left + r.width * (W < 821 ? .84 : .86)), py = r.top + sy + r.height * (W < 821 ? .1 : .14);
     heroKey = { sx: px / W * 2 - 1, sy: -(py / H * 2 - 1) };
   }
-  const ids = ["hero", "about", "projects", "hubs", "contact"];
+  const ids = ["hero", "story", "journey", "about", "projects", "hubs", "contact"];
   const M = W < 821 ? 2.1 : 1;
   const preset = {
     hero: { sx: heroKey.sx, sy: heroKey.sy, d: 10 * (W < 821 ? 1.9 : 1), az: 0, el: 0 },
+    story: { sx: .74, sy: -.42, d: 14 * M, az: .5, el: .12 },        // drifts down-right behind the manifesto
+    journey: { sx: .97, sy: -.92, d: 21 * M, az: -.7, el: -.1 },     // sinks far down-right (small) so the era art reads clearly
     about: { sx: .80, sy: .56, d: 11.5 * M, az: .8, el: .22 },
     projects: { sx: .84, sy: -.52, d: 12 * M, az: -.9, el: -.15 },
     hubs: { sx: .78, sy: .50, d: 11 * M, az: 1.5, el: .32 },
@@ -363,89 +373,17 @@ function applyTheme() {
   front && front.theme(L);
 }
 
-/* ================================================================== FRONT LAYER (full tier) */
-let front = null;
-if (FULL && frontCv && hero) front = (function () {
-  const r2 = new THREE.WebGLRenderer({ canvas: frontCv, antialias: true, alpha: true, powerPreference: "high-performance" });
-  r2.outputColorSpace = THREE.SRGBColorSpace; r2.toneMapping = THREE.ACESFilmicToneMapping;
-  r2.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  r2.setClearColor(0x000000, 0);
-  const sc = new THREE.Scene(); const ENV2 = { dark: studioEnvironment(r2, false), light: studioEnvironment(r2, true) }; sc.environment = isLight() ? ENV2.light : ENV2.dark;
-  const cam = new THREE.PerspectiveCamera(FOV, 1, .1, 100);
-  const DEPTH = 8, grp = new THREE.Group(); sc.add(grp);
-  const N = 11, M = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 3),
-    glassMaterial({ color: new THREE.Color("#e9fbfc"), metalness: 0, roughness: 0, transparent: true, opacity: .5, clearcoat: 1, envMapIntensity: 2.4 }, "drop"), N);
-  M.instanceMatrix.setUsage(THREE.DynamicDrawUsage); M.frustumCulled = false; grp.add(M);
-  const BN = 16, bPos = new Float32Array(BN * 3), bSize = new Float32Array(BN), bSeed = new Float32Array(BN);
-  const bokehU = { uTime: { value: 0 }, uPR: { value: r2.getPixelRatio() }, uCol: { value: new THREE.Color("#B8F2F5") } };
-  const bokeh = new THREE.Points(new THREE.BufferGeometry(), new THREE.ShaderMaterial({
-    uniforms: bokehU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
-    vertexShader: "attribute float aSize,aSeed;uniform float uTime,uPR;varying float vA;void main(){vec3 p=position;p.x+=sin(uTime*.3+aSeed*6.)*.18;p.y+=cos(uTime*.24+aSeed*4.)*.14;" +
-      "vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=aSize*uPR*(9./-mv.z);vA=.3+.7*fract(aSeed*7.31);gl_Position=projectionMatrix*mv;}",
-    fragmentShader: "uniform vec3 uCol;varying float vA;void main(){vec2 c=gl_PointCoord-.5;float d=length(c);" +
-      "float a=smoothstep(.5,.0,d)*.32+smoothstep(.5,.43,d)*smoothstep(.34,.44,d)*.24;gl_FragColor=vec4(uCol*a*vA,a*vA);}",
-  }));
-  bokeh.frustumCulled = false; grp.add(bokeh);
-  let w = 1, h = 1, ppu = 1, visible = true;
-  const items = [];
-  function layout() {
-    w = hero.clientWidth; h = hero.clientHeight;
-    r2.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
-    ppu = h / (2 * DEPTH * tanHalf());
-    const pr = portrait.getBoundingClientRect(), hr = hero.getBoundingClientRect();
-    const toX = (px) => (px - w / 2) / ppu, toY = (py) => -(py - h / 2) / ppu;
-    const cx = pr.left - hr.left + pr.width / 2, cy = pr.top - hr.top + pr.height * .45;
-    items.length = 0;
-    for (let i = 0; i < N; i++) {
-      // mostly around the portrait, a few drifting over the left copy area edges
-      const nearP = true;
-      const ang = Math.random() * Math.PI * 2, rad = (nearP ? .35 + Math.random() * .45 : .2 + Math.random() * .5);
-      const px = nearP ? cx + Math.cos(ang) * pr.width * rad * 1.1 : w * (.05 + Math.random() * .5);
-      const py = nearP ? cy + Math.sin(ang) * pr.height * rad * .8 : h * (.08 + Math.random() * .2);
-      items.push({ x: toX(px), y: toY(py), z: (Math.random() - .5) * 2.5, s: .025 + Math.pow(Math.random(), 2.2) * .075, ph: Math.random() * 6.28, vx: 0, vy: 0 });
-    }
-    for (let i = 0; i < BN; i++) {
-      const px = cx + (Math.random() - .5) * pr.width * 1.3, py = h * (.1 + Math.random() * .7);
-      bPos.set([toX(px), toY(py), (Math.random() - .5) * 3], i * 3);
-      bSize[i] = 14 + Math.random() * 46; bSeed[i] = Math.random();
-    }
-    bokeh.geometry.setAttribute("position", new THREE.BufferAttribute(bPos, 3));
-    bokeh.geometry.setAttribute("aSize", new THREE.BufferAttribute(bSize, 1));
-    bokeh.geometry.setAttribute("aSeed", new THREE.BufferAttribute(bSeed, 1));
-    cam.position.set(0, 0, DEPTH); cam.lookAt(0, 0, 0);
-  }
-  new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(hero);
-  const m4 = new THREE.Matrix4();
-  return {
-    layout,
-    theme(L) { sc.environment = L ? ENV2.light : ENV2.dark; bokehU.uCol.value.set(L ? "#ffffff" : "#B8F2F5"); M.material.opacity = L ? .42 : .5; },
-    scatter(cx, cy) {
-      const hr = hero.getBoundingClientRect(), x = (cx - hr.left - w / 2) / ppu, y = -(cy - hr.top - h / 2) / ppu - grp.position.y;
-      for (const it of items) { const dx = it.x - x, dy = it.y - y, l2 = Math.max(.2, dx * dx + dy * dy); it.vx += dx / l2 * .05; it.vy += dy / l2 * .05; }
-    },
-    render(t, dt) {
-      if (!visible) return;
-      grp.position.y = window.scrollY * .35 / ppu;            // L3: 1.35x total (canvas itself scrolls 1x)
-      grp.rotation.y = lerp(grp.rotation.y, ptr.x * .06, .05); grp.rotation.x = lerp(grp.rotation.x, -ptr.y * .04, .05);
-      for (let i = 0; i < items.length; i++) {
-        const it = items[i];
-        it.x += it.vx; it.y += it.vy; it.vx *= .94; it.vy *= .94;
-        const s = it.s * (1 + .08 * Math.sin(t * 1.3 + it.ph));
-        m4.makeScale(s, s * 1.06, s).setPosition(it.x + Math.sin(t * .4 + it.ph) * .08, it.y + Math.cos(t * .33 + it.ph) * .1, it.z);
-        M.setMatrixAt(i, m4);
-      }
-      M.instanceMatrix.needsUpdate = true;
-      bokehU.uTime.value = t;
-      r2.render(sc, cam);
-    },
-  };
-})();
+/* FRONT LAYER: droplets/bokeh are pure CSS now (.hero__drops) — a second WebGL context cost ~4ms/frame */
+const front = null;
 
 /* ================================================================== LOOP */
 const tilt = { x: 0, y: 0, vx: 0, vy: 0 };
 let t0 = performance.now(), last = t0, running = true, raf = 0, slowFrames = 0, frameAvg = 16, intro = 0, readyShown = false;
 const minDt = FULL ? 0 : 1000 / 30;
 const m4 = new THREE.Matrix4(), cv = new THREE.Vector3();
+
+const lastVars = {};
+function setVar(k, v) { if (lastVars[k] !== v) { lastVars[k] = v; portrait.style.setProperty(k, v); } }
 
 function frame(now) {
   raf = requestAnimationFrame(frame);
@@ -455,9 +393,8 @@ function frame(now) {
   const dt = Math.min(rawDt, 50) / 1000, t = (now - t0) / 1000;
   frameAvg = lerp(frameAvg, rawDt, .05);
 
-  // adaptive resolution: step DPR down if we are consistently slow
-  if (frameAvg > 26 && dpr > 1) { if (++slowFrames > 90) { dpr = Math.max(1, dpr - .25); renderer.setPixelRatio(dpr); measure(); slowFrames = 0; } }
-  else if (frameAvg < 13 && dpr < Math.min(window.devicePixelRatio || 1, DPR_MAX)) { if (--slowFrames < -240) { dpr = Math.min(window.devicePixelRatio || 1, DPR_MAX, dpr + .25); renderer.setPixelRatio(dpr); measure(); slowFrames = 0; } }
+  // adaptive resolution: step DPR down (never back up — flapping reallocates buffers and stutters)
+  if (frameAvg > 22 && dpr > 1) { if (++slowFrames > 120) { dpr = Math.max(1, dpr - .25); renderer.setPixelRatio(dpr); measure(); slowFrames = 0; frameAvg = 16; } }
   else slowFrames = 0;
 
   ptr.lerp(ptrN, .08);
@@ -507,9 +444,9 @@ function frame(now) {
     ribbonG.rotation.set(-ptr.y * .05, ptr.x * .08, Math.sin(t * .25) * .03);
     ribbonG.visible = sy < H * 1.1;
     // L2 portrait counter-tilt + rim light synced with the specular light
-    portrait.style.setProperty("--ptx", (-tilt.y * 2.2).toFixed(2) + "deg");
-    portrait.style.setProperty("--pty", (tilt.x * 1.6).toFixed(2) + "deg");
-    portrait.style.setProperty("--rim", (ptr.x * .9 - .1).toFixed(3));
+    setVar("--ptx", (-tilt.y * 2.2).toFixed(2) + "deg");
+    setVar("--pty", (tilt.x * 1.6).toFixed(2) + "deg");
+    setVar("--rim", (ptr.x * .9 - .1).toFixed(2));
   }
 
   renderer.setRenderTarget(bgRT); renderer.render(bgScene, bgCam); renderer.setRenderTarget(null);

@@ -75,7 +75,7 @@
       <img src="assets/aqua/portrait.webp" width="900" height="1304" fetchpriority="high" alt="Thirayu Meererksom">
     </picture>
   </div>
-  <canvas id="aq-front" aria-hidden="true"></canvas>
+  <div class="hero__drops" aria-hidden="true"><i style="--x:62%;--y:22%;--s:18px;--d:9s"></i><i style="--x:88%;--y:30%;--s:11px;--d:11s;--dl:-3s"></i><i style="--x:70%;--y:62%;--s:26px;--d:13s;--dl:-6s"></i><i style="--x:94%;--y:58%;--s:9px;--d:8s;--dl:-2s"></i><i style="--x:58%;--y:44%;--s:7px;--d:10s;--dl:-5s"></i><i style="--x:80%;--y:14%;--s:14px;--d:12s;--dl:-8s"></i><b style="--x:66%;--y:34%;--s:70px;--d:16s"></b><b style="--x:90%;--y:46%;--s:110px;--d:19s;--dl:-7s"></b><b style="--x:74%;--y:76%;--s:56px;--d:14s;--dl:-4s"></b></div>
   <div class="aq-wrap hero__grid">
     <div class="hero__copy">
       <span class="aq-pill"><i class="aq-dot" style="width:8px;height:8px"></i><span data-i18n="hero.kicker"></span></span>
@@ -127,6 +127,29 @@
   <div class="aq-wrap"><div class="stats aq-glass reveal" id="stats-row"></div></div>
 </section>
 
+<!-- STORY · chapter 00: the "about" paragraph lights up word by word as you dive (assets/aqua/story.js) -->
+<section class="story" id="story">
+  <div class="story__stick">
+    <div class="aq-wrap">
+      <div class="chap-tag"><span class="num">00</span><span id="story-tag"></span></div>
+      <p class="story__text" id="story-text" data-i18n="about.p1"></p>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY · three eras built from timeline + education + honors (story.js) -->
+<section class="journey" id="journey">
+  <div class="aq-wrap">
+    <div class="sec-head reveal">
+      <div class="aq-eyebrow" data-st="journey.eyebrow"></div>
+      <h2 class="aq-h2" data-st="journey.title"></h2>
+      <p class="aq-lead" data-st="journey.sub"></p>
+    </div>
+    <div class="eras" id="eras"></div>
+  </div>
+</section>
+<div class="ribbon" id="ribbon" aria-hidden="true"></div>
+
 <!-- ABOUT (+ education & certifications) -->
 <section id="about">
   <div class="aq-wrap">
@@ -134,7 +157,7 @@
       <div class="reveal">
         <div class="aq-eyebrow" data-i18n="about.eyebrow"></div>
         <h2 class="aq-h2" data-i18n="about.title"></h2>
-        <p class="aq-lead" style="margin-top:20px" data-i18n="about.p1"></p>
+        <p class="aq-lead about-p1" style="margin-top:20px" data-i18n="about.p1"></p>
         <p class="aq-lead" data-i18n="about.p2"></p>
       </div>
       <div class="facts aq-glass reveal" id="facts"></div>
@@ -384,6 +407,7 @@ function apply(){
   $("#cvbtn2").href = `cv/Thirayu_Meererksom_CV_${lang.toUpperCase()}.pdf`;
   ri = 0; rotor();
   render();
+  document.dispatchEvent(new Event("pf:render"));
 }
 function renderBento(){
   const feat = L("projects").filter(p=>p[5]).slice(0,2);
@@ -542,6 +566,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLight();});
 $("#yr").textContent=new Date().getFullYear();
 apply(); if(!reduceMotion) setInterval(rotor,2600);
 if (window.AQ) AQ.trackSections([...document.querySelectorAll("#nav a")]);
+
+// ---- the Deep Dive storytelling layer (needs DATA/lang/T/esc above) ----
+{ const st=document.createElement("script"); st.src="assets/aqua/story.js"; document.body.appendChild(st); }
 
 // ---- 3D liquid-glass scene: lazy, after text + portrait; skipped for reduced motion ----
 if (window.AQ && AQ.tier !== "static") {

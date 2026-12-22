@@ -3,7 +3,7 @@
 /* ---------- layering: L0 caustics canvas (fixed) · L1 3D ribbons/sculpture (same canvas)
    · L2 portrait · L3 foreground droplets canvas · L4 content / bento glass ---------- */
 #aq-back{z-index:-2;opacity:0;transition:opacity 1.4s var(--ease)}
-#aq-back.is-ready,#aq-front.is-ready{opacity:1}
+#aq-back.is-ready{opacity:1}
 html.aq-3d-on .aq-bg-static{display:none}
 main{position:relative}
 main > section{position:relative;z-index:3;padding:clamp(80px,10vw,128px) 0}
@@ -21,8 +21,9 @@ main > section{position:relative;z-index:3;padding:clamp(80px,10vw,128px) 0}
 .hero{min-height:100svh;padding:clamp(96px,12.5vh,128px) 0 clamp(24px,3vh,40px)!important;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
 .hero > .aq-wrap{width:100%}
 .hero__grid{position:relative;z-index:4;flex:1;display:flex;align-items:flex-start}
-.hero__copy{max-width:min(680px,56%);position:relative}
-.hero h1{font-weight:700;font-size:var(--fs-hero);line-height:.92;white-space:nowrap;padding-right:.06em;letter-spacing:var(--track-disp);margin:16px 0 0;
+.hero__copy{width:min(680px,56%);position:relative;container-type:inline-size}
+/* "THIRAYUME" is ~5.4em wide: size it from the column (cqi) so the last letter is never clipped */
+.hero h1{font-weight:700;font-size:min(var(--fs-hero),17.6cqi);line-height:.92;white-space:nowrap;padding-right:.06em;letter-spacing:var(--track-disp);margin:16px 0 0;
   background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 38%,var(--accent2) 78%,var(--accent) 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 8px 30px rgba(133,206,209,.18))}
@@ -51,14 +52,30 @@ html[lang="th"] .scrollcue{letter-spacing:.04em}
 .hero__portrait{position:absolute;z-index:1;right:max(0px,calc((100vw - var(--maxw)) / 2 - 40px));bottom:0;height:min(92%,1000px);aspect-ratio:900/1304;
   pointer-events:none;transform:perspective(1200px) rotateX(var(--pty,0deg)) rotateY(var(--ptx,0deg)) translate3d(0,var(--pscroll,0px),0);transform-origin:50% 100%;will-change:transform}
 .hero__portrait img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;
-  filter:drop-shadow(calc(var(--rim,-.4) * 7px) -2px 1.5px rgba(184,242,245,.55)) drop-shadow(0 0 34px rgba(133,206,209,.22));
+  filter:drop-shadow(-3px -2px 1.5px rgba(184,242,245,.5)) drop-shadow(0 0 34px rgba(133,206,209,.22));
   -webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%)}
-html[data-theme="light"] .hero__portrait img{filter:drop-shadow(calc(var(--rim,-.4) * 7px) -2px 1.5px rgba(255,255,255,.95)) drop-shadow(0 20px 40px rgba(18,72,82,.18))}
+html[data-theme="light"] .hero__portrait img{filter:drop-shadow(-3px -2px 1.5px rgba(255,255,255,.95)) drop-shadow(0 20px 40px rgba(18,72,82,.18))}
+/* rim light that follows the cursor: a masked gradient sweep on the compositor (opacity/transform only) instead of
+   re-rasterising a drop-shadow filter on a 1000px image every frame */
+.hero__portrait::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.8;
+  background:linear-gradient(100deg,transparent 40%,rgba(184,242,245,.16) 50%,transparent 60%);background-size:220% 100%;background-position:calc(50% - var(--rim,0) * 40%) 0;
+  -webkit-mask:url(portrait.webp) bottom/contain no-repeat;mask:url(portrait.webp) bottom/contain no-repeat;mix-blend-mode:screen}
 .hero__halo{position:absolute;z-index:0;right:calc(max(0px,calc((100vw - var(--maxw)) / 2 - 40px)) + 4%);top:14%;width:min(46vw,640px);aspect-ratio:1;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,rgba(133,206,209,.28),rgba(133,206,209,.06) 45%,transparent 68%)}
 html[data-theme="light"] .hero__halo{background:radial-gradient(circle,rgba(255,255,255,.9),rgba(184,242,245,.35) 45%,transparent 68%)}
-/* L3 foreground droplets/bokeh (full tier only) */
-#aq-front{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.4s var(--ease)}
+/* L3 foreground droplets + bokeh — CSS only (one WebGL context for the whole page); transform/opacity animations stay on the compositor */
+.hero__drops{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.6s var(--ease)}
+html.aq-3d-on .hero__drops{opacity:1}
+.hero__drops i,.hero__drops b{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;
+  animation:aqDrift var(--d,10s) ease-in-out var(--dl,0s) infinite alternate;will-change:transform}
+.hero__drops i{background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95) 0 9%,rgba(230,253,255,.25) 22%,rgba(133,206,209,.06) 58%,rgba(184,242,245,.5) 78%,transparent 82%);
+  box-shadow:inset -2px -3px 6px rgba(6,19,26,.35),0 6px 14px rgba(6,19,26,.25)}
+.hero__drops b{background:radial-gradient(circle,rgba(184,242,245,.16),rgba(184,242,245,.05) 55%,rgba(184,242,245,.14) 66%,transparent 70%);filter:blur(1px)}
+html[data-theme="light"] .hero__drops i{box-shadow:inset -2px -3px 6px rgba(18,72,82,.18),0 6px 14px rgba(18,72,82,.12)}
+html[data-theme="light"] .hero__drops b{background:radial-gradient(circle,rgba(255,255,255,.5),rgba(255,255,255,.1) 55%,rgba(255,255,255,.4) 66%,transparent 70%)}
+@keyframes aqDrift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(10px,-16px,0) scale(1.06)}100%{transform:translate3d(-8px,-30px,0) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.hero__drops i,.hero__drops b{animation:none}}
+@media (max-width:820px){.hero__portrait::after{display:none}.hero__drops b{display:none}}
 
 /* L4 bento */
 .bento{position:relative;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(20px,3vh,30px)}
@@ -296,7 +313,7 @@ footer{position:relative;z-index:3;border-top:1px solid var(--line);padding:30px
 /* ---------- responsive ---------- */
 @media(max-width:1180px){
   .bento{grid-template-columns:repeat(2,1fr)}
-  .hero__copy{max-width:60%}
+  .hero__copy{width:60%}
 }
 @media(max-width:980px){
   .about-grid,.work-grid,.res-grid,.hubs{grid-template-columns:1fr}
@@ -308,7 +325,7 @@ footer{position:relative;z-index:3;border-top:1px solid var(--line);padding:30px
 @media(max-width:820px){
   .hero{min-height:0}
   .hero__grid{display:block}
-  .hero__copy{max-width:none}
+  .hero__copy{width:auto}
   .hero__grid{order:1}
   .hero__portrait{order:2;position:relative;right:auto;bottom:auto;height:auto;width:min(80vw,400px);margin:22px auto -40px;display:block}
   .hero > .aq-wrap:last-child{order:3}
@@ -324,3 +341,137 @@ footer{position:relative;z-index:3;border-top:1px solid var(--line);padding:30px
   .docrow{grid-template-columns:1fr}
   .stat{padding:20px 16px}
 }
+
+/* =====================================================================================================
+   THE DEEP DIVE — scroll storytelling (assets/aqua/story.js). Scenes get --p (0→1) from one rAF;
+   everything animates with transform/opacity only. Reduced motion → final states, no scrubbing.
+   ===================================================================================================== */
+html.story-on #about .about-p1{display:none}            /* the same paragraph is told as chapter 00 */
+section.has-big{overflow-x:clip}
+
+/* deepening water + HUD */
+.aq-deep{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;
+  background:radial-gradient(120% 80% at 50% 0%,rgba(2,10,14,.35),rgba(2,8,12,.78) 70%,rgba(1,5,8,.92))}
+html[data-theme="light"] .aq-deep{background:radial-gradient(120% 80% at 50% 0%,rgba(95,184,189,.06),rgba(46,143,150,.16) 70%,rgba(18,72,82,.24))}
+.dive-hud{position:fixed;z-index:40;right:clamp(10px,1.4vw,22px);top:50%;transform:translate3d(14px,-50%,0);height:38vh;width:46px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;transition:opacity .5s var(--ease),transform .5s var(--ease);pointer-events:none}
+.dive-hud.on{opacity:1;transform:translate3d(0,-50%,0)}
+.dive-lab{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);writing-mode:vertical-rl;transform:rotate(180deg)}
+html[lang="th"] .dive-lab{letter-spacing:.06em}
+.dive-gauge{position:relative;flex:1;width:1px;container-type:size;
+  background:repeating-linear-gradient(180deg,var(--line-strong) 0 1px,transparent 1px 10%),linear-gradient(var(--line),var(--line))}
+.dive-gauge::before{content:"";position:absolute;inset:0 -5px;background:repeating-linear-gradient(180deg,var(--line-strong) 0 1px,transparent 1px 25%);
+  -webkit-mask:linear-gradient(90deg,#000 0 3px,transparent 3px calc(100% - 3px),#000 0);mask:linear-gradient(90deg,#000 0 3px,transparent 3px calc(100% - 3px),#000 0)}
+.dive-dot{position:absolute;left:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--aq-cyan);box-shadow:0 0 0 3px rgba(133,206,209,.2),0 0 14px var(--aq-aqua);will-change:transform}
+.dive-m{position:absolute;right:16px;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 11px/1 var(--font-mono,ui-monospace,monospace);color:var(--accent2);
+  font-variant-numeric:tabular-nums;letter-spacing:.04em}
+html[data-theme="light"] .dive-m{color:var(--accent)}
+.dive-pill{position:fixed;z-index:40;left:clamp(12px,1.6vw,26px);bottom:clamp(12px,2.2vh,24px);display:flex;align-items:center;gap:10px;padding:8px 14px 8px 11px;border-radius:999px;
+  background:var(--glass-solid,rgba(8,26,34,.82));border:1px solid var(--line-strong);box-shadow:var(--shadow);font-size:12.5px;color:var(--soft);
+  opacity:0;transform:translate3d(0,10px,0);transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.dive-pill.on{opacity:1;transform:none}
+.dive-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--aq-cyan);box-shadow:0 0 10px var(--aq-aqua);animation:pillPulse 2.4s ease-in-out infinite}
+.dive-pill .n{font:600 11px/1 var(--font-mono,ui-monospace,monospace);color:var(--accent2);letter-spacing:.06em}
+html[data-theme="light"] .dive-pill .n{color:var(--accent)}
+.dive-pill .t{color:var(--ink);font-weight:500;letter-spacing:.02em}
+.dive-pill.blip .t{animation:pillIn .5s var(--ease)}
+@keyframes pillIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pillPulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* chapter 00 — manifesto */
+.story{position:relative;height:250vh}
+.story__stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;--lit:999}
+.chap-tag{display:inline-flex;align-items:center;gap:12px;margin-bottom:clamp(18px,3vh,30px);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+html[lang="th"] .chap-tag{letter-spacing:.04em}
+.chap-tag .num{font:600 12px/1 var(--font-mono,ui-monospace,monospace);color:var(--accent2);padding:5px 8px;border-radius:8px;border:1px solid var(--line-strong)}
+.chap-tag::after{content:"";width:64px;height:1px;background:linear-gradient(90deg,var(--accent),transparent)}
+.story__text{max-width:23em;font-size:clamp(26px,3.35vw,54px);line-height:1.22;font-weight:500;letter-spacing:-.018em;color:var(--ink);text-wrap:pretty}
+html[lang="th"] .story__text{line-height:1.42;letter-spacing:0;font-size:clamp(24px,3vw,46px)}
+.story__text .w{opacity:clamp(.14,calc(var(--lit) - var(--i)),1);transition:opacity .25s linear}
+.story__text .w.hi{color:var(--accent2);text-shadow:0 0 28px rgba(133,206,209,.35)}
+html[data-theme="light"] .story__text .w.hi{color:var(--accent);text-shadow:none}
+
+/* journey — three eras: a pinned era panel beside a scrolling list of moments */
+.journey{padding-bottom:4vh}
+.eras{margin-top:clamp(28px,5vh,56px)}
+.era{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,84px);padding:clamp(40px,8vh,90px) 0;position:relative}
+.era + .era::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--line-strong),transparent)}
+.era__pin{position:relative}
+.era__panel{position:sticky;top:max(112px,14vh)}
+.era__num{position:absolute;right:-.04em;top:-.32em;z-index:-1;font-size:clamp(130px,17vw,280px);font-weight:700;line-height:1;letter-spacing:-.06em;color:transparent;
+  -webkit-text-stroke:1px rgba(133,206,209,.22);transform:translate3d(0,calc((var(--p,.5) - .5) * -90px),0);pointer-events:none;user-select:none}
+html[data-theme="light"] .era__num{-webkit-text-stroke-color:rgba(18,72,82,.16)}
+.era__yrs{font:600 13px/1 var(--font-mono,ui-monospace,monospace);letter-spacing:.14em;color:var(--accent2)}
+html[data-theme="light"] .era__yrs{color:var(--accent)}
+.era__name{margin-top:14px;font-size:clamp(34px,4.4vw,68px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+html[lang="th"] .era__name{line-height:1.2;letter-spacing:-.01em}
+.era__lead{margin-top:18px;max-width:30em;color:var(--soft);font-size:clamp(15px,1.15vw,17px);line-height:1.6}
+.era__art{position:relative;margin-top:clamp(16px,3vh,30px);height:clamp(220px,30vh,320px);--ep:clamp(0,calc(var(--p,1) * 2.6 - .35),1)}
+.era-svg{position:absolute;left:0;top:0;height:100%;width:auto;aspect-ratio:1;overflow:visible;filter:drop-shadow(0 0 18px rgba(133,206,209,.25))}
+.era-svg [pathLength]{stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--ep))}
+.era-svg [pathLength][stroke-dasharray]{stroke-dasharray:none;opacity:var(--ep)}
+.era-svg g[fill]{opacity:var(--ep)}
+html[data-theme="light"] .era-svg{filter:none}
+html[data-theme="light"] .era-svg g[stroke],html[data-theme="light"] .era-svg g[fill]{filter:brightness(.62) saturate(1.3)}
+.era__ev{position:absolute;width:clamp(130px,11vw,180px);aspect-ratio:4/3;border-radius:14px;overflow:hidden;padding:0;cursor:zoom-in;border:1px solid var(--line-strong);
+  background:#0B1F27;box-shadow:var(--shadow);transition:box-shadow .3s var(--ease)}
+.era__ev img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.era__ev span{position:absolute;left:0;right:0;bottom:0;padding:18px 9px 7px;font-size:11px;line-height:1.25;color:#E8F7F8;text-align:left;
+  background:linear-gradient(transparent,rgba(4,14,19,.88));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.era__ev:hover{box-shadow:var(--glow),var(--shadow)}
+.era__ev.ev0{right:4%;top:2%;transform:translate3d(0,calc((var(--p,.5) - .5) * -120px),0) rotate(4deg)}
+.era__ev.ev1{right:24%;bottom:-6%;transform:translate3d(0,calc((var(--p,.5) - .5) * -60px),0) rotate(-5deg)}
+.era__list{list-style:none;margin:0;padding:clamp(8px,4vh,40px) 0 12vh;display:flex;flex-direction:column;gap:clamp(14px,2.6vh,26px)}
+.moment{display:grid;grid-template-columns:7.6em 1fr;gap:18px;align-items:baseline;padding:18px 20px;border-radius:18px;border:1px solid transparent;
+  opacity:.42;transform:translate3d(18px,0,0);transition:opacity .5s var(--ease),transform .6s var(--ease),background .5s,border-color .5s}
+.moment.is-on,.moment:hover{opacity:1;transform:none;background:rgba(133,206,209,.06);border-color:var(--line)}
+html[data-theme="light"] .moment.is-on,html[data-theme="light"] .moment:hover{background:rgba(255,255,255,.6)}
+.moment__y{font:600 12.5px/1.4 var(--font-mono,ui-monospace,monospace);color:var(--accent2);letter-spacing:.02em}
+html[data-theme="light"] .moment__y{color:var(--accent)}
+.moment__b{display:flex;flex-direction:column;gap:5px;min-width:0}
+.moment__k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+html[lang="th"] .moment__k{letter-spacing:.04em;font-size:11.5px}
+.moment b{font-size:clamp(16px,1.3vw,19px);font-weight:600;line-height:1.35;color:var(--ink)}
+.moment b a{color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+.moment__o{font-size:14px;color:var(--soft);line-height:1.45}
+.moment[data-k="honor"] .moment__k,.moment[data-k="pub"] .moment__k{color:var(--accent2)}
+html[data-theme="light"] .moment[data-k="honor"] .moment__k,html[data-theme="light"] .moment[data-k="pub"] .moment__k{color:var(--accent)}
+
+/* slanted expertise ribbon */
+.ribbon{position:relative;z-index:2;margin:clamp(10px,4vh,40px) 0;padding:18px 0;overflow:hidden;transform:rotate(-3deg) scale(1.04);pointer-events:none}
+.ribbon__row{overflow:hidden;white-space:nowrap}
+.ribbon__row + .ribbon__row{margin-top:10px}
+.ribbon__track{display:inline-flex;align-items:center;gap:26px;will-change:transform}
+.ribbon__track span{font-size:clamp(26px,3.6vw,54px);font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.ribbon__row--b .ribbon__track span{color:transparent;-webkit-text-stroke:1px var(--accent)}
+.ribbon__track svg{width:clamp(18px,2vw,26px);height:auto;fill:var(--aq-aqua);flex:0 0 auto;filter:drop-shadow(0 0 10px rgba(133,206,209,.5))}
+.ribbon__row:first-child{background:linear-gradient(90deg,transparent,rgba(133,206,209,.08) 20%,rgba(133,206,209,.08) 80%,transparent);padding:10px 0}
+
+/* big outlined word behind section heads */
+.sec-head{position:relative}
+.bigword{position:absolute;left:-.05em;top:-.42em;z-index:-1;font-size:clamp(90px,15vw,250px);font-weight:700;line-height:1;letter-spacing:-.05em;white-space:nowrap;
+  color:transparent;-webkit-text-stroke:1px rgba(133,206,209,.16);transform:translate3d(calc((var(--p,.5) - .5) * -16vw),0,0);pointer-events:none;user-select:none}
+html[data-theme="light"] .bigword{-webkit-text-stroke-color:rgba(18,72,82,.12)}
+
+/* mobile: stack eras, keep the pill, drop the gauge and the evidence parallax */
+@media (max-width:820px){
+  .story{height:200vh}
+  .story__text{font-size:clamp(23px,6.4vw,34px)}
+  .era{grid-template-columns:1fr;gap:8px}
+  .era__panel{position:relative;top:auto}
+  .era__art{height:190px}
+  .era__ev{width:118px}
+  .era__ev.ev0{right:0}.era__ev.ev1{right:34%}
+  .era__list{padding-bottom:2vh}
+  .moment{grid-template-columns:1fr;gap:6px;padding:14px 14px;opacity:.7;transform:none}
+  .dive-hud{display:none}
+  .dive-pill{left:50%;transform:translate3d(-50%,10px,0);font-size:12px}
+  .dive-pill.on{transform:translate3d(-50%,0,0)}
+  .bigword{font-size:clamp(70px,22vw,120px)}
+}
+html.story-rm .story{height:auto;padding:12vh 0}
+html.story-rm .story__stick{position:relative;height:auto}
+html.story-rm .moment{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.dive-pill .dot{animation:none}}
+@media (max-width:1399px){.dive-hud{display:none}}       /* only where there is a free gutter beside the content */

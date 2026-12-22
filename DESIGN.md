@@ -46,17 +46,31 @@ Motion is slow and physical (springs, ripples, drift), never bouncy.
 | L0 | caustics (half-res render target, also the transmission background) | 0.2× |
 | L1 | glass ribbons hugging the portrait | 0.5× |
 | L2 | cut-out portrait, counter-tilt + rim light | 1.0× |
-| L3 | droplets / bokeh (`#aq-front`) | 1.35× |
+| L3 | droplets / bokeh (`.hero__drops`, pure CSS — one WebGL context per page) | drift |
 | L4 | bento glass cards, ±4° tilt + sheen | DOM |
 
-- 3D (`hero3d.js`, three.js r188 vendored, importmap) lazy-loads after text and portrait. The camera follows a Catmull-Rom spline Hero → About → Projects → Hubs → Contact; the sculpture always stays on the right.
+- 3D (`hero3d.js`, three.js r188 vendored, importmap) lazy-loads after text and portrait. The camera follows a Catmull-Rom spline Hero → Story → Journey → About → Projects → Hubs → Contact; the sculpture stays at the edges so text always wins.
 - Sub-pages and ai2026 use `ambient.js`: one raw-WebGL fullscreen pass (caustics + bubbles), no three.js.
 
 ## Quality tiers (`AQ.tier`)
-- **full**: transmission/dispersion glass, 64 droplets, front layer, DPR ≤ 2 (adaptive).
+- **full**: transmission/dispersion glass (transmission pass at ½ resolution), 40 droplets, DPR ≤ 1.5, adaptive DPR steps down only (never back up — no buffer thrash).
 - **lite** (touch, < 820px, ≤ 4 cores, < 4 GB): no transmission, 30 droplets, no blur on glass, scroll-only parallax.
 - **static** (`prefers-reduced-motion`): CSS poster (`.aq-bg-static`), single still frame, no tilt or reveal.
 - All animation pauses when the tab is hidden. Sound is off by default (`localStorage["aq-sound"]`) and no AudioContext is created before a gesture.
+
+## The Deep Dive (portfolio scroll story — `assets/aqua/story.js`)
+The profile is one continuous dive: **Surface** (hero) → **00 Diving in** (the About paragraph lights up word by word, pinned) →
+**01 Journey** (three eras: Foundations 2004–09 · Teaching & Building 2010–17 · Research & AI 2018–now; pinned era panel beside a
+scrolling list of moments) → expertise ribbon → detailed sections → **Back to surface** at Contact.
+- Built only from CV data (timeline, education, honors, featured publication, gallery). The three era headlines are the only
+  hand-written copy, and they summarise those same facts — keep them in sync when the CV changes.
+- Era art is hand-drawn SVG (strata + code bracket · ripples from a drop · neural net scanning an egg-cell), drawn by scroll via
+  `pathLength=1` + `stroke-dashoffset`. "Evidence" cards are real gallery images and open the lightbox.
+- Water deepens with scroll (`.aq-deep`, opacity only) and lightens again for Contact. Depth gauge (≥ 1400px) + "now diving" pill.
+- Big outlined section words (`.bigword`) and the slanted ribbon move with scroll.
+- Engine: one passive scroll listener → one rAF; positions measured only on resize; per frame it writes `--p` on scene elements
+  and a few transforms — never on `<html>`. Reduced motion (`html.story-rm`): no pinning, everything in its final state.
+- `body{overflow-x:clip}` (not `hidden`) — `hidden` makes body a scroll container and breaks every `position:sticky`.
 
 ## Components (aqua-theme.css)
 `.aq-topbar` (floating frosted bar; nav collapses to `.aq-burger` ≤ 1100px) · `.aq-back` · `.aq-brand` + `.aq-dot` · `.aq-switcher` (sub-site menu) · `.aq-iconbtn` · `.aq-btn` / `--primary` / `--sm` · `.aq-pill` · `.aq-chip` (`aria-pressed`) · `.aq-tag` · `.aq-search` + `.aq-kbd` · `.aq-eyebrow` · `.aq-h2` · `.aq-lead` · `.aq-reveal`.
@@ -65,7 +79,7 @@ Motion is slow and physical (springs, ripples, drift), never bouncy.
 - ai2026 chrome comes from `ai2026/assets/site.js`: the top bar (← Portfolio · Courses · Prompt Library · Tools · switcher · theme · TH/EN) and footer. Links resolve from the script's own URL, so the pages work under any sub-path.
 
 ## Imagery
-- Real screenshots only; confidential projects get no image. The hero portrait is a transparent WebP cut-out (`portrait.webp`, `portrait-sm.webp` ≤ 820px).
+- Real screenshots only; confidential projects get no image. Logo: `logo-tm.svg` — a water drop holding a T→M ligature with a drip under the M (not a ™ sign). The hero portrait is a transparent WebP cut-out (`portrait.webp`, `portrait-sm.webp` ≤ 820px).
 - OG images are 1200×630, rendered from `cv_build/og_template.html` (modes `main`, `courses`) by `render_brand_assets.py og`.
 
 ## Don'ts

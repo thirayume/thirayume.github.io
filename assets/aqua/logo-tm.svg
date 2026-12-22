@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<!-- THIRAYUME mark v2 (Aqua Splash): a water drop holding a T–M ligature (the T's crossbar flows into the M)
+     and a splash droplet falling from the M. Dark variant. -->
+<defs>
+  <linearGradient id="tmS" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F2FEFF"/><stop offset=".42" stop-color="#B8F2F5"/><stop offset="1" stop-color="#6CC3C7"/>
+  </linearGradient>
+  <linearGradient id="tmR" x1=".15" y1="0" x2=".85" y2="1">
+    <stop offset="0" stop-color="#D9FBFD"/><stop offset=".45" stop-color="#85CED1" stop-opacity=".45"/><stop offset="1" stop-color="#3FB4B9"/>
+  </linearGradient>
+  <radialGradient id="tmB" cx=".36" cy=".34" r=".9">
+    <stop offset="0" stop-color="#17505D"/><stop offset=".55" stop-color="#0B2832"/><stop offset="1" stop-color="#06131A"/>
+  </radialGradient>
+</defs>
+<path d="M32 3.6C32 3.6 51.8 21.4 54.4 36.4A22.4 22.4 0 0 1 9.6 36.4C12.2 21.4 32 3.6 32 3.6Z" fill="url(#tmB)" stroke="url(#tmR)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M17.6 27.2C18.8 21.6 22.4 16.4 26.6 12.2" fill="none" stroke="#E6FDFF" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+<g fill="none" stroke="url(#tmS)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M17 31.5H32.2L38.6 39.6L45 31.5V47.2"/>
+  <path d="M24.6 31.5V47.2M32.2 31.5V47.2"/>
+</g>
+<path d="M38.6 42.4C38.6 42.4 41.5 45.3 41.5 47A2.9 2.9 0 0 1 35.7 47C35.7 45.3 38.6 42.4 38.6 42.4Z" fill="#B8F2F5"/>
+</svg>
