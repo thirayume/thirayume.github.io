@@ -9,7 +9,6 @@ const esc = v => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").re
 const isUrl = u => /^https?:\/\/\S+$/i.test(u || "");
 const fmtDate = d => d ? new Date(d).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" }) : "—";
 const LMS = "../MyCourse/";
-const PAT_URL = "https://github.com/settings/personal-access-tokens/new";
 const main = $("#main"), tabsEl = $("#tabs"), who = $("#who");
 let db = null, publicProjects = null, catalog = null;
 
@@ -117,11 +116,7 @@ VIEWS.overview = async () => {
   </div>`;
 };
 
-const patNote = repo => `<div class="adm-note"><b>ครั้งแรกในเบราว์เซอร์นี้:</b> ตัวแก้ไขจะขอ GitHub Personal Access Token
-  <ol><li>เปิด <a href="${PAT_URL}" target="_blank" rel="noopener">สร้าง fine-grained token</a> → Repository access: <b>Only select repositories</b> → เลือก <b>${repo}</b></li>
-  <li>Permissions → Repository → <b>Contents: Read and write</b> → Generate</li>
-  <li>ในตัวแก้ไขกด <b>Sign In with Token</b> แล้ววาง token (เก็บไว้ในเบราว์เซอร์นี้เท่านั้น ไม่ได้ส่งมาที่ระบบนี้)</li></ol>
-  กดบันทึกแล้ว GitHub Actions จะสร้างเว็บใหม่ภายในราว 2–4 นาที</div>`;
+const signInNote = `<div class="adm-note">ในตัวแก้ไขกด <b>Sign In with GitHub</b> แล้วเข้าด้วยบัญชี GitHub ที่เป็นเจ้าของ repo · กดบันทึกแล้ว GitHub Actions จะสร้างเว็บใหม่ภายในราว 2–4 นาที</div>`;
 
 VIEWS.site = async () => {
   const secs = ["โปรไฟล์และข้อความบนเว็บ", "ผลงาน / โครงการ", "ประสบการณ์ทำงาน", "การศึกษา", "งานวิจัย / ผลงานตีพิมพ์", "ใบประกาศ / Certifications",
@@ -129,7 +124,7 @@ VIEWS.site = async () => {
     "ตัวเลขสถิติ", "สมาชิก / องค์กร", "หน่วยงานภาครัฐที่ร่วมงาน"];
   main.innerHTML = `<h1 class="adm-h">เนื้อหาเว็บไซต์ Port</h1>
   <p class="adm-sub">แก้ได้ทุก section ของ thirayume.github.io — ไฟล์อยู่ใน <code>content/</code> ของ repo สาธารณะ</p>
-  ${patNote("thirayume.github.io")}
+  ${signInNote}
   <p>${secs.map(s => `<span class="adm-chip">${s}</span>`).join("")}</p>
   <p><a class="adm-btn adm-btn--pri" href="content/" target="_blank" rel="noopener">เปิดตัวแก้ไขเนื้อหา Port ↗</a></p>
   <p class="adm-warn">ห้ามใส่ข้อมูลลับในตัวแก้ไขนี้ (ทุกอย่างขึ้น repo สาธารณะ) — ชื่อลูกค้า ลิงก์ระบบที่ไม่เปิดสาธารณะ ให้ใส่ในแท็บ “ข้อมูลส่วนตัว”</p>`;
@@ -140,7 +135,7 @@ VIEWS.courses = async () => {
   const tr = Object.fromEntries(cat.tracks.map(t => [t.k, t.th || t.name]));
   main.innerHTML = `<h1 class="adm-h">เนื้อหาคอร์ส MyCourse</h1>
   <p class="adm-sub">รายการคอร์ส (ชื่อ สถานะ ราคา โมดูล) · บทเรียนและชุด Prompt (Markdown) · ลำดับบทเรียน — repo สาธารณะ thirayume/MyCourse</p>
-  ${patNote("MyCourse")}
+  ${signInNote}
   <p><a class="adm-btn adm-btn--pri" href="${LMS}admin/" target="_blank" rel="noopener">เปิดตัวแก้ไขคอร์ส ↗</a></p>
   <p class="adm-warn">เนื้อหาคอร์สเสียเงินห้ามใส่ใน repo นี้ — จะเก็บในตาราง lms_lessons ของ Neon (เปิดให้เฉพาะผู้มีสิทธิ์)</p>
   <h2 class="adm-h" style="margin-top:22px">คอร์สทั้งหมด (${cat.courses.length})</h2>

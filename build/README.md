@@ -6,8 +6,8 @@ The old master Excel is retired; a backup `.xlsx` is exported on every build.
 ## Editing (normal way)
 
 1. Open **https://thirayume.github.io/admin/** (admin hub, Google sign-in) → *Website content*, or go straight to **https://thirayume.github.io/admin/content/**
-2. *Sign In Using Access Token* — a GitHub fine-grained token with **Contents: Read and write**
-   on `thirayume/thirayume.github.io` only (or *Work with Local Repository* in Chrome/Edge, pointing at this folder).
+2. *Sign In with GitHub* (via the `sveltia-cms-auth` Cloudflare Worker set as `base_url`; the GitHub App must be
+   installed on `thirayume/thirayume.github.io`), or *Sign In Using Access Token* (or *Work with Local Repository* in Chrome/Edge, pointing at this folder).
 3. Edit and **Save**. Each save is a commit to `main`.
 4. GitHub Actions (`.github/workflows/build.yml`) then rebuilds `assets/data.js`, `assets/certs.js`
    and `cv/*.pdf`, commits them, and Pages publishes in ~2 minutes.

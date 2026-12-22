@@ -86,6 +86,8 @@ ORDER = ["Projects", "Honors", "Speaking", "Certifications", "Publications", "Ex
          "Skills", "Memberships", "Speaking_Topics", "Government_Clients", "Services", "Gallery", "Stats", "Expertise", "Hubs"]
 cfg = {
     "backend": {"name": "github", "repo": "thirayume/thirayume.github.io", "branch": "main",
+                # "Sign In with GitHub" goes through this Cloudflare Worker (sveltia-cms-auth); it holds the app secret.
+                "base_url": "https://sveltia-cms-auth.thirayu-m.workers.dev",
                 "commit_messages": {"create": "content: create {{collection}} \u201c{{slug}}\u201d",
                                     "update": "content: update {{collection}} \u201c{{slug}}\u201d",
                                     "delete": "content: delete {{collection}} \u201c{{slug}}\u201d",
