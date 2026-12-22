@@ -5094,7 +5094,7 @@ window.CVDATA = {
    ],
    [
     "ภาษา",
-    "ไทย — ภาษาแม่  ·  อังกฤษ — เชิงวิชาชีพ (CEFR B1)"
+    "ไทย — ภาษาหลัก  ·  อังกฤษ — สื่อสารได้ดี (CEFR B1)"
    ],
    [
     "สถานะ",
@@ -5383,11 +5383,11 @@ window.CVDATA = {
   },
   "phone": "+66 95-605-7324",
   "email": "thirayu.m@gmail.com",
-  "email2": "thirayu.m@kasira.biz",
+  "email2": "",
   "website": "https://thirayume.github.io",
   "linkedin": "https://www.linkedin.com/in/thirayume",
   "orcid": "0000-0001-6414-3607",
-  "github1": "https://github.com/thirayume",
+  "github1": "https://thirayume.github.io/",
   "github2": "https://github.com/amyou2005",
   "location": {
    "en": "Nakhon Ratchasima, Thailand",
@@ -5395,7 +5395,7 @@ window.CVDATA = {
   },
   "languages": {
    "en": "Thai — Native  ·  English — Professional (CEFR B1)",
-   "th": "ไทย — ภาษาแม่  ·  อังกฤษ — เชิงวิชาชีพ (CEFR B1)"
+   "th": "ไทย — ภาษาหลัก  ·  อังกฤษ — สื่อสารได้ดี (CEFR B1)"
   },
   "photo": "assets/headshot.jpg"
  }
