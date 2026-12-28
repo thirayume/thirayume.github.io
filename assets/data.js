@@ -4060,7 +4060,7 @@ window.CVDATA = {
   ]
  ],
  "research": {
-  "updated": "2026-12-22",
+  "updated": "2026-12-28",
   "orcid": "0000-0001-6414-3607",
   "openalex": "https://openalex.org/A5068681828",
   "metrics": {
